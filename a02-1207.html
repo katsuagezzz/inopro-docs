@@ -376,6 +376,12 @@
   }
 
   /* ===== カード（節3） ===== */
+  .photos{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:10px; margin:0 0 20px;}
+  .photos figure.photo{margin:0; padding:0; overflow:hidden; display:flex; flex-direction:column;}
+  .photos img{display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; background:var(--ring);}
+  .photos figcaption{padding:10px 12px 12px; font-size:13px; line-height:1.6;}
+  .photos figcaption b{display:block; font-size:14.5px; margin-bottom:4px;}
+  .photos .credit{display:block; margin-top:6px; font-size:11.5px; color:var(--ink-2);}
   .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:8px; margin:0 0 18px;}
   .cardx{background:var(--surface); border:1px solid var(--ring); border-radius:14px; padding:12px 14px; font-size:13.5px;}
   .cardx > b{display:block; font-size:14.5px; margin:4px 0 6px;}
@@ -644,6 +650,27 @@
       </dl>
       <p>SpaceXの手元資金は9月末で約899億ドル、負債は約388億ドル。AIを含む「SI」部門が売上の半分超を占めるまでに成長した。設備投資（481億ドル）が営業キャッシュフロー（131億ドル）の3倍以上。足りない分は上場で集めた資金で賄っている（第1回のJTと同じく、お金の流れで読む）。</p>
 
+      <h3>写真で見る　マスク帝国の「部品」</h3>
+      <p>統合の話は抽象的になりやすい。まず、それぞれの会社が実際に何を作っているかを写真で確かめる。写真をクリックすると出典（Wikimedia Commons）が開く。</p>
+      <div class="photos">
+        <figure class="photo">
+          <a href="https://commons.wikimedia.org/wiki/File:StockholmOptimus01.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/StockholmOptimus01.jpg/960px-StockholmOptimus01.jpg" alt="Optimus（人型ロボット）" width="960" height="640" loading="lazy"></a>
+          <figcaption><b>Optimus（人型ロボット）</b>テスラが開発する人型ロボット。2025年11月承認の報酬案は「100万台」を目標の一つにした。Terafabのチップの搭載先<span class="credit">ストックホルムの展示（2024年5月）　写真：Ulkl／Public domain（Wikimedia Commons）</span></figcaption>
+        </figure>
+        <figure class="photo">
+          <a href="https://commons.wikimedia.org/wiki/File:2024_Tesla_Cybertruck,_Moab_02.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/2024_Tesla_Cybertruck%2C_Moab_02.jpg/960px-2024_Tesla_Cybertruck%2C_Moab_02.jpg" alt="Cybertruck（電動ピックアップ）" width="960" height="720" loading="lazy"></a>
+          <figcaption><b>Cybertruck（電動ピックアップ）</b>ステンレス外装の電動ピックアップ。2023年末に納車開始。電池・モーターを自社で作る「車の会社」としてのテスラ<span class="credit">米ユタ州モアブ（2023年12月）　写真：A1C6／CC0（Wikimedia Commons）</span></figcaption>
+        </figure>
+        <figure class="photo">
+          <a href="https://commons.wikimedia.org/wiki/File:Tesla_Solar_Roof-2.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Tesla_Solar_Roof-2.jpg/960px-Tesla_Solar_Roof-2.jpg" alt="Solar Roof（屋根そのものが太陽電池）" width="960" height="720" loading="lazy"></a>
+          <figcaption><b>Solar Roof（屋根そのものが太陽電池）</b>瓦の形の太陽電池で屋根を葺く製品。家庭用蓄電池Powerwallと組み合わせ、家が発電所になる。「電力」を自前で持つ発想の原点<span class="credit">米ウィスコンシン州オナラスカの住宅（2023年11月）　写真：Wikideas1／CC0（Wikimedia Commons）</span></figcaption>
+        </figure>
+        <figure class="photo">
+          <a href="https://commons.wikimedia.org/wiki/File:Starlink_Mission_(47926144123).jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Starlink_Mission_%2847926144123%29.jpg" alt="Starlink（衛星インターネット）" width="960" height="540" loading="lazy"></a>
+          <figcaption><b>Starlink（衛星インターネット）</b>軌道上で切り離される直前の、積み重ねたStarlink衛星60基（背景は地球）。SpaceXの売上の柱で、軌道上データセンター構想の土台<span class="credit">SpaceX公式写真（2019年5月、最初の60基の打ち上げ）　写真：Official SpaceX Photos／CC0（Wikimedia Commons）</span></figcaption>
+        </figure>
+      </div>
+
       <h3>マスクの思考　ボトルネックを自社に取り込み、すべてをつなぐ</h3>
       <p>足りない資源（計算資源・チップ・電力・打ち上げ能力）を外部に頼らず自前で作り、各社を一つの垂直統合体にまとめる。各カードの下段は、その構想が地上でどう現れているかを、オースティンの現地報告（<a href="https://takashiro.com/ja/gallery/vol-20">高城剛「無人の街を走る無人の車」2026年11月28日</a>）から添えたもの。</p>
       <div class="cards">
@@ -854,6 +881,7 @@ PER × ROE が PBR とほぼ一致するか検算し、ずれたら注意を表�
       <h2>出典・参考</h2>
       <ul class="src">
         <li>節2：廻「移動平均・MACD・うねり」（Day10 経済用語）。チャートは説明用の架空データ</li>
+        <li>節3の写真：Wikimedia Commons（Optimus＝Ulkl・パブリックドメイン／Cybertruck＝A1C6・CC0／Solar Roof＝Wikideas1・CC0／Starlink＝Official SpaceX Photos・CC0）</li>
         <li>節3：田村「マスク帝国の統合と日本」（2026年12月2日時点の公開報道をもとに作成）。「分析」「推定」は報道と現地報告からの見立て</li>
         <li><a href="https://www.cnbc.com/2026/11/30/tesla-spacex-merger-investors.html">CNBC：Tesla-SpaceX merger talks: 3 key questions for investors（2026/11/30）</a></li>
         <li><a href="https://satnews.com/2026/12/01/spacex-and-tesla-advance-all-stock-merger-talks-amid-ai-and-chip-push/">SatNews：SpaceX and Tesla Advance All-Stock Merger Talks（2026/12/1）</a></li>
