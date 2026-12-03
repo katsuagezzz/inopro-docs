@@ -328,7 +328,7 @@
   .prompt.copied::after{content:"コピーしました"; color:var(--s3);}
   ol.steps{list-style:none; padding:0; margin:0 0 18px;}
 
-  /* ===== テクニカルのチャート（節1） ===== */
+  /* ===== テクニカルのチャート（節2） ===== */
   :root{--price:#9a9a9a; --grid:var(--rule); --text:var(--ink); --text2:var(--ink-2); --pos:#84b9f3; --neg:#f19a9a; --zero:var(--axis);}
   @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){--price:#7a7a7a; --pos:#1b64be; --neg:#a33c3c;} }
   :root[data-theme="dark"]{--price:#7a7a7a; --pos:#1b64be; --neg:#a33c3c;}
@@ -355,7 +355,7 @@
   .stat b{color:var(--ink); font-family:var(--mono);}
   .cap{font-size:12px; color:var(--muted); margin:6px 0 0;}
 
-  /* ===== ルートマップ（節2） ===== */
+  /* ===== ルートマップ（節3） ===== */
   .route{list-style:none; margin:8px 0 6px; padding:0; display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); position:relative; counter-reset:none;}
   .route::before{content:""; position:absolute; left:5%; right:5%; top:13px; height:5px; border-radius:3px; background:linear-gradient(90deg,var(--s1) 0 58%,var(--s4) 58% 78%,var(--pop) 78%);}
   .route li{position:relative; padding:36px 4px 0; text-align:center; font-size:12px; line-height:1.45; color:var(--ink-2); border:0;}
@@ -375,7 +375,7 @@
     .route b{display:inline; margin-right:8px;}
   }
 
-  /* ===== カード（節2） ===== */
+  /* ===== カード（節3） ===== */
   .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:8px; margin:0 0 18px;}
   .cardx{background:var(--surface); border:1px solid var(--ring); border-radius:14px; padding:12px 14px; font-size:13.5px;}
   .cardx > b{display:block; font-size:14.5px; margin:4px 0 6px;}
@@ -394,6 +394,7 @@
     <div class="eyebrow">第2回　2026年12月7日（月）　90分</div>
     <h1>うねりを読む - <em>株価ダッシュボード</em></h1>
     <dl class="facts">
+      <div><dt>担当銘柄（4年）</dt><dd>20銘柄　日本10・米国10</dd></div>
       <div><dt>経済・株式用語（廻）</dt><dd>テクニカル　うねり・移動平均・MACD</dd></div>
       <div><dt>地政学（田村）</dt><dd>マスク帝国の統合と日本　SpaceX×テスラ</dd></div>
       <div><dt>AIアプリ生成（秋山）</dt><dd>株価ダッシュボード　移動平均とMACDを自分の銘柄で</dd></div>
@@ -401,9 +402,46 @@
     </dl>
   </header>
 
-  <!-- ============ 1 テクニカル ============ -->
+  <!-- ============ 1 担当銘柄（4年） ============ -->
   <section>
     <div class="num">1</div>
+    <div>
+      <h2>担当銘柄<span class="h2s">　-　4年</span></h2>
+      <p class="sub">20銘柄（日本10・米国10）。学籍番号順。節4のダッシュボードは、自分の担当銘柄で作る。</p>
+      <div class="tw">
+        <table class="txt">
+          <caption>4年の担当銘柄</caption>
+          <thead><tr><th>学籍番号</th><th>担当企業</th><th>コード（ティッカー）</th><th>市場</th></tr></thead>
+          <tbody>
+            <tr><td>21IM0037</td><td class="l">日立製作所</td><td class="l">6501</td><td class="l">日本</td></tr>
+            <tr><td>22IM0057</td><td class="l">トヨタ自動車</td><td class="l">7203</td><td class="l">日本</td></tr>
+            <tr><td>22IM0137</td><td class="l">エヌビディア</td><td class="l">NVDA</td><td class="l">米国</td></tr>
+            <tr><td>22IM0160</td><td class="l">キヤノン</td><td class="l">7751</td><td class="l">日本</td></tr>
+            <tr><td>23IM0167</td><td class="l">アップル</td><td class="l">AAPL</td><td class="l">米国</td></tr>
+            <tr><td>24IM0012</td><td class="l">任天堂</td><td class="l">7974</td><td class="l">日本</td></tr>
+            <tr><td>24IM0020</td><td class="l">アルファベット（Google）</td><td class="l">GOOGL</td><td class="l">米国</td></tr>
+            <tr><td>24IM0029</td><td class="l">NTT</td><td class="l">9432</td><td class="l">日本</td></tr>
+            <tr><td>24IM0042</td><td class="l">アマゾン・ドット・コム</td><td class="l">AMZN</td><td class="l">米国</td></tr>
+            <tr><td>24IM0047</td><td class="l">KDDI</td><td class="l">9433</td><td class="l">日本</td></tr>
+            <tr><td>24IM0052</td><td class="l">メタ・プラットフォームズ</td><td class="l">META</td><td class="l">米国</td></tr>
+            <tr><td>24IM0070</td><td class="l">ソフトバンクグループ</td><td class="l">9984</td><td class="l">日本</td></tr>
+            <tr><td>24IM0077</td><td class="l">テスラ</td><td class="l">TSLA</td><td class="l">米国</td></tr>
+            <tr><td>24IM0083</td><td class="l">マイクロソフト</td><td class="l">MSFT</td><td class="l">米国</td></tr>
+            <tr><td>24IM0093</td><td class="l">ネットフリックス</td><td class="l">NFLX</td><td class="l">米国</td></tr>
+            <tr><td>24IM0102</td><td class="l">パナソニック ホールディングス</td><td class="l">6752</td><td class="l">日本</td></tr>
+            <tr><td>24IM0134</td><td class="l">アドバンスト・マイクロ・デバイセズ（AMD）</td><td class="l">AMD</td><td class="l">米国</td></tr>
+            <tr><td>24IM0140</td><td class="l">本田技研工業（ホンダ）</td><td class="l">7267</td><td class="l">日本</td></tr>
+            <tr><td>24IM0146</td><td class="l">オラクル</td><td class="l">ORCL</td><td class="l">米国</td></tr>
+            <tr><td>24IM0149</td><td class="l">ソニーグループ</td><td class="l">6758</td><td class="l">日本</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2 テクニカル ============ -->
+  <section>
+    <div class="num">2</div>
     <div>
       <h2>移動平均・MACD・うねり<span class="h2s">　-　経済・株式用語（廻）</span></h2>
       <p class="sub">株価チャートのギザギザの奥にある「大きな波＝うねり」を、どう見つけ、どう勢いを測るか。テクニカル分析の定番の道具2つを、うねりという考え方でつなげる。</p>
@@ -573,9 +611,9 @@
     </div>
   </section>
 
-  <!-- ============ 2 マスク帝国 ============ -->
+  <!-- ============ 3 マスク帝国 ============ -->
   <section>
-    <div class="num">2</div>
+    <div class="num">3</div>
     <div>
       <h2>マスク帝国の統合と日本<span class="h2s">　-　地政学（田村）</span></h2>
       <p class="sub">SpaceX×テスラの合併は「2026年12月〜27年初めに発表、27年後半に成立」が本線。鍵はテスラ株主の過半数。2026年12月2日時点の公開報道をもとにした整理で、投資の助言ではない。</p>
@@ -667,7 +705,7 @@
             <tr><td>個別企業</td><td class="l">テスラ株主は、交換比率とプレミアムで得か損かが決まる</td></tr>
             <tr><td>サプライチェーン</td><td class="l">電池 → チップ（Terafab）→ 打ち上げ・Starlink → AIモデル → ロボット・ロボタクシー。外部から買っていた部分を自前に</td></tr>
             <tr><td>競合</td><td class="l">トヨタ・Waymo（自動運転）、AST SpaceMobile・楽天（衛星通信）、TSMC（チップ）</td></tr>
-            <tr class="accent"><td>指標・株価</td><td class="l">時価総額3.2〜3.5兆ドル。節1のテクニカルで、テスラとSPCXの「うねり」を節3のダッシュボードで追う</td></tr>
+            <tr class="accent"><td>指標・株価</td><td class="l">時価総額3.2〜3.5兆ドル。節2のテクニカルで、テスラとSPCXの「うねり」を節4のダッシュボードで追う</td></tr>
           </tbody>
         </table>
       </div>
@@ -696,12 +734,12 @@
     </div>
   </section>
 
-  <!-- ============ 3 株価ダッシュボード ============ -->
+  <!-- ============ 4 株価ダッシュボード ============ -->
   <section>
-    <div class="num">3</div>
+    <div class="num">4</div>
     <div>
       <h2>株価ダッシュボードを作る<span class="h2s">　-　AIアプリ生成（秋山）</span></h2>
-      <p class="sub">節1の移動平均とMACDを、自分の銘柄の本物の株価で動かす。AIに頼んで1枚のダッシュボードにし、毎週自動で更新させる。</p>
+      <p class="sub">節2の移動平均とMACDを、自分の銘柄の本物の株価で動かす。AIに頼んで1枚のダッシュボードにし、毎週自動で更新させる。</p>
 
       <div class="bm">
         <div class="col"><div class="hd">集める</div><div class="bx in"><b>株価データ</b><small>自分の銘柄の日々の終値（1年分）。取引所・証券会社・金融サイトの時系列</small></div></div>
@@ -715,13 +753,14 @@
       <ul>
         <li><b>2年</b>　自分の担当銘柄（毎週の株価推移で提出している銘柄）</li>
         <li><b>3年</b>　第1回のマッシュアップメディアで選んだ3銘柄</li>
-        <li><b>全員</b>　比べる相手として、テスラ（TSLA）と日経平均かS&amp;P500を1つ足す（節2とつなげる）</li>
+        <li><b>4年</b>　節1の表の、自分の担当銘柄</li>
+        <li><b>全員</b>　比べる相手として、テスラ（TSLA）と日経平均かS&amp;P500を1つ足す（節3とつなげる）</li>
       </ul>
 
       <h3>手順</h3>
       <ol class="steps">
         <li><b>ワーク1　ダッシュボードを作る</b>（15分）　プロンプト1で、株価と移動平均・MACDのダッシュボードを作る</li>
-        <li><b>ワーク2　サインを読む</b>（10分）　直近のGC・DC、MACDのゼロライン、シグナルとのクロスを、節1の5つのポイントで読む</li>
+        <li><b>ワーク2　サインを読む</b>（10分）　直近のGC・DC、MACDのゼロライン、シグナルとのクロスを、節2の5つのポイントで読む</li>
         <li><b>ワーク3　指標とニュースを足す</b>（10分）　プロンプト2で、PER・PBR・ROE・配当利回り（第1回）と、その週のニュースを並べる</li>
         <li><b>ワーク4　毎週更新させる</b>（5分）　プロンプト3で、月曜の朝に更新するタスクにする</li>
         <li><b>カスタマイズ</b>　期間（5日・25日・75日）や表示する銘柄を、自分が見やすいように直す</li>
@@ -765,16 +804,16 @@ PER × ROE が PBR とほぼ一致するか検算し、ずれたら注意を表�
       <h3>AIの数字とグラフを疑う</h3>
       <ul>
         <li><b>終値を1日だけ確かめる</b>　グラフの最後の日の終値を、証券会社や取引所のサイトで自分で見る</li>
-        <li><b>移動平均を1つ検算する</b>　直近5日の終値を足して5で割り、グラフの5日移動平均と合うか（節1の表と同じ計算）</li>
-        <li><b>テクニカルだけで決めない</b>　急な上げ下げの日は、ニュース（節2・第1回の地政学）を必ず見る</li>
+        <li><b>移動平均を1つ検算する</b>　直近5日の終値を足して5で割り、グラフの5日移動平均と合うか（節2の表と同じ計算）</li>
+        <li><b>テクニカルだけで決めない</b>　急な上げ下げの日は、ニュース（節3・第1回の地政学）を必ず見る</li>
         <li><b>判断は自分</b>　サインは一般的な解釈で、投資の助言ではない</li>
       </ul>
     </div>
   </section>
 
-  <!-- ============ 4 提出 ============ -->
+  <!-- ============ 5 提出 ============ -->
   <section>
-    <div class="num">4</div>
+    <div class="num">5</div>
     <div>
       <h2>提出<span class="h2s">　-　Classroom</span></h2>
       <p class="sub">期限 12月13日（日）23:59。次回の授業の前まで。</p>
@@ -784,7 +823,7 @@ PER × ROE が PBR とほぼ一致するか検算し、ずれたら注意を表�
           <thead><tr><th>項目</th><th>中身</th></tr></thead>
           <tbody>
             <tr><td>1 ダッシュボード</td><td class="l">作ったダッシュボードのURL、またはスクリーンショット</td></tr>
-            <tr><td>2 サインの表</td><td class="l">節3 ワーク2の表（直近のクロス・MACD・うねり・来週の予想）</td></tr>
+            <tr><td>2 サインの表</td><td class="l">節4 ワーク2の表（直近のクロス・MACD・うねり・来週の予想）</td></tr>
             <tr><td>3 検算</td><td class="l">5日移動平均を1つ自分で計算し、グラフの値と合ったか</td></tr>
             <tr><td>4 ひとこと</td><td class="l">テスラ株を持っていたら、SpaceXとの合併に賛成か。理由を2〜3行で</td></tr>
           </tbody>
@@ -794,9 +833,9 @@ PER × ROE が PBR とほぼ一致するか検算し、ずれたら注意を表�
     </div>
   </section>
 
-  <!-- ============ 5 復習クイズ ============ -->
+  <!-- ============ 6 復習クイズ ============ -->
   <section>
-    <div class="num">5</div>
+    <div class="num">6</div>
     <div>
       <h2>復習クイズ<span class="h2s">　-　出題範囲</span></h2>
       <p class="sub">授業の後に Google フォームで回答する。</p>
@@ -809,14 +848,14 @@ PER × ROE が PBR とほぼ一致するか検算し、ずれたら注意を表�
     </div>
   </section>
 
-  <!-- ============ 6 出典 ============ -->
+  <!-- ============ 7 出典 ============ -->
   <section>
-    <div class="num">6</div>
+    <div class="num">7</div>
     <div>
       <h2>出典・参考</h2>
       <ul class="src">
-        <li>節1：廻「移動平均・MACD・うねり」（Day10 経済用語）。チャートは説明用の架空データ</li>
-        <li>節2：田村「マスク帝国の統合と日本」（2026年12月2日時点の公開報道をもとに作成）。「分析」「推定」は報道と現地報告からの見立て</li>
+        <li>節2：廻「移動平均・MACD・うねり」（Day10 経済用語）。チャートは説明用の架空データ</li>
+        <li>節3：田村「マスク帝国の統合と日本」（2026年12月2日時点の公開報道をもとに作成）。「分析」「推定」は報道と現地報告からの見立て</li>
         <li><a href="https://www.cnbc.com/2026/11/30/tesla-spacex-merger-investors.html">CNBC：Tesla-SpaceX merger talks: 3 key questions for investors（2026/11/30）</a></li>
         <li><a href="https://satnews.com/2026/12/01/spacex-and-tesla-advance-all-stock-merger-talks-amid-ai-and-chip-push/">SatNews：SpaceX and Tesla Advance All-Stock Merger Talks（2026/12/1）</a></li>
         <li><a href="https://www.bloomberg.com/news/articles/2026-11-12/spacex-and-tesla-talks-on-record-merger-are-said-to-progress">Bloomberg：SpaceX, Tesla Merger Talks Advance Toward Record Deal（2026/11/12）</a></li>
