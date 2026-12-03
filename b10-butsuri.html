@@ -619,7 +619,7 @@ td strong{font-weight:800}
       <text class="ta" x="294" y="140" text-anchor="middle">高速転送</text>
       <text class="ts" x="294" y="158" text-anchor="middle">重みを運ぶ</text>
       <g stroke="var(--muted)" stroke-width=".8" stroke-dasharray="3 3"><line x1="492" y1="100" x2="540" y2="70"/><line x1="462" y1="150" x2="540" y2="130"/><line x1="492" y1="198" x2="540" y2="190"/><line x1="530" y1="214" x2="540" y2="236"/></g>
-      <text class="t" x="546" y="74">DRAMを8〜12層</text>
+      <text class="t" x="546" y="74">DRAMを8〜16層</text>
       <text class="t" x="546" y="134">貫通電極（TSV）</text>
       <text class="t" x="546" y="194">ベースダイ</text>
       <text class="ts" x="546" y="244">インターポーザ</text>
@@ -688,42 +688,32 @@ td strong{font-weight:800}
     <div class="kotoba"><div class="kt">視聴ポイント</div><ul class="points"><li>上の断面図のどの部分が映っているか</li><li>ラック・配線・冷却設備の実物</li><li>なぜ北海道・石狩に建てるのか（電力・気候・土地）</li><li>日本のクラウド事業者の例（10章の企業表）</li></ul></div>
   </div>
   <div class="kpis">
-    <div class="kpi"><div class="v">数十〜100kW超</div><div class="l">AI向けラック1台の消費電力（目安）</div></div>
+    <div class="kpi"><div class="v">100kW超</div><div class="l">最新AIラック1台の消費電力（約120〜140kW。2027年に600kW級を計画）</div></div>
     <div class="kpi"><div class="v">数kW〜10kW</div><div class="l">従来型サーバーラック1台（目安）</div></div>
     <div class="kpi"><div class="v">空冷 → 液冷</div><div class="l">高発熱化による冷却方式の移行</div></div>
   </div>
   <ul class="points">
     <li>立地条件＝電力確保、冷却、通信回線、土地</li>
     <li>Anthropicは自社でチップを作らず、クラウド事業者のデータセンターを利用</li>
-    <li>使用チップ：Google TPU、AWS Trainium、NVIDIA GPU（公開情報ベース）</li>
+    <li>使用チップ：Google TPU、AWS Trainium、NVIDIA GPU（公開情報ベース）。2027年からGoogle TPUを数GW規模で追加予定（2026年4月発表）</li>
   </ul>
 </section>
 
 <!-- 7 -->
 <section class="chap" id="s8">
-  <div class="chap-head"><div class="chap-no">08</div><h2>1チップあたりのトランジスタ数</h2><p class="chap-lead">50年で約1億倍。対数目盛り。</p></div>
+  <div class="chap-head"><div class="chap-no">08</div><h2>1チップあたりのトランジスタ数</h2><p class="chap-lead">55年で約1.5億倍。対数目盛り。</p></div>
   <figure class="fig scroll">
-    <svg viewBox="0 0 900 400" role="img" aria-label="チップ1個あたりのトランジスタ数の推移を対数目盛りで示す横棒グラフ">
-      <g stroke="var(--line)"><line x1="200" y1="20" x2="200" y2="350"/><line x1="400" y1="20" x2="400" y2="350"/><line x1="600" y1="20" x2="600" y2="350"/><line x1="800" y1="20" x2="800" y2="350"/></g>
-      <g class="ts" text-anchor="middle"><text x="200" y="372">1千</text><text x="400" y="372">100万</text><text x="600" y="372">10億</text><text x="800" y="372">1兆</text></g>
-      <g class="t" text-anchor="end">
-        <text x="188" y="45">1971 Intel 4004</text><text x="188" y="85">1993 Pentium</text><text x="188" y="125">2000 Pentium 4</text><text x="188" y="165">2006 Core 2 Duo</text>
-        <text x="188" y="205">2017 NVIDIA V100</text><text x="188" y="245">2020 NVIDIA A100</text><text x="188" y="285">2022 NVIDIA H100</text><text x="188" y="325">2024 NVIDIA B200</text>
-      </g>
-      <g fill="var(--blue)">
-        <rect x="200" y="32" width="8" height="20"/><rect x="200" y="72" width="164" height="20"/><rect x="200" y="112" width="238" height="20"/><rect x="200" y="152" width="302" height="20"/>
-      </g>
-      <g fill="var(--accent)">
-        <rect x="200" y="192" width="429" height="20"/><rect x="200" y="232" width="461" height="20"/><rect x="200" y="272" width="474" height="20"/><rect x="200" y="312" width="504" height="20"/>
-      </g>
-      <g class="ts">
-        <text x="216" y="47">約2,300</text><text x="372" y="87">約310万</text><text x="446" y="127">約4,200万</text><text x="510" y="167">約2.9億</text>
-        <text x="637" y="207">約211億</text><text x="669" y="247">約542億</text><text x="682" y="287">約800億</text><text x="712" y="327">約2,080億</text>
-      </g>
+    <svg viewBox="0 0 900 440" role="img" aria-label="チップ1個あたりのトランジスタ数の推移を対数目盛りで示す横棒グラフ">
+      <g stroke="var(--line)"><line x1="200" y1="20" x2="200" y2="390"/><line x1="400" y1="20" x2="400" y2="390"/><line x1="600" y1="20" x2="600" y2="390"/><line x1="800" y1="20" x2="800" y2="390"/></g>
+      <g class="ts" text-anchor="middle"><text x="200" y="412">1千</text><text x="400" y="412">100万</text><text x="600" y="412">10億</text><text x="800" y="412">1兆</text></g>
+      <g class="t" text-anchor="end"><text x="188" y="45">1971 Intel 4004</text><text x="188" y="85">1993 Pentium</text><text x="188" y="125">2000 Pentium 4</text><text x="188" y="165">2006 Core 2 Duo</text><text x="188" y="205">2017 NVIDIA V100</text><text x="188" y="245">2020 NVIDIA A100</text><text x="188" y="285">2022 NVIDIA H100</text><text x="188" y="325">2024 NVIDIA B200</text><text x="188" y="365">2026 NVIDIA Rubin</text></g>
+      <g fill="var(--blue)"><rect x="200" y="32" width="24" height="20"/><rect x="200" y="72" width="233" height="20"/><rect x="200" y="112" width="308" height="20"/><rect x="200" y="152" width="364" height="20"/></g>
+      <g fill="var(--accent)"><rect x="200" y="192" width="488" height="20"/><rect x="200" y="232" width="516" height="20"/><rect x="200" y="272" width="527" height="20"/><rect x="200" y="312" width="555" height="20"/><rect x="200" y="352" width="568" height="20"/></g>
+      <g class="ts"><text x="232" y="47">約2,300</text><text x="441" y="87">約310万</text><text x="516" y="127">約4,200万</text><text x="572" y="167">約2.9億</text><text x="696" y="207">約211億</text><text x="724" y="247">約542億</text><text x="735" y="287">約800億</text><text x="763" y="327">約2,080億</text><text x="776" y="367">約3,360億</text></g>
       <rect x="610" y="26" width="12" height="12" fill="var(--blue)"/><text class="ts" x="628" y="37">PC向けCPU</text>
       <rect x="720" y="26" width="12" height="12" fill="var(--accent)"/><text class="ts" x="738" y="37">AI向けGPU</text>
     </svg>
-    <figcaption>各社公表値に基づく概数。B200は2枚のダイの合計。</figcaption>
+    <figcaption>各社公表値に基づく概数。B200・Rubinは2枚のダイの合計。Rubinは2026年1月発表・同年後半に出荷開始。</figcaption>
   </figure>
 </section>
 
