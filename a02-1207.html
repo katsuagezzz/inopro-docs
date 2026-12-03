@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="2年・3年共通 第2回（2026年12月7日）。経済・株式用語：うねり・移動平均・MACD（テクニカル）。地政学：マスク帝国の統合と日本（SpaceX×テスラの合併）。AIアプリ生成：株価ダッシュボード。提出と復習クイズの出題範囲。">
+<title>うねりを読む - 株価ダッシュボード</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+  /* ===== tokens ===== イノプロB共通のポップ配色。構造・タイポは全資料共通 ===== */
+  :root{
+    --plane:#fdfaf4;
+    --surface:#ffffff;
+    --ink:#141019;
+    --ink-2:#5b5468;
+    --muted:#8d869b;
+    --rule:#e9e2f2;
+    --axis:#cfc7de;
+    --ring:rgba(20,16,25,0.12);
+    --s1:#4361ee;
+    --s2:#f8550d;
+    --s3:#0fb87f;
+    --s4:#ffb300;
+    --pop:#ff3d81;
+    --fill-in:#eef1ff;
+    --chip-o:#0fb87f;
+    --chip-x:#8d869b;
+    --sans:"Noto Sans JP","Hiragino Sans",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --plane:#120f18; --surface:#1d1926;
+      --ink:#ffffff; --ink-2:#c7c0d6; --muted:#918aa1;
+      --rule:#2e2840; --axis:#3d3653; --ring:rgba(255,255,255,0.14);
+      --s1:#6b83ff; --s2:#ff7a3d; --s3:#1fd396; --s4:#ffc233;
+      --pop:#ff5f97;
+      --fill-in:#242041;
+      --chip-o:#1fd396; --chip-x:#918aa1;
+    }
+  }
+  :root[data-theme="dark"]{
+    --plane:#120f18; --surface:#1d1926;
+    --ink:#ffffff; --ink-2:#c7c0d6; --muted:#918aa1;
+    --rule:#2e2840; --axis:#3d3653; --ring:rgba(255,255,255,0.14);
+    --s1:#6b83ff; --s2:#ff7a3d; --s3:#1fd396; --s4:#ffc233;
+    --pop:#ff5f97;
+    --fill-in:#242041;
+    --chip-o:#1fd396; --chip-x:#918aa1;
+  }
+  html{color-scheme:light dark;}
+  *{box-sizing:border-box;}
+  img{max-width:100%;}
+  [hidden]{display:none!important;}
+
+  body{
+    margin:0; background:var(--plane); color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px; margin:0 auto; padding-block:40px 88px; padding-left:24px; padding-right:24px;}
+  @media (max-width:640px){ .wrap{padding-left:16px; padding-right:16px; padding-block:28px 64px;} }
+
+  /* ---------- header ---------- */
+  .eyebrow{
+    display:inline-block; font-family:var(--mono); font-size:11.5px; letter-spacing:.08em;
+    color:#fff; background:var(--pop); padding:5px 11px; border-radius:999px;
+  }
+  h1{font-size:clamp(28px,5vw,42px); font-weight:900; letter-spacing:-.02em; margin:12px 0 18px; line-height:1.15;}
+  h1 em{font-style:normal; background:linear-gradient(transparent 62%, var(--s4) 62%);}
+  .facts{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;}
+  .facts div{flex:1 1 170px; padding:10px 14px; min-width:0; background:var(--surface); border:1px solid var(--ring); border-radius:12px;}
+  .facts dt{font-family:var(--mono); font-size:10.5px; color:var(--muted); letter-spacing:.06em;}
+  .facts dd{margin:2px 0 0; font-size:13.5px; font-weight:700;}
+
+  /* ---------- section ---------- */
+  section{
+    display:grid; grid-template-columns:44px minmax(0,1fr); gap:0 16px;
+    padding-top:36px; margin-top:34px; border-top:3px solid var(--ink);
+  }
+  section:first-of-type{margin-top:36px;}
+  @media (max-width:640px){ section{grid-template-columns:minmax(0,1fr); gap:0;} .num{margin-bottom:8px;} }
+  .num{
+    font-family:var(--mono); font-size:16px; font-weight:700; color:#fff; background:var(--ink);
+    width:32px; height:32px; border-radius:999px; display:flex; align-items:center; justify-content:center; line-height:1;
+  }
+  section:nth-of-type(1) .num{background:var(--s1);}
+  section:nth-of-type(2) .num{background:var(--s2);}
+  section:nth-of-type(3) .num{background:var(--s3);}
+  section:nth-of-type(4) .num{background:var(--s4);}
+  section:nth-of-type(5) .num{background:var(--pop);}
+  section:nth-of-type(6) .num{background:var(--s1);}
+  section:nth-of-type(7) .num{background:var(--ink);}
+  h2{font-size:23px; font-weight:900; margin:0 0 4px; line-height:1.3; letter-spacing:-.01em;}
+  .sub{font-family:var(--mono); font-size:12px; color:var(--ink-2); margin:0 0 20px;}
+  h3{
+    font-size:13px; font-weight:700; margin:28px 0 10px; letter-spacing:.02em; color:var(--ink);
+    display:inline-block; border-bottom:3px solid var(--s4); padding-bottom:2px;
+  }
+  h3:first-child{margin-top:0;}
+  h4{font-size:12px; font-weight:700; margin:20px 0 8px; letter-spacing:.02em; color:var(--ink-2);}
+  p{margin:0 0 14px; font-size:14px;}
+  .ans{margin-top:12px;}
+  .ans > :last-child{margin-bottom:0;}
+
+  /* ---------- formula ---------- */
+  .formula{
+    font-family:var(--mono); font-size:14px; font-weight:500;
+    background:var(--surface); border:1px solid var(--ring); border-left:5px solid var(--s1); border-radius:12px;
+    padding:12px 14px; margin:0 0 20px; overflow-x:auto; white-space:pre; line-height:1.85;
+  }
+
+  /* ---------- list ---------- */
+  ul{margin:0 0 18px; padding-left:0; list-style:none;}
+  li{padding:7px 0 7px 20px; border-bottom:1px solid var(--rule); font-size:14px; position:relative;}
+  li::before{content:""; position:absolute; left:2px; top:15px; width:8px; height:8px; border-radius:999px; background:var(--s4);}
+  li b{font-weight:700;}
+
+  /* ---------- number tiles ---------- */
+  .tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin:0 0 22px;}
+  .tile{background:var(--surface); border:1px solid var(--ring); border-radius:14px; padding:12px 14px;}
+  .tile dt{font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; color:var(--muted);}
+  .tile dd{margin:4px 0 0; font-family:var(--mono); font-size:24px; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.15;}
+  .tile .u{font-size:12px; font-weight:500; color:var(--ink-2); margin-left:2px;}
+  .tile.t1 dd{color:var(--s1);} .tile.t2 dd{color:var(--s2);} .tile.t3 dd{color:var(--s3);}
+
+  /* ---------- table ---------- */
+  .tw{overflow-x:auto; margin:0 0 22px; border:1px solid var(--ring); border-radius:14px; background:var(--surface);}
+  table{border-collapse:collapse; width:100%; font-size:13.5px; min-width:440px;}
+  caption{caption-side:top; text-align:left; font-family:var(--mono); font-size:11px; letter-spacing:.05em; color:var(--muted); padding:10px 12px 8px;}
+  th,td{padding:8px 12px; text-align:right; border-bottom:1px solid var(--rule); white-space:nowrap;}
+  th:first-child,td:first-child{text-align:left;}
+  thead th{font-size:11.5px; font-weight:700; color:var(--ink-2); background:var(--plane); border-bottom:2px solid var(--axis);}
+  tbody td{font-family:var(--mono); font-variant-numeric:tabular-nums;}
+  tbody td:first-child{font-family:var(--sans); font-weight:500; white-space:normal; min-width:150px;}
+  tbody tr:last-child td{border-bottom:none;}
+  tr.accent td{background:var(--fill-in);}
+  td.blank{background:var(--fill-in); min-width:92px;}
+  td.u{color:var(--muted);}
+  table.words th, table.words td{text-align:left;}
+  table.words tbody td{font-family:var(--sans);}
+  table.mix th:last-child, table.mix td:last-child{text-align:left; font-family:var(--sans);}
+
+  /* ---------- chips ---------- */
+  .chip{
+    display:inline-block; font-family:var(--mono); font-size:11px; font-weight:700; line-height:1;
+    padding:4px 9px; border-radius:999px; color:#fff; background:var(--chip-x);
+  }
+  .chip.o{background:var(--chip-o);}
+  .chip.up{background:var(--s1);}
+  .chip.dn{background:var(--s2);}
+
+  /* ---------- schematic diagram ---------- */
+  .dgwrap{overflow-x:auto;}
+  .stk{overflow-x:auto;}
+  .stk svg{min-width:600px;}
+  .dg{min-width:620px; font-family:var(--mono);}
+  .dg .pane{fill:var(--surface);}
+  .dg .hl{fill:var(--fill-in);}
+  .dg .bs{fill:none; stroke:var(--s1); stroke-width:2.5;}
+  .dg .pl{fill:none; stroke:var(--s2); stroke-width:2.5;}
+  .dg .sp{stroke:var(--axis); stroke-width:1; stroke-dasharray:4 3;}
+  .dg .cash{stroke:var(--s3); stroke-width:3.5; fill:none; stroke-linecap:round;}
+  .dg .cashh{fill:var(--s3);}
+  .dg .keep{stroke:var(--s4); stroke-width:2; fill:none; stroke-dasharray:5 4;}
+  .dg .keeph{fill:var(--s4);}
+  .dg .t{fill:var(--ink); font-size:13px; font-weight:700;}
+  .dg .s{fill:var(--ink-2); font-size:11px;}
+  .dg .lbl{fill:var(--muted); font-size:10.5px; letter-spacing:.05em;}
+  .dg .hd{fill:var(--ink-2); font-size:11.5px; font-weight:700; letter-spacing:.04em;}
+  .dg .cl{fill:var(--s3); font-size:11.5px; font-weight:700;}
+  .dg .kl{fill:var(--s4); font-size:11px; font-weight:700;}
+  .dg .out{stroke:var(--s2); stroke-width:3.5; fill:none; stroke-linecap:round; stroke-linejoin:round;}
+  .dg .outh{fill:var(--s2);}
+  .dg .ol{fill:var(--s2); font-size:11.5px; font-weight:700;}
+  .dg .swap{stroke:var(--s1); stroke-width:2.5; fill:none; stroke-dasharray:5 4;}
+  .dg .swaph{fill:var(--s1);}
+  .dg .sl{fill:var(--s1); font-size:11px; font-weight:700;}
+  .pl5 .r-rev{fill:var(--s3);}
+  .pl5 .r-pf{fill:var(--s1);}
+  .pl5 .r-pf2{fill:var(--pop);}
+  .pl5 .r-cost{fill:var(--surface); stroke:var(--axis); stroke-width:1.5; stroke-dasharray:5 3;}
+  .pl5 .rt{fill:#fff; font-size:13.5px; font-weight:700;}
+  .pl5 .rt.c{fill:var(--ink-2); font-weight:500;}
+  .pl5 .rn{fill:var(--s1); font-size:13px; font-weight:700;}
+  .pl5 .rn.p2{fill:var(--pop);}
+  .pl5 .ar{stroke:var(--s2); stroke-width:2; fill:none;}
+  .pl5 .arh{fill:var(--s2);}
+  .pl5 .at{fill:var(--ink-2); font-size:12px;}
+  .pl5 .ar.hi{stroke:var(--pop); stroke-width:3;}
+  .pl5 .arh.hi{fill:var(--pop);}
+  .pl5 .at.hi{fill:var(--pop); font-size:12.5px; font-weight:700;}
+
+  /* ---------- quadrant ---------- */
+  .quadwrap{overflow-x:auto;}
+  .quad{display:grid; grid-template-columns:76px 1fr 1fr; gap:6px; min-width:440px;}
+  .qh{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--ink-2); text-align:center; padding:4px 0;}
+  .qs{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--ink-2); display:flex; align-items:center;}
+  .qc{border-radius:14px; padding:10px 12px; background:var(--surface); border:2px solid var(--ring); font-size:12.5px;}
+  .qc b{display:block; font-family:var(--mono); font-size:11px; margin-bottom:5px;}
+  .qc.c1{border-color:var(--s1);} .qc.c1 b{color:var(--s1);}
+  .qc.c2{border-color:var(--s2);} .qc.c2 b{color:var(--s2);}
+  .qc.c3{border-color:var(--s3);} .qc.c3 b{color:var(--s3);}
+  .qc.c4{border-color:var(--axis);} .qc.c4 b{color:var(--muted);}
+  .qc ul{margin:0;} .qc li{border:none; padding:3px 0 3px 14px; font-size:12.5px;}
+  .qc li::before{top:12px; width:5px; height:5px;}
+
+  /* ---------- chart ---------- */
+  figure{margin:0 0 22px; background:var(--surface); border:1px solid var(--ring); border-radius:16px; padding:14px 12px 12px;}
+  .ctitle{display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-family:var(--mono); font-size:11px; letter-spacing:.05em; color:var(--muted); padding:0 2px 10px; flex-wrap:wrap;}
+  .legend{display:flex; gap:14px; flex-wrap:wrap; padding:10px 2px 0;}
+  .lg{display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:11.5px; color:var(--ink-2);}
+  .lg i{width:14px; height:3px; display:inline-block; border-radius:2px;}
+  .lg i.sq{height:10px; width:10px; border-radius:3px;}
+  svg{display:block; width:100%; height:auto; overflow:visible; margin-inline:auto;}
+  .gl{stroke:var(--rule); stroke-width:1;}
+  .ax{stroke:var(--axis); stroke-width:1.5;}
+  .tk{fill:var(--muted); font-family:var(--mono); font-size:10.5px;}
+  .vl{fill:var(--ink); font-family:var(--mono); font-size:11.5px; font-weight:700;}
+  .el{font-family:var(--mono); font-size:11px; font-weight:700; fill:var(--ink-2);}
+  .ln{fill:none; stroke-width:2.5; stroke-linejoin:round; stroke-linecap:round;}
+  .tip{position:fixed; z-index:50; pointer-events:none; opacity:0; background:var(--ink); color:var(--plane); font-family:var(--mono); font-size:11.5px; padding:6px 9px; border-radius:8px; white-space:pre; transition:opacity .1s;}
+
+  /* ---------- exercise / exam ---------- */
+  details{border:1px solid var(--ring); border-radius:12px; background:var(--surface); padding:10px 14px; margin:0 0 12px;}
+  summary{cursor:pointer; font-size:14px; font-weight:700;}
+  details p{margin:10px 0 0; font-family:var(--mono); font-size:13px; white-space:pre-line;}
+  .q{background:var(--surface); border:1px solid var(--ring); border-left:5px solid var(--pop); border-radius:12px; padding:12px 14px; margin:0 0 12px; font-size:14px;}
+  .q .qn{font-family:var(--mono); font-size:11px; color:var(--pop); font-weight:700; display:block; margin-bottom:4px;}
+
+  /* ---------- note / sources ---------- */
+  .note{padding:12px 14px; background:var(--fill-in); border:1px solid var(--ring); border-radius:12px; font-size:13px; color:var(--ink-2); margin:0 0 20px;}
+  .note b{color:var(--ink);}
+  a{color:var(--s1); text-decoration-thickness:1px; text-underline-offset:2px;}
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--pop); outline-offset:2px;}
+  .src{font-size:12.5px; color:var(--ink-2);}
+  .src li{padding-left:20px; font-family:var(--sans);}
+  .src code{font-family:var(--mono); font-size:11.5px;}
+
+  /* ---------- nav ---------- */
+  .nav{display:flex; flex-wrap:wrap; gap:8px; margin-top:34px; padding-top:22px; border-top:3px solid var(--ink);}
+  .nav a{flex:1 1 220px; background:var(--surface); border:1px solid var(--ring); border-radius:12px; padding:12px 14px; text-decoration:none; color:var(--ink); font-size:14px; font-weight:700;}
+  .nav a:hover{border-color:var(--s1);}
+  .nav a b{display:block; font-family:var(--mono); font-size:10.5px; color:var(--muted); font-weight:500; letter-spacing:.06em; margin-bottom:3px;}
+
+
+  /* ---------- three viewpoints ---------- */
+  .eyes{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin:0 0 22px;}
+  .eye{background:var(--surface); border:1px solid var(--ring); border-top:6px solid var(--s1); border-radius:14px; padding:12px 14px;}
+  .eye.e2{border-top-color:var(--s2);} .eye.e3{border-top-color:var(--s3);}
+  .eye .who{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--s1);}
+  .eye.e2 .who{color:var(--s2);} .eye.e3 .who{color:var(--s3);}
+  .eye .q2{font-size:15px; font-weight:900; margin:4px 0 8px; line-height:1.4;}
+  .eye .m{font-family:var(--mono); font-size:12px; color:var(--ink-2); line-height:1.7;}
+  .eye .m b{color:var(--ink);}
+  .chip.e1{background:var(--s1);} .chip.e2{background:var(--s2);} .chip.e3{background:var(--s3);}
+  .chip.warn{background:var(--pop);}
+  .steps{counter-reset:st;}
+  .steps li{padding-left:34px;}
+  .steps li::before{
+    counter-increment:st; content:counter(st); background:var(--ink); color:#fff;
+    width:20px; height:20px; top:8px; left:0; font-family:var(--mono); font-size:11px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  @media print{
+    body{background:#fff;}
+    section{break-inside:avoid;}
+    figure,.tw{break-inside:avoid;}
+  }
+  td.l{text-align:left; font-family:var(--sans);}
+  .form-link{display:inline-block; margin:0 0 22px; padding:11px 18px; background:var(--pop); color:#fff; font-weight:700; font-size:14px; text-decoration:none; border-radius:999px;}
+  .form-link:hover{filter:brightness(1.08);}
+  .form-link:focus-visible{outline:2px solid var(--s1); outline-offset:2px;}
+  table.txt th{text-align:left;}
+  table.wrap td.l{white-space:normal; min-width:120px;}
+  .h2s{font-size:15px; font-weight:500; color:var(--ink-2);}
+  table.form{font-size:12.5px;}
+  table.form th,table.form td{padding:8px 7px;}
+  table.form tbody td:first-child{min-width:0;}
+  details{margin:0 0 20px;}
+
+  /* ---------- 一覧へ戻る（ページ上部） ---------- */
+  .backtop{padding-block:14px 0;}
+  .backtop a{display:inline-block; font-family:var(--mono,inherit); font-size:11.5px; font-weight:500; letter-spacing:.06em; color:inherit; opacity:.62; text-decoration:none;}
+  .backtop a:hover{opacity:1; text-decoration:underline;}
+  .backtop a:focus-visible{opacity:1;}
+  @media print{ .backtop{display:none;} }
+
+  /* ===== 中間選挙の議席図・地図（Cook Political Report の評価色。両モード共通） ===== */
+  figure.elx .sx{overflow-x:auto;}
+  figure.elx .sx svg{min-width:600px;}
+  .elx .st{stroke:var(--surface); stroke-width:1;}
+  .elx .r-SR{fill:#b2182b;} .elx .r-LiR{fill:#d6604d;} .elx .r-LeR{fill:#f4a582;} .elx .r-T{fill:#f2c94c;}
+  .elx .r-LeD{fill:#92c5de;} .elx .r-LiD{fill:#4393c3;} .elx .r-SD{fill:#2166ac;}
+  .elx .p-D{fill:#2166ac;} .elx .p-R{fill:#b2182b;} .elx .p-V{fill:var(--rule);} .elx .p-I{fill:#8a94a6;}
+  .elx .n-RR{fill:#f2dede;} .elx .n-DD{fill:#dde7f3;} .elx .n-RD{fill:#e9e4ef;}
+  .elx .sl{font-size:11px; font-weight:800; fill:#1d2330;} .elx .sl.w{fill:#fff;} .elx .sl.tu{font-size:12.5px;}
+  .elx .sl.nl,.elx .sl.cl{fill:var(--ink-2);} .elx .pd{font-size:8.5px; font-weight:700;}
+  .elx .lead{stroke:var(--muted); stroke-width:.8; fill:none;}
+  .elx .bl{font-size:11.5px; font-weight:800; fill:#1d2330;} .elx .bl.w{fill:#fff;} .elx .bl.nn{fill:var(--ink-2);}
+  .elx .lab{font-size:12.5px; font-weight:700; fill:var(--ink);}
+  .elx .tc{font-size:11.5px; fill:var(--muted);}
+  .elx .mj{stroke:var(--ink); stroke-width:1.5; stroke-dasharray:5 4; fill:none;}
+  .clg{display:flex; flex-wrap:wrap; gap:6px 14px; padding:10px 2px 0; font-size:12px; color:var(--ink-2);}
+  .clg span{display:inline-flex; align-items:center; gap:5px;}
+  .clg i{display:inline-block; width:13px; height:13px; border-radius:3px; border:1px solid var(--ring);}
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .elx .n-RR{fill:#4a3036;} :root:not([data-theme="light"]) .elx .n-DD{fill:#2a3850;} :root:not([data-theme="light"]) .elx .n-RD{fill:#3a3346;} }
+  :root[data-theme="dark"] .elx .n-RR{fill:#4a3036;} :root[data-theme="dark"] .elx .n-DD{fill:#2a3850;} :root[data-theme="dark"] .elx .n-RD{fill:#3a3346;}
+
+  /* ===== ビジネスモデルの流れ図 ===== */
+  .bm{display:grid; grid-template-columns:1fr 28px 1.15fr 28px 1fr; gap:6px; align-items:stretch; margin:0 0 10px;}
+  .bm .col{display:flex; flex-direction:column; gap:6px;}
+  .bm .hd{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--muted); letter-spacing:.04em; text-align:center;}
+  .bm .bx{background:var(--surface); border:2px solid var(--ring); border-radius:12px; padding:9px 11px; font-size:12.5px; line-height:1.5;}
+  .bm .bx b{display:block; font-size:13px;}
+  .bm .bx small{color:var(--ink-2);}
+  .bm .in{border-color:var(--s1);} .bm .in b{color:var(--s1);}
+  .bm .me{border-color:var(--pop); background:var(--fill-in);} .bm .me b{color:var(--pop);}
+  .bm .out{border-color:var(--s2);} .bm .out b{color:var(--s2);}
+  .bm .ar{display:flex; align-items:center; justify-content:center; font-size:20px; color:var(--muted);}
+  @media (max-width:640px){ .bm{grid-template-columns:1fr;} .bm .ar{transform:rotate(90deg); height:22px;} }
+
+  /* ===== プロンプト（クリックでコピー） ===== */
+  .prompt{white-space:pre-wrap; cursor:copy; border-left-color:var(--pop); font-size:13px; position:relative;}
+  .prompt::after{content:"クリックでコピー"; position:absolute; top:8px; right:10px; font-size:10px; color:var(--muted);}
+  .prompt.copied::after{content:"コピーしました"; color:var(--s3);}
+  ol.steps{list-style:none; padding:0; margin:0 0 18px;}
+
+  /* ===== テクニカルのチャート（節1） ===== */
+  :root{--price:#9a9a9a; --grid:var(--rule); --text:var(--ink); --text2:var(--ink-2); --pos:#84b9f3; --neg:#f19a9a; --zero:var(--axis);}
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){--price:#7a7a7a; --pos:#1b64be; --neg:#a33c3c;} }
+  :root[data-theme="dark"]{--price:#7a7a7a; --pos:#1b64be; --neg:#a33c3c;}
+  .controls{display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; margin:0 0 10px; font-size:13px; color:var(--ink-2);}
+  .controls label{display:flex; align-items:center; gap:8px;}
+  .controls input[type=range]{width:140px; accent-color:var(--s1);}
+  .controls output{font-family:var(--mono); font-weight:700; min-width:3.2em; color:var(--ink);}
+  .seg{display:inline-flex; border:1px solid var(--ring); border-radius:999px; overflow:hidden;}
+  .seg button{border:0; background:var(--surface); color:var(--ink); padding:6px 14px; font:inherit; font-size:12.5px; cursor:pointer; min-height:32px;}
+  .seg button[aria-pressed="true"]{background:var(--ink); color:var(--plane);}
+  .seg button:focus-visible{outline:2px solid var(--pop); outline-offset:-2px;}
+  .tlegend{display:flex; flex-wrap:wrap; gap:6px 16px; font-family:var(--mono); font-size:11.5px; color:var(--ink-2); margin:2px 0 4px;}
+  .tlegend i{display:inline-block; width:18px; height:0; border-top:2px solid; vertical-align:middle; margin-right:6px;}
+  .tlegend i.bar{height:10px; width:10px; border:0; border-radius:2px;}
+  .chart{position:relative; width:100%;}
+  .chart svg{display:block; width:100%; overflow:visible;}
+  .chart text{font-family:var(--mono);}
+  .ctip{position:absolute; pointer-events:none; background:var(--surface); border:1px solid var(--ring); border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,.12); padding:7px 10px; font-family:var(--mono); font-size:11.5px; line-height:1.55; white-space:nowrap; opacity:0; transition:opacity .08s; z-index:5;}
+  .ctip .h{font-weight:700; margin-bottom:2px;}
+  .ctip .r{display:flex; align-items:center; gap:6px;}
+  .ctip .r i{width:12px; border-top:2px solid; display:inline-block;}
+  .ctip .r span.v{margin-left:auto; padding-left:14px; font-weight:700;}
+  .stat{font-size:13px; color:var(--ink-2); margin:6px 0 0;}
+  .stat b{color:var(--ink); font-family:var(--mono);}
+  .cap{font-size:12px; color:var(--muted); margin:6px 0 0;}
+
+  /* ===== ルートマップ（節2） ===== */
+  .route{list-style:none; margin:8px 0 6px; padding:0; display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); position:relative; counter-reset:none;}
+  .route::before{content:""; position:absolute; left:5%; right:5%; top:13px; height:5px; border-radius:3px; background:linear-gradient(90deg,var(--s1) 0 58%,var(--s4) 58% 78%,var(--pop) 78%);}
+  .route li{position:relative; padding:36px 4px 0; text-align:center; font-size:12px; line-height:1.45; color:var(--ink-2); border:0;}
+  .route li::before{content:""; position:absolute; top:4px; left:50%; transform:translateX(-50%); width:22px; height:22px; border-radius:50%; background:var(--surface); border:5px solid var(--s1);}
+  .route li.r::before{border-color:var(--s4);}
+  .route li.e::before{border-color:var(--pop); border-style:dashed;}
+  .route li.now::before{background:var(--pop); border-color:var(--surface); box-shadow:0 0 0 4px var(--pop);}
+  .route b{display:block; color:var(--ink); font-family:var(--mono); font-size:12px;}
+  .rkey{display:flex; flex-wrap:wrap; gap:14px; margin:6px 0 22px; font-size:12px; color:var(--ink-2);}
+  .rkey span::before{content:""; display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:6px; vertical-align:-1px;}
+  .rkey .k1::before{background:var(--s1);} .rkey .k2::before{background:var(--s4);} .rkey .k3::before{border:2px dashed var(--pop);}
+  @media (max-width:760px){
+    .route{grid-template-columns:1fr;}
+    .route::before{left:13px; right:auto; top:8px; bottom:8px; width:5px; height:auto; background:linear-gradient(var(--s1) 0 58%,var(--s4) 58% 78%,var(--pop) 78%);}
+    .route li{text-align:left; padding:2px 0 12px 42px;}
+    .route li::before{left:16px; top:4px;}
+    .route b{display:inline; margin-right:8px;}
+  }
+
+  /* ===== カード（節2） ===== */
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:8px; margin:0 0 18px;}
+  .cardx{background:var(--surface); border:1px solid var(--ring); border-radius:14px; padding:12px 14px; font-size:13.5px;}
+  .cardx > b{display:block; font-size:14.5px; margin:4px 0 6px;}
+  .cardx p{font-size:13px; margin:0;}
+  .cardx .ground{margin-top:8px; padding-top:8px; border-top:1px dashed var(--axis); color:var(--ink-2); font-size:12.5px;}
+  .tg{display:inline-block; font-family:var(--mono); font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:999px; color:#fff;}
+  .tg.f{background:var(--s3);} .tg.i{background:var(--pop);}
+</style>
+</head>
+<body>
+<div class="wrap backtop"><a href="index.html">← 資料一覧</a></div>
+<div class="wrap">
+
+  <!-- ============ header ============ -->
+  <header>
+    <div class="eyebrow">2年・3年共通　第2回　2026年12月7日（月）　90分</div>
+    <h1>うねりを読む - <em>株価ダッシュボード</em></h1>
+    <dl class="facts">
+      <div><dt>経済・株式用語（廻）</dt><dd>テクニカル　うねり・移動平均・MACD</dd></div>
+      <div><dt>地政学（田村）</dt><dd>マスク帝国の統合と日本　SpaceX×テスラ</dd></div>
+      <div><dt>AIアプリ生成（秋山）</dt><dd>株価ダッシュボード　移動平均とMACDを自分の銘柄で</dd></div>
+      <div><dt>提出</dt><dd>自分のダッシュボードと、来週の予想</dd></div>
+    </dl>
+  </header>
+
+  <!-- ============ 1 テクニカル ============ -->
+  <section>
+    <div class="num">1</div>
+    <div>
+      <h2>移動平均・MACD・うねり<span class="h2s">　-　経済・株式用語（廻）</span></h2>
+      <p class="sub">株価チャートのギザギザの奥にある「大きな波＝うねり」を、どう見つけ、どう勢いを測るか。テクニカル分析の定番の道具2つを、うねりという考え方でつなげる。</p>
+
+      <dl class="tiles">
+        <div class="tile t1"><dt>① うねり</dt><dd>観察<span class="u">大きな波＋ノイズ</span></dd></div>
+        <div class="tile t2"><dt>② 移動平均</dt><dd>見る<span class="u">ノイズをならす</span></dd></div>
+        <div class="tile t3"><dt>③ MACD</dt><dd>測る<span class="u">勢いと転換点</span></dd></div>
+      </dl>
+
+      <h3>まず全体像</h3>
+      <div class="bm">
+        <div class="col"><div class="hd">観察する</div><div class="bx in"><b>株価</b><small>うねり（大きな波）＋ ノイズ（日々のブレ）</small></div></div>
+        <div class="ar">→</div>
+        <div class="col"><div class="hd">見る</div><div class="bx me"><b>移動平均</b><small>ノイズをならし、上昇か下降か、うねりの向きが見える</small></div></div>
+        <div class="ar">→</div>
+        <div class="col"><div class="hd">測る</div><div class="bx out"><b>MACD</b><small>うねりの勢い・向きが変わる兆しを数字にする</small></div></div>
+      </div>
+      <p class="note">この節のチャートはすべて説明用に作った<b>架空の株価データ</b>（大きな波＋ゆるやかな上昇トレンド＋ランダムなノイズ）。実在の銘柄ではない。</p>
+
+      <h3>うねり　相場の「大きな波」</h3>
+      <p>海にたとえると、株価には<b>潮の満ち引き（長期の流れ）</b>、<b>うねり（数週間〜数か月の波）</b>、<b>さざ波（日々のブレ）</b>が重なっている。19世紀末にダウ理論を唱えたチャールズ・ダウも使ったたとえで、相場には「主要トレンド・二次トレンド・小トレンド」の階層があると考える。</p>
+      <figure>
+        <div class="controls" role="group" aria-label="表示の切り替え">
+          <span>表示</span>
+          <div class="seg" id="uneriSeg">
+            <button type="button" data-mode="price" aria-pressed="true">株価だけ</button>
+            <button type="button" data-mode="both" aria-pressed="false">うねりを重ねる</button>
+          </div>
+        </div>
+        <div class="tlegend" id="lg1"></div>
+        <div class="chart" id="c1"></div>
+        <p class="cap">「うねりを重ねる」を押すと、この架空データを作るときに使った“本当の波”が出る。ギザギザの奥に滑らかな波が隠れている。</p>
+      </figure>
+      <p>現実の株価では、この“本当の波”は誰にも見えない。だから<b>過去の価格から推定する道具</b>が要る。それが次の移動平均。</p>
+
+      <h4>経済にも「うねり」がある　景気循環</h4>
+      <div class="tw">
+        <table class="txt wrap">
+          <caption>景気循環の4つの波</caption>
+          <thead><tr><th>名前</th><th>周期の目安</th><th>主な原因とされるもの</th></tr></thead>
+          <tbody>
+            <tr><td>キチンの波</td><td class="l">約40か月</td><td class="l">企業の在庫の積み増し・調整</td></tr>
+            <tr><td>ジュグラーの波</td><td class="l">約10年</td><td class="l">工場・機械などの設備投資</td></tr>
+            <tr><td>クズネッツの波</td><td class="l">約20年</td><td class="l">住宅・ビルなどの建設需要</td></tr>
+            <tr><td>コンドラチェフの波</td><td class="l">約50年</td><td class="l">技術革新（蒸気機関、電気、ITなど）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>株価は景気の先を読んで動くといわれ、景気のうねりと株価のうねりは深く関係している。</p>
+
+      <h3>移動平均　うねりを見える化する</h3>
+      <p>直近N日間の終値を平均し、1日ずつずらしながら線にしたもの。</p>
+      <div class="tw">
+        <table>
+          <caption>5日移動平均を計算する</caption>
+          <thead><tr><th>日</th><th>1日目</th><th>2日目</th><th>3日目</th><th>4日目</th><th>5日目</th><th>6日目</th></tr></thead>
+          <tbody>
+            <tr><td>終値（円）</td><td>100</td><td>102</td><td>101</td><td>105</td><td>107</td><td>110</td></tr>
+            <tr class="accent"><td>5日移動平均</td><td>—</td><td>—</td><td>—</td><td>—</td><td>103</td><td>105</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="formula">5日目：(100 ＋ 102 ＋ 101 ＋ 105 ＋ 107) ÷ 5 ＝ 103
+6日目：(102 ＋ 101 ＋ 105 ＋ 107 ＋ 110) ÷ 5 ＝ 105</div>
+      <p>一番古い1日を捨てて新しい1日を加える。「移動」平均と呼ぶのはこのため。平均をとると日々の上げ下げ（ノイズ）が打ち消し合い、滑らかな線になる。</p>
+
+      <div class="tw">
+        <table class="txt wrap">
+          <caption>2種類の移動平均</caption>
+          <thead><tr><th>種類</th><th>計算方法</th><th>特徴</th></tr></thead>
+          <tbody>
+            <tr><td>単純移動平均（SMA）</td><td class="l">N日間の終値をそのまま平均</td><td class="l">わかりやすい。ただし反応が遅め</td></tr>
+            <tr><td>指数平滑移動平均（EMA）</td><td class="l">直近の価格ほど重く扱う平均<br>今日のEMA ＝ 前日のEMA ＋ α ×（今日の終値 − 前日のEMA）、α ＝ 2 ÷（N ＋ 1）</td><td class="l">変化への反応が速い。<b>MACDの材料</b>になる</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>触ってみよう　期間を変えると何が起きる？</h4>
+      <figure>
+        <div class="controls">
+          <label>短期 <input type="range" id="shortN" min="3" max="40" value="5"><output id="shortOut">5日</output></label>
+          <label>長期 <input type="range" id="longN" min="10" max="100" value="25"><output id="longOut">25日</output></label>
+          <div class="seg" id="maType">
+            <button type="button" data-t="sma" aria-pressed="true">SMA</button>
+            <button type="button" data-t="ema" aria-pressed="false">EMA</button>
+          </div>
+        </div>
+        <div class="tlegend" id="lg2"></div>
+        <div class="chart" id="c2"></div>
+        <p class="stat" id="crossStat"></p>
+        <p class="cap">▲ ＝ ゴールデンクロス（GC）、▼ ＝ デッドクロス（DC）。チャートにカーソルを置くと、その日の値が出る。</p>
+      </figure>
+      <ul>
+        <li><b>ゴールデンクロス</b>　短期線が長期線を下から上に抜ける → 上昇のうねりが始まったサインとされる</li>
+        <li><b>デッドクロス</b>　短期線が長期線を上から下に抜ける → 下降のうねりが始まったサインとされる</li>
+      </ul>
+      <p class="note"><b>トレードオフ</b>　期間を<b>長く</b>すると線は滑らかになるが、うねりの転換に気づくのが<b>遅れる</b>。<b>短く</b>すると反応は速いが、ノイズに振り回されてクロスが増え、「だまし」（サインどおりに動かないこと）が多くなる。短期を3日にしてGC・DCの回数を見てみよう。よく使う期間は、日本では日足で5日・25日・75日、米国では50日・200日。</p>
+
+      <h3>MACD　うねりの勢いを測る</h3>
+      <p>Moving Average Convergence Divergence（移動平均の収束・拡散）。読みは「マックディー」。1970年代後半にジェラルド・アペルが考案。移動平均のクロスは「うねりの向きが変わった<b>後</b>」にしか起きない。MACDは短期と長期の移動平均の<b>差（距離）</b>に注目し、うねりが<b>勢いを増しているのか、弱まっているのか</b>を読む。</p>
+      <div class="formula">MACD線       ＝ 12日EMA − 26日EMA
+シグナル線   ＝ MACD線の9日EMA
+ヒストグラム ＝ MACD線 − シグナル線        （12・26・9）は考案時からの標準設定</div>
+
+      <figure>
+        <div class="tlegend" id="lg3a"></div>
+        <div class="chart" id="c3a"></div>
+        <div class="tlegend" id="lg3b" style="margin-top:10px"></div>
+        <div class="chart" id="c3b"></div>
+        <p class="cap">上：株価と2本のEMA。下：MACD。上下は同じ日付でそろえてあり、カーソルを合わせると両方に同じ日が出る。下段の▲▼はMACD線とシグナル線のクロス。</p>
+      </figure>
+
+      <div class="tw">
+        <table class="txt wrap">
+          <caption>読み方の5つのポイント</caption>
+          <thead><tr><th>見るところ</th><th>状態</th><th>一般的な解釈</th></tr></thead>
+          <tbody>
+            <tr><td>① ゼロライン</td><td class="l">MACDがゼロより上</td><td class="l">短期EMA ＞ 長期EMA ＝ 上昇のうねりの中にいる</td></tr>
+            <tr><td>② ゼロライン</td><td class="l">MACDがゼロより下</td><td class="l">短期EMA ＜ 長期EMA ＝ 下降のうねりの中にいる</td></tr>
+            <tr><td>③ シグナルとのクロス</td><td class="l">MACDがシグナルを下から上へ</td><td class="l">上昇の勢いが強まった（買いのサインとされる）</td></tr>
+            <tr><td>④ シグナルとのクロス</td><td class="l">MACDがシグナルを上から下へ</td><td class="l">上昇の勢いが弱まった（売りのサインとされる）</td></tr>
+            <tr class="accent"><td>⑤ ダイバージェンス</td><td class="l">株価は高値を更新したのに、MACDの山は前より低い</td><td class="l">見た目ほど勢いがない ＝ うねりの頂点が近い可能性</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>物理でたとえると（おおまかなイメージ）</b>　株価を「位置」とすると、MACDは「速度」、ヒストグラムは「加速度」に近い。ボールを真上に投げると、頂点に達する前から速度は落ち始める。同じように、うねりが天井をつける前にMACDやヒストグラムが先に弱まることがある。これがMACDが“転換の兆し”を捉えるといわれる理由。</p>
+
+      <h3>3つの関係をまとめる</h3>
+      <div class="tw">
+        <table class="txt wrap">
+          <caption>うねり・移動平均・MACD</caption>
+          <thead><tr><th></th><th>うねり</th><th>移動平均</th><th>MACD</th></tr></thead>
+          <tbody>
+            <tr><td>ひとことで</td><td class="l">価格の大きな波</td><td class="l">波を見えるようにする</td><td class="l">波の勢いを測る</td></tr>
+            <tr><td>答えてくれる問い</td><td class="l">（観察の対象）</td><td class="l">今は上昇？下降？</td><td class="l">その勢いは強まっている？弱まっている？</td></tr>
+            <tr><td>主なサイン</td><td class="l">—</td><td class="l">ゴールデンクロス／デッドクロス</td><td class="l">シグナルとのクロス、ゼロライン、ダイバージェンス</td></tr>
+            <tr><td>弱点</td><td class="l">リアルタイムでは正体がわからない</td><td class="l">遅れて反応する</td><td class="l">横ばい相場ではサインが乱発する</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>使うときの注意点</h3>
+      <ul>
+        <li><b>どちらも過去の価格から計算した「遅行指標」</b>　未来を当てる道具ではなく、今の状態を整理する道具</li>
+        <li><b>うねりがない相場（横ばい・もみ合い）では役に立ちにくい</b>　線が何度も交差し、だましが増える</li>
+        <li><b>決算や金利、ニュースで急変したときは追いつけない</b>　価格の背景（ファンダメンタルズ）とセットで見る。第1回の中間選挙やJTのように、地政学で急変することもある</li>
+        <li><b>過去のチャートに当てはめると「よく当たる」ように見えやすい</b>　都合のよい場面だけを探す後知恵に注意</li>
+        <li>ここでの「買い／売りのサイン」は一般的な解釈の紹介で、投資判断をすすめるものではない</li>
+      </ul>
+
+      <h3>確認クイズ（自習用）</h3>
+      <details><summary>Q1　終値が 200、204、198、206、202 円のとき、5日単純移動平均はいくら？</summary><p>202円。(200 ＋ 204 ＋ 198 ＋ 206 ＋ 202) ÷ 5 ＝ 1,010 ÷ 5 ＝ 202</p></details>
+      <details><summary>Q2　MACD線は何と何の差？ シグナル線とは？</summary><p>MACD線 ＝ 12日EMA − 26日EMA。シグナル線はMACD線の9日EMA（MACD線をさらに平均したもの）</p></details>
+      <details><summary>Q3　横ばい相場でゴールデンクロスとデッドクロスが何度もくり返されるのはなぜ？</summary><p>はっきりしたうねり（方向）がないため、短期線と長期線がほぼ同じ水準を行き来し、小さなノイズでも上下が入れ替わるから。上のチャートで短期を短くすると、クロスの回数が増える</p></details>
+      <details><summary>Q4　株価は高値を更新したのに、MACDの山が前回より低い。これを何と呼び、どう解釈される？</summary><p>ダイバージェンス（逆行現象）。上昇の勢いが弱まっており、上昇のうねりが終わりに近い可能性を示すと解釈される（必ず下がるわけではない）</p></details>
+
+      <h3>AIに聞いてみよう</h3>
+      <p>AIの答えは必ず自分でも確かめる。</p>
+      <ul>
+        <li>「移動平均線とMACDを、高校生にもわかるように料理か乗り物にたとえて説明して」</li>
+        <li>「ゴールデンクロスが『だまし』になった実際の例と、その理由を教えて」</li>
+        <li>「MACDとRSIは何が違う？ どんな場面で使い分ける？」</li>
+        <li>「景気循環のうねり（キチン・ジュグラーなど）は今も観測されている？ 批判はある？」</li>
+        <li>「ペーパートレードでMACDを使うなら、どんなルールで検証すればいい？」</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 2 マスク帝国 ============ -->
+  <section>
+    <div class="num">2</div>
+    <div>
+      <h2>マスク帝国の統合と日本<span class="h2s">　-　地政学（田村）</span></h2>
+      <p class="sub">SpaceX×テスラの合併は「2026年12月〜27年初めに発表、27年後半に成立」が本線。鍵はテスラ株主の過半数。2026年12月2日時点の公開報道をもとにした整理で、投資の助言ではない。</p>
+
+      <p>マスク氏の狙いは、エネルギー・半導体・宇宙・AI・ロボットを一つの会社に<b>垂直統合</b>すること。その完成形の一端は、テスラの本拠地オースティンで「無人の街を無人の車が走る」姿としてすでに現れている。日本には、通信・自動運転・半導体・資本市場・都市と雇用の5つの経路で波及する。</p>
+
+      <h3>合併までのルートマップ</h3>
+      <ol class="route" aria-label="合併までのルートマップ">
+        <li class="c"><b>2026年1月</b>テスラとの合併案の検討が報道</li>
+        <li class="c"><b>2月</b>SpaceXがxAIを吸収</li>
+        <li class="c"><b>3月</b>Terafab（共同の半導体工場）を発表</li>
+        <li class="c"><b>5月20日</b>SpaceXが上場を申請</li>
+        <li class="c"><b>6月12日</b>SpaceXが上場（SPCX）</li>
+        <li class="c"><b>10月</b>両社が特別委員会を設置</li>
+        <li class="r"><b>11月</b>WSJ・Bloomberg「年内〜年明けに合意」</li>
+        <li class="r now"><b>12月3日</b>テスラの年次株主総会</li>
+        <li class="e"><b>12月〜27年1〜3月</b>合併の発表（推定）</li>
+        <li class="e"><b>27年後半</b>株主投票・審査 → 成立（推定）</li>
+      </ol>
+      <div class="rkey"><span class="k1">確定した出来事</span><span class="k2">報道ベース</span><span class="k3">この資料の推定</span></div>
+
+      <h3>主要な数字</h3>
+      <dl class="tiles">
+        <div class="tile t1"><dt>統合後の時価総額</dt><dd>3.2〜3.5<span class="u">兆ドル 報道各社の試算</span></dd></div>
+        <div class="tile"><dt>マスク氏のテスラ持株</dt><dd>約20<span class="u">% SpaceXは議決権株で支配</span></dd></div>
+        <div class="tile t3"><dt>SpaceX 7〜9月期の売上</dt><dd>＋161<span class="u">% 146億ドル</span></dd></div>
+        <div class="tile t2"><dt>SpaceX 1〜9月の設備投資</dt><dd>481<span class="u">億ドル 営業CF 131億ドル</span></dd></div>
+      </dl>
+      <p>SpaceXの手元資金は9月末で約899億ドル、負債は約388億ドル。AIを含む「SI」部門が売上の半分超を占めるまでに成長した。設備投資（481億ドル）が営業キャッシュフロー（131億ドル）の3倍以上。足りない分は上場で集めた資金で賄っている（第1回のJTと同じく、お金の流れで読む）。</p>
+
+      <h3>マスクの思考　ボトルネックを自社に取り込み、すべてをつなぐ</h3>
+      <p>足りない資源（計算資源・チップ・電力・打ち上げ能力）を外部に頼らず自前で作り、各社を一つの垂直統合体にまとめる。各カードの下段は、その構想が地上でどう現れているかを、オースティンの現地報告（高城剛氏、2026年11月28日）から添えたもの。</p>
+      <div class="cards">
+        <div class="cardx"><span class="tg f">事実</span><b>① AI計算を宇宙へ</b><p>2月にSpaceXがxAI（Xを含む）を吸収。地上データセンターの電力・冷却の制約を避けるため、太陽光で動く「軌道上データセンター」を構想し、最大100万基の衛星の打ち上げ許可をFCCに申請している。</p><p class="ground">地上では：オースティン中心部のオフィス空室率は約22%。空いたビルが都市型データセンターや自動配送の拠点に変わると高城氏は予測。</p></div>
+        <div class="cardx"><span class="tg f">事実</span><b>② チップを自前で作る</b><p>3月、テスラ・SpaceX・xAIの共同事業「Terafab」をオースティンで発表。車とOptimus向け、宇宙AI衛星向けの2種のチップを作る計画で、初期費用は200〜250億ドル規模。「Terafabを作るか、チップがないかのどちらかだ」と発言。</p></div>
+        <div class="cardx"><span class="tg f">事実</span><b>③ 物理AI（ロボット・自動運転）</b><p>2025年11月に承認された最大1兆ドルの報酬案は、Optimus 100万台、ロボタクシー100万台、車両累計2,000万台などの目標に連動。権利確定は2033〜35年。</p><p class="ground">地上では：平日午後のオースティン中心部で、Cybercabを含む無人タクシーが有人の車より多く走っていたと報告されている。</p></div>
+        <div class="cardx"><span class="tg f">事実</span><b>④ 火星より月を優先</b><p>2月、SpaceXは「自己成長する月面都市」へ重点を移すと表明。月なら10日ごとに打ち上げられ、反復が速いという理屈。火星都市は5〜7年後に着手するとしている。</p></div>
+        <div class="cardx"><span class="tg i">分析</span><b>⑤ 支配権の確保</b><p>テスラでは約20%しか持たない一方、SpaceXは議決権株で支配。SpaceXがテスラを株式交換で取得すれば、統合会社でマスク氏の支配力が高まる構図。報道でも「マスク氏に過半数の支配を与えうる」と指摘されている。</p></div>
+        <div class="cardx"><span class="tg i">分析</span><b>⑥ 一本の循環に</b><p>テスラ（電池・太陽光・ロボット）→ Terafab（チップ）→ SpaceX（打ち上げ・Starlink）→ xAI（モデル）→ Optimus・ロボタクシー（実世界での作業）。合併はこの循環の社内取引を一社にまとめ、資金を最も伸びる部分に流す仕組みと読める。</p><p class="ground">地上では：中心部への通勤者は2016年の約8.5万人から約3.8万人へ55%減った一方、就業者数は増えている。</p></div>
+      </div>
+      <p class="note"><b>マスク氏の発言</b>　合併すべきかと問われ「たぶんそうだ」と答える一方、テスラ側の株主投票は「成功するかどうかわからない」とも述べた。5年前なら統合する理由はなかったとも語っている。</p>
+
+      <h3>合併の時期　発表は早ければ今月、成立は2027年後半が本線</h3>
+      <p>報道では、SpaceXがテスラを取得する全株式交換で、両社の独立委員会が2026年末〜2027年初めの発表を目指している。ただし12月3日の総会の議案（取締役の選任・報酬の諮問投票・監査法人）に合併は含まれていない。発表後も、交換比率の決定、テスラ株主の過半数の承認、規制当局の審査が要る。</p>
+      <div class="tw">
+        <table class="txt wrap">
+          <caption>合併のシナリオ</caption>
+          <thead><tr><th>シナリオ</th><th>発表</th><th>成立</th><th>条件・根拠</th></tr></thead>
+          <tbody>
+            <tr class="accent"><td>本線</td><td class="l">2026年12月〜27年1〜3月</td><td class="l">2027年後半</td><td class="l">報道どおり年内〜年明けに合意。株主総会・規制審査に半年強かかると想定（推定）</td></tr>
+            <tr><td>早期</td><td class="l">2026年12月</td><td class="l">2027年前半〜半ば</td><td class="l">プレミアム約20%以上で株主が早期に賛成し、審査も短期で終わる場合</td></tr>
+            <tr><td>遅延・頓挫</td><td class="l">2027年以降／不成立</td><td class="l">—</td><td class="l">交換比率で決裂、テスラ株主の否決、中国事業や国防契約をめぐる審査の長期化</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">「成立」の時期は、過去の大型の株式交換の一般的な所要期間からの推定で、報道された日程ではない。</p>
+
+      <h3>日本への影響　オースティンを「予告編」として読む</h3>
+      <p>テスラ本社とTerafabのあるオースティンは手がかりになる。高城氏はこの街を無人化する都市の「予告編」と位置づけ、ヴェネツィアから東京まで都市の中心部は地元の人が住めない観光テーマパークになりつつあると書いている。</p>
+      <dl class="tiles">
+        <div class="tile t2"><dt>中心部へ通う人　2016年比</dt><dd>−55<span class="u">%</span></dd></div>
+        <div class="tile"><dt>中心部のオフィス空室率</dt><dd>約22<span class="u">%</span></dd></div>
+        <div class="tile"><dt>中心部で見かける人のうち</dt><dd>約7<span class="u">割が市外の観光客</span></dd></div>
+        <div class="tile t1"><dt>公式の就業者数</dt><dd>約13.2<span class="u">万人 仕事は減っていない</span></dd></div>
+      </dl>
+
+      <div class="tw">
+        <table class="txt wrap">
+          <caption>日本への5つの経路（「分析」は報道と現地報告からの見立て）</caption>
+          <thead><tr><th>経路</th><th>中身</th><th>関係する業種・会社</th></tr></thead>
+          <tbody>
+            <tr><td>自動車・モビリティ <span class="chip e1">事実＋分析</span></td><td class="l">テスラ日本法人は「FSD（Supervised）」の2026年中の国内実装を目指す。統合会社はSpaceXの資金力とxAIのモデルで自動運転を加速できる。日本の規制当局は慎重な判断を続けるとみられる</td><td class="l">トヨタなど国内勢、Waymo×日本交通など他陣営</td></tr>
+            <tr><td>都市・不動産・雇用 <span class="chip warn">分析</span></td><td class="l">ロボタクシーの解禁とAIによる事務職の減少で、都心オフィス需要の減少、空きビルのデータセンター転用、ドライバー職の置き換えが日本でも起こりうる。ただ人手不足が深刻な日本では、無人化は「失業」より「人手不足の穴埋め」として受け入れられる可能性</td><td class="l">不動産、タクシー・物流、データセンター</td></tr>
+            <tr class="accent"><td>通信インフラ <span class="chip e1">事実＋分析</span></td><td class="l">KDDIに続きドコモとソフトバンクもStarlinkで衛星との直接通信を開始。ドコモは開始2か月で接続500万を突破。大手3社が同じ基盤に乗り、価格や災害時の通信が米国の一企業に依存する経済安全保障のリスクが大きくなる。対抗軸は総務省が1,500億円を補助するAST SpaceMobile陣営の楽天</td><td class="l">KDDI、NTTドコモ、ソフトバンク、楽天</td></tr>
+            <tr><td>半導体・データセンター <span class="chip warn">分析</span></td><td class="l">2nm級の自社工場を本当に作るなら、製造装置・材料・パッケージングで日本企業が強い分野の需要が生まれる。逆に、テスラがTSMC・Samsung経由で調達していた部分が内製化に置き換わる可能性も</td><td class="l">東京エレクトロンなど装置・材料メーカー</td></tr>
+            <tr><td>投資・資本市場 <span class="chip warn">分析</span></td><td class="l">SPCXは楽天証券やSBI証券など国内のネット証券でも取り扱い。合併が成立すると、日本の個人が多く持つテスラ株は統合会社の株に置き換わる見込みで、米国株指数での比重もさらに集中する。日本の宇宙関連株は比較対象が巨大になり、評価が割り引かれやすくなるおそれ</td><td class="l">テスラ株・SPCX株を持つ個人投資家、宇宙関連株</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>分解する型で読む</h3>
+      <div class="tw">
+        <table class="txt wrap">
+          <caption>第1回の型を、マスク帝国に当てはめる</caption>
+          <thead><tr><th>段階</th><th>マスク帝国の場合</th></tr></thead>
+          <tbody>
+            <tr><td>国・市場</td><td class="l">米国の一企業に、宇宙・通信・AI・車が集まる。日本の通信や自動運転がその基盤に依存する</td></tr>
+            <tr><td>業種（セクター）</td><td class="l">自動車・宇宙・通信・半導体・AIの垣根がなくなる</td></tr>
+            <tr><td>個別企業</td><td class="l">テスラ株主は、交換比率とプレミアムで得か損かが決まる</td></tr>
+            <tr><td>サプライチェーン</td><td class="l">電池 → チップ（Terafab）→ 打ち上げ・Starlink → AIモデル → ロボット・ロボタクシー。外部から買っていた部分を自前に</td></tr>
+            <tr><td>競合</td><td class="l">トヨタ・Waymo（自動運転）、AST SpaceMobile・楽天（衛星通信）、TSMC（チップ）</td></tr>
+            <tr class="accent"><td>指標・株価</td><td class="l">時価総額3.2〜3.5兆ドル。節1のテクニカルで、テスラとSPCXの「うねり」を節3のダッシュボードで追う</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>今後の注目点</h3>
+      <div class="tw">
+        <table class="txt wrap">
+          <caption>カレンダー</caption>
+          <thead><tr><th>時期</th><th>見るべきこと</th><th>日本への意味</th></tr></thead>
+          <tbody>
+            <tr><td>12月3日</td><td class="l">テスラ総会でのマスク氏の発言（合併・Optimus・Cybercab）</td><td class="l">テスラ株を持つ日本の個人投資家の判断材料に</td></tr>
+            <tr class="accent"><td>12月〜27年1〜3月</td><td class="l">合併の正式発表と、交換比率・プレミアム</td><td class="l">テスラ株とSPCX株の値動きを決める</td></tr>
+            <tr><td>2026年末〜27年</td><td class="l">テスラFSDの日本での実装と、ロボタクシーのオースティン以外への展開</td><td class="l">「オースティンの光景」が東京に来るまでの距離を測る指標</td></tr>
+            <tr><td>2027年3月</td><td class="l">Starshipの無人月面着陸の目標時期</td><td class="l">アルテミス計画に参加する日本の宇宙政策に影響</td></tr>
+            <tr><td>2027年</td><td class="l">規制審査（中国事業・国防契約）とテスラ株主の投票</td><td class="l">不成立なら現状維持。成立なら通信・自動車・データセンターで交渉相手が一本化</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>問い</h3>
+      <ul>
+        <li><b>株主として</b>　あなたがテスラ株を持っていたら、合併に賛成するか。交換比率とプレミアムがどうなら賛成か</li>
+        <li><b>日本として</b>　携帯3社がそろってStarlinkに乗ることは、便利さとリスクのどちらが大きいか</li>
+        <li><b>自分の仕事として</b>　東京が「オースティン化」したら、自分の就きたい仕事はどう変わるか</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 3 株価ダッシュボード ============ -->
+  <section>
+    <div class="num">3</div>
+    <div>
+      <h2>株価ダッシュボードを作る<span class="h2s">　-　AIアプリ生成（秋山）</span></h2>
+      <p class="sub">節1の移動平均とMACDを、自分の銘柄の本物の株価で動かす。AIに頼んで1枚のダッシュボードにし、毎週自動で更新させる。</p>
+
+      <div class="bm">
+        <div class="col"><div class="hd">集める</div><div class="bx in"><b>株価データ</b><small>自分の銘柄の日々の終値（1年分）。取引所・証券会社・金融サイトの時系列</small></div></div>
+        <div class="ar">→</div>
+        <div class="col"><div class="hd">作る（AI）</div><div class="bx me"><b>ダッシュボード</b><small>株価・5日／25日移動平均・GC／DC・MACD・指標カード・ニュース</small></div></div>
+        <div class="ar">→</div>
+        <div class="col"><div class="hd">続ける</div><div class="bx out"><b>毎週の更新</b><small>月曜の朝に最新の終値を足し、うねりの状態を3行で知らせる</small></div></div>
+      </div>
+
+      <h3>銘柄を決める</h3>
+      <ul>
+        <li><b>2年</b>　自分の担当銘柄（毎週の株価推移で提出している銘柄）</li>
+        <li><b>3年</b>　第1回のマッシュアップメディアで選んだ3銘柄</li>
+        <li><b>全員</b>　比べる相手として、テスラ（TSLA）と日経平均かS&amp;P500を1つ足す（節2とつなげる）</li>
+      </ul>
+
+      <h3>手順</h3>
+      <ol class="steps">
+        <li><b>ワーク1　ダッシュボードを作る</b>（15分）　プロンプト1で、株価と移動平均・MACDのダッシュボードを作る</li>
+        <li><b>ワーク2　サインを読む</b>（10分）　直近のGC・DC、MACDのゼロライン、シグナルとのクロスを、節1の5つのポイントで読む</li>
+        <li><b>ワーク3　指標とニュースを足す</b>（10分）　プロンプト2で、PER・PBR・ROE・配当利回り（第1回）と、その週のニュースを並べる</li>
+        <li><b>ワーク4　毎週更新させる</b>（5分）　プロンプト3で、月曜の朝に更新するタスクにする</li>
+        <li><b>カスタマイズ</b>　期間（5日・25日・75日）や表示する銘柄を、自分が見やすいように直す</li>
+      </ol>
+
+      <h4>プロンプト1　ダッシュボードを作る</h4>
+      <div class="formula prompt">次の銘柄の株価ダッシュボードを1ページのウェブページで作ってください。
+銘柄：＜銘柄名と証券コード＞、比較：テスラ（TSLA）、＜日経平均 または S&amp;P500＞
+・直近1年の日々の終値の折れ線グラフ
+・5日と25日の単純移動平均を重ね、ゴールデンクロスとデッドクロスに印をつける
+・下に MACD（12日EMA − 26日EMA）、シグナル線（9日EMA）、ヒストグラムを並べる
+・期間（5日・25日・75日）をボタンで切り替えられるようにする
+・終値の出典と取得日をページの下に書く。取得できない日は空欄にする</div>
+
+      <h4>プロンプト2　指標とニュースを足す</h4>
+      <div class="formula prompt">このダッシュボードの上に「指標カード」を足してください。
+株価・PER・PBR・ROE・配当利回りを、取得日と出典つきで表示してください。
+PER × ROE が PBR とほぼ一致するか検算し、ずれたら注意を表示してください。
+右側に、今週この銘柄の株価を動かしたニュースを3本、日付と出典URLつきで並べてください。</div>
+
+      <h4>プロンプト3　毎週更新させる</h4>
+      <div class="formula prompt">毎週月曜の朝8時に、このダッシュボードの株価を最新の終値まで更新してください。
+更新したら、次の3点を3行で知らせてください。
+1. 先週1週間の騰落率
+2. 移動平均（5日・25日）のクロスが起きたか
+3. MACD はゼロより上か下か、シグナルとのクロスが起きたか</div>
+
+      <h3>ワーク2　サインを読む</h3>
+      <div class="tw">
+        <table class="txt">
+          <caption>自分の銘柄のうねり（12月7日時点）</caption>
+          <thead><tr><th>銘柄</th><th>直近のクロス（GC／DC・日付）</th><th>MACD（ゼロより上／下）</th><th>うねりは</th><th>来週は</th></tr></thead>
+          <tbody>
+            <tr><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank">上昇／下降／横ばい</td><td class="blank">上がる／下がる</td></tr>
+            <tr><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank">上昇／下降／横ばい</td><td class="blank">上がる／下がる</td></tr>
+            <tr><td>テスラ（TSLA）</td><td class="blank"></td><td class="blank"></td><td class="blank">上昇／下降／横ばい</td><td class="blank">上がる／下がる</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>AIの数字とグラフを疑う</h3>
+      <ul>
+        <li><b>終値を1日だけ確かめる</b>　グラフの最後の日の終値を、証券会社や取引所のサイトで自分で見る</li>
+        <li><b>移動平均を1つ検算する</b>　直近5日の終値を足して5で割り、グラフの5日移動平均と合うか（節1の表と同じ計算）</li>
+        <li><b>テクニカルだけで決めない</b>　急な上げ下げの日は、ニュース（節2・第1回の地政学）を必ず見る</li>
+        <li><b>判断は自分</b>　サインは一般的な解釈で、投資の助言ではない</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 4 提出 ============ -->
+  <section>
+    <div class="num">4</div>
+    <div>
+      <h2>提出<span class="h2s">　-　Classroom</span></h2>
+      <p class="sub">期限 12月13日（日）23:59。次回の授業の前まで。</p>
+      <div class="tw">
+        <table class="txt wrap">
+          <caption>提出するもの</caption>
+          <thead><tr><th>項目</th><th>中身</th></tr></thead>
+          <tbody>
+            <tr><td>1 ダッシュボード</td><td class="l">作ったダッシュボードのURL、またはスクリーンショット</td></tr>
+            <tr><td>2 サインの表</td><td class="l">節3 ワーク2の表（直近のクロス・MACD・うねり・来週の予想）</td></tr>
+            <tr><td>3 検算</td><td class="l">5日移動平均を1つ自分で計算し、グラフの値と合ったか</td></tr>
+            <tr><td>4 ひとこと</td><td class="l">テスラ株を持っていたら、SpaceXとの合併に賛成か。理由を2〜3行で</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>2年</b>　毎週の終値と次週の予想の提出は、これまでどおり続ける。ダッシュボードのMACDを予想の理由に使ってよい。<br><b>次回（12/14）</b>　ファンダメンタル（MOAT・ネットキャッシュ比率・バフェット・清原・シケモク）と割安株スクリーナー。</p>
+    </div>
+  </section>
+
+  <!-- ============ 5 復習クイズ ============ -->
+  <section>
+    <div class="num">5</div>
+    <div>
+      <h2>復習クイズ<span class="h2s">　-　出題範囲</span></h2>
+      <p class="sub">授業の後に Google フォームで回答する。</p>
+      <ul>
+        <li><b>移動平均</b>　5日移動平均の計算、SMAとEMAの違い、ゴールデンクロスとデッドクロス</li>
+        <li><b>MACD</b>　MACD線・シグナル線・ヒストグラムの式、ゼロラインの意味、ダイバージェンス</li>
+        <li><b>注意点</b>　遅行指標であること、横ばい相場の「だまし」</li>
+        <li><b>マスク帝国</b>　垂直統合の考え方、合併で決まること（交換比率・株主の承認・審査）、日本への経路</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 6 出典 ============ -->
+  <section>
+    <div class="num">6</div>
+    <div>
+      <h2>出典・参考</h2>
+      <ul class="src">
+        <li>節1：廻「移動平均・MACD・うねり」（Day10 経済用語）。チャートは説明用の架空データ</li>
+        <li>節2：田村「マスク帝国の統合と日本」（2026年12月2日時点の公開報道をもとに作成）。「分析」「推定」は報道と現地報告からの見立て</li>
+        <li><a href="https://www.cnbc.com/2026/11/30/tesla-spacex-merger-investors.html">CNBC：Tesla-SpaceX merger talks: 3 key questions for investors（2026/11/30）</a></li>
+        <li><a href="https://satnews.com/2026/12/01/spacex-and-tesla-advance-all-stock-merger-talks-amid-ai-and-chip-push/">SatNews：SpaceX and Tesla Advance All-Stock Merger Talks（2026/12/1）</a></li>
+        <li><a href="https://www.bloomberg.com/news/articles/2026-11-12/spacex-and-tesla-talks-on-record-merger-are-said-to-progress">Bloomberg：SpaceX, Tesla Merger Talks Advance Toward Record Deal（2026/11/12）</a></li>
+        <li><a href="https://finance.yahoo.com/markets/stocks/articles/musk-says-spacex-tesla-probably-172005066.html">Yahoo Finance：Musk Says SpaceX and Tesla Are "Probably" Better Together</a></li>
+        <li><a href="https://smartasset.com/investing/tesla-spacex-merger">SmartAsset：Tesla-SpaceX Merger: Potential Gains and Risks</a></li>
+        <li><a href="https://teslanorth.com/2026/10/19/tesla-2026-annual-shareholder-meeting-december-3/">Tesla North：2026年株主総会の議案</a></li>
+        <li><a href="https://finance.yahoo.com/news/musk-says-spacex-tesla-build-214536329.html">Reuters（Yahoo）：Terafabの発表</a></li>
+        <li><a href="https://www.bnnbloomberg.ca/business/2026/02/04/musks-mega-merger-of-spacex-and-xai-bets-on-sci-fi-future-of-data-centers-in-space/">BNN Bloomberg：SpaceX×xAIと宇宙データセンター</a></li>
+        <li><a href="https://www.space.com/astronomy/moon/a-city-on-the-moon-why-spacex-shifted-its-focus-away-from-mars">Space.com：月面都市への方針転換</a></li>
+        <li><a href="https://stocktwits.com/news-articles/markets/equity/tesla-chair-declares-start-of-whole-new-book-as-musk-s-423-million-share-award-is-locked-in-all-hope-pinned-on-robotaxi-optimus/cLPdexsRE2p">Stocktwits：報酬案の権利確定の時期</a></li>
+        <li><a href="https://takashiro.com/ja/gallery/vol-20">高城剛：無人の街を走る無人の車（2026/11/28）</a></li>
+        <li><a href="https://www.itmedia.co.jp/mobile/spv/2603/04/news079.html">ITmedia：Starlink、日本でKDDIに加え2社に衛星スマホ通信</a></li>
+        <li><a href="https://k-tai.watch.impress.co.jp/docs/column/ishikawa/2077505.html">ケータイWatch：2026年のスマホは"衛星"がカギ</a></li>
+        <li><a href="https://www.newsweekjapan.jp/articles/-/333889">ロイター（Newsweek日本版）：テスラ日本のFSD導入方針</a></li>
+        <li><a href="https://jidounten-lab.com/u_63249">自動運転ラボ：テスラとSpaceXが合併？</a></li>
+        <li>前回： <a href="a01-3nen-1130.html">第1回　良質・上流・一次情報をキュレートする - マッシュアップメディア</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="nav">
+    <a href="a01-3nen-1130.html"><b>前の回</b>第1回　マッシュアップメディア</a>
+    <a href="index.html"><b>一覧</b>資料一覧へ戻る</a>
+  </nav>
+</div>
+<script>
+(function(){
+"use strict";
+/* ---------- データ生成（架空） ---------- */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+var rnd=mulberry32(20261207);
+function gauss(){var u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+var N=260, wave=[], price=[], e=0;
+for(var i=0;i<N;i++){
+  var w=100+0.05*i+12*Math.sin(2*Math.PI*i/130)+4*Math.sin(2*Math.PI*i/38+1);
+  e=0.6*e+gauss()*1.7;
+  wave.push(Math.round(w*10)/10);
+  price.push(Math.round((w+e)*10)/10);
+}
+function sma(a,n){var out=[],s=0;for(var i=0;i<a.length;i++){s+=a[i];if(i>=n)s-=a[i-n];out.push(i>=n-1?s/n:null);}return out;}
+function ema(a,n){
+  var out=[],k=2/(n+1),start=-1,prev=null;
+  for(var i=0;i<a.length;i++){
+    if(a[i]==null){out.push(null);continue;}
+    if(start<0)start=i;
+    if(i-start<n-1){out.push(null);continue;}
+    if(prev==null){var s=0;for(var j=i-n+1;j<=i;j++)s+=a[j];prev=s/n;}
+    else prev=prev+k*(a[i]-prev);
+    out.push(prev);
+  }
+  return out;
+}
+function crosses(a,b){
+  var res=[];
+  for(var i=1;i<a.length;i++){
+    if(a[i]==null||b[i]==null||a[i-1]==null||b[i-1]==null)continue;
+    var d0=a[i-1]-b[i-1],d1=a[i]-b[i];
+    if(d0<=0&&d1>0)res.push({i:i,type:"up"});
+    else if(d0>=0&&d1<0)res.push({i:i,type:"down"});
+  }
+  return res;
+}
+/* ---------- 共通ユーティリティ ---------- */
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+function niceTicks(lo,hi,count){
+  var span=hi-lo||1,step=Math.pow(10,Math.floor(Math.log10(span/count))),err=span/count/step;
+  if(err>=7.5)step*=10;else if(err>=3.5)step*=5;else if(err>=1.5)step*=2;
+  var t=[],s=Math.floor(lo/step)*step;
+  for(var v=s;v<=hi+step*0.5;v+=step)t.push(Math.round(v*1e6)/1e6);
+  if(t[t.length-1]<hi)t.push(t[t.length-1]+step);
+  return t;
+}
+function fmt(v,d){return v==null?"—":v.toFixed(d==null?1:d);}
+function legend(el,items){
+  el.innerHTML=items.map(function(it){
+    var sw=it.bar?'<i class="bar" style="background:var('+it.color+')"></i>':'<i style="border-top-color:var('+it.color+');'+(it.dash?'border-top-style:dashed;':'')+'"></i>';
+    return '<span>'+sw+it.name+'</span>';
+  }).join("");
+}
+var NS="http://www.w3.org/2000/svg";
+
+/* ---------- チャート ---------- */
+function Chart(el,cfg){
+  this.el=el;this.cfg=cfg;this.peers=[];
+  this.tip=document.createElement("div");this.tip.className="ctip";
+  el.appendChild(this.tip);
+}
+Chart.prototype.render=function(){
+  var cfg=this.cfg,el=this.el,self=this;
+  var W=Math.max(320,el.clientWidth),H=cfg.height||280;
+  var m={l:44,r:cfg.labels?78:14,t:12,b:26};
+  var pw=W-m.l-m.r,ph=H-m.t-m.b;
+  var lo=Infinity,hi=-Infinity;
+  cfg.series.forEach(function(s){if(s.hidden)return;s.values.forEach(function(v){if(v!=null){if(v<lo)lo=v;if(v>hi)hi=v;}});});
+  if(cfg.bars)cfg.bars.values.forEach(function(v){if(v!=null){if(v<lo)lo=v;if(v>hi)hi=v;}});
+  if(cfg.zero){lo=Math.min(lo,0);hi=Math.max(hi,0);}
+  var ticks=niceTicks(lo,hi,4);lo=ticks[0];hi=ticks[ticks.length-1];
+  var X=function(i){return m.l+i*pw/(N-1);};
+  var Y=function(v){return m.t+(hi-v)/(hi-lo)*ph;};
+  this.X=X;this.Y=Y;this.m=m;this.W=W;this.H=H;this.pw=pw;
+  var svg=document.createElementNS(NS,"svg");
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("height",H);
+  svg.setAttribute("role","img");svg.setAttribute("aria-label",cfg.aria||"");
+  var h=[];
+  var grid=css("--grid"),t2=css("--text2");
+  ticks.forEach(function(t){
+    h.push('<line x1="'+m.l+'" x2="'+(m.l+pw)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="'+grid+'" stroke-width="1"/>');
+    h.push('<text x="'+(m.l-8)+'" y="'+(Y(t)+4)+'" text-anchor="end" font-size="11" fill="'+t2+'">'+(Math.abs(t)<1e-9?0:t)+'</text>');
+  });
+  for(var d=0;d<N;d+=50){
+    h.push('<text x="'+X(d)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="'+t2+'">'+(d+1)+'日目</text>');
+  }
+  if(cfg.zero)h.push('<line x1="'+m.l+'" x2="'+(m.l+pw)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="'+css("--zero")+'" stroke-width="1.2"/>');
+  if(cfg.bars){
+    var bw=Math.max(1,pw/N-0.8);
+    cfg.bars.values.forEach(function(v,i){
+      if(v==null)return;var y0=Y(0),y1=Y(v);
+      h.push('<rect x="'+(X(i)-bw/2)+'" y="'+Math.min(y0,y1)+'" width="'+bw+'" height="'+Math.max(0.5,Math.abs(y1-y0))+'" fill="'+css(v>=0?"--pos":"--neg")+'"/>');
+    });
+  }
+  cfg.series.forEach(function(s){
+    if(s.hidden)return;
+    var p="",pen=false;
+    s.values.forEach(function(v,i){if(v==null){pen=false;return;}p+=(pen?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1);pen=true;});
+    h.push('<path d="'+p+'" fill="none" stroke="'+css(s.color)+'" stroke-width="'+(s.width||2)+'" stroke-linejoin="round" stroke-linecap="round"'+(s.dash?' stroke-dasharray="5 4"':'')+'/>');
+  });
+  if(cfg.markers){
+    var txt=css("--text");
+    cfg.markers.forEach(function(mk){
+      var x=X(mk.i),v=mk.v,y=Y(v);
+      if(mk.type==="up"){
+        y+=10;h.push('<path d="M'+x+' '+y+'l5 8h-10z" fill="'+txt+'"/>');
+        if(mk.label)h.push('<text x="'+x+'" y="'+(y+19)+'" text-anchor="middle" font-size="10" fill="'+t2+'">'+mk.label+'</text>');
+      }else{
+        y-=10;h.push('<path d="M'+x+' '+y+'l5 -8h-10z" fill="'+txt+'"/>');
+        if(mk.label)h.push('<text x="'+x+'" y="'+(y-11)+'" text-anchor="middle" font-size="10" fill="'+t2+'">'+mk.label+'</text>');
+      }
+    });
+  }
+  if(cfg.labels){
+    var labs=[];
+    cfg.series.forEach(function(s){
+      if(s.hidden||!s.label)return;
+      for(var i=N-1;i>=0;i--){if(s.values[i]!=null){labs.push({y:Y(s.values[i]),s:s});break;}}
+    });
+    labs.sort(function(a,b){return a.y-b.y;});
+    for(var k=1;k<labs.length;k++){if(labs[k].y-labs[k-1].y<14)labs[k].y=labs[k-1].y+14;}
+    labs.forEach(function(l){
+      h.push('<line x1="'+(m.l+pw+4)+'" x2="'+(m.l+pw+12)+'" y1="'+l.y+'" y2="'+l.y+'" stroke="'+css(l.s.color)+'" stroke-width="2"'+(l.s.dash?' stroke-dasharray="3 2"':'')+'/>');
+      h.push('<text x="'+(m.l+pw+16)+'" y="'+(l.y+4)+'" font-size="11.5" fill="'+css("--text")+'">'+l.s.label+'</text>');
+    });
+  }
+  h.push('<g class="hov" style="display:none"><line class="hl" y1="'+m.t+'" y2="'+(m.t+ph)+'" stroke="'+t2+'" stroke-width="1" stroke-dasharray="3 3"/></g>');
+  h.push('<rect class="ov" x="'+m.l+'" y="0" width="'+pw+'" height="'+H+'" fill="transparent"/>');
+  svg.innerHTML=h.join("");
+  var old=el.querySelector("svg");if(old)el.removeChild(old);
+  el.insertBefore(svg,this.tip);
+  this.svg=svg;this.hov=svg.querySelector(".hov");
+  var ov=svg.querySelector(".ov");
+  function idx(ev){var r=svg.getBoundingClientRect();var x=(ev.clientX-r.left)*(W/r.width);return Math.max(0,Math.min(N-1,Math.round((x-m.l)/pw*(N-1))));}
+  ov.addEventListener("pointermove",function(ev){var i=idx(ev);self.show(i);self.peers.forEach(function(p){p.show(i);});});
+  ov.addEventListener("pointerleave",function(){self.hide();self.peers.forEach(function(p){p.hide();});});
+};
+Chart.prototype.show=function(i){
+  var cfg=this.cfg,X=this.X,Y=this.Y,self=this;
+  this.hov.style.display="";
+  var hl=this.hov.querySelector(".hl");hl.setAttribute("x1",X(i));hl.setAttribute("x2",X(i));
+  Array.prototype.slice.call(this.hov.querySelectorAll("circle")).forEach(function(c){c.remove();});
+  var rows=['<div class="h">'+(i+1)+'日目</div>'];
+  cfg.series.forEach(function(s){
+    if(s.hidden)return;var v=s.values[i];
+    if(v!=null){var c=document.createElementNS(NS,"circle");c.setAttribute("cx",X(i));c.setAttribute("cy",Y(v));c.setAttribute("r",4);
+      c.setAttribute("fill",css(s.color));c.setAttribute("stroke",css("--surface"));c.setAttribute("stroke-width",2);self.hov.appendChild(c);}
+    rows.push('<div class="r"><i style="border-top-color:var('+s.color+')"></i>'+s.name+'<span class="v">'+fmt(v,s.dec)+'</span></div>');
+  });
+  if(cfg.bars){var b=cfg.bars.values[i];rows.push('<div class="r"><i style="border-top:8px solid var('+(b!=null&&b<0?"--neg":"--pos")+');width:8px"></i>'+cfg.bars.name+'<span class="v">'+fmt(b,2)+'</span></div>');}
+  this.tip.innerHTML=rows.join("");
+  var r=this.svg.getBoundingClientRect(),scale=r.width/this.W;
+  var px=X(i)*scale,tw=this.tip.offsetWidth;
+  var left=px+14;if(left+tw>r.width)left=px-tw-14;
+  this.tip.style.left=Math.max(0,left)+"px";this.tip.style.top="8px";this.tip.style.opacity=1;
+};
+Chart.prototype.hide=function(){if(this.hov)this.hov.style.display="none";this.tip.style.opacity=0;};
+
+/* ---------- 1. うねり ---------- */
+var c1cfg={height:260,labels:true,aria:"架空の株価と、その元になったうねりの線",
+  series:[{name:"株価",label:"株価",values:price,color:"--price",width:1.5},
+          {name:"うねり（本当の波）",label:"うねり",values:wave,color:"--s1",width:2.5,hidden:true}]};
+var c1=new Chart(document.getElementById("c1"),c1cfg);
+var lg1=document.getElementById("lg1");
+function lg1draw(){legend(lg1,c1cfg.series.filter(function(s){return !s.hidden;}));}
+document.querySelectorAll("#uneriSeg button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll("#uneriSeg button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+    c1cfg.series[1].hidden=b.dataset.mode!=="both";lg1draw();c1.render();
+  });
+});
+
+/* ---------- 2. 移動平均 ---------- */
+var maType="sma";
+var c2cfg={height:300,labels:true,aria:"株価と短期・長期の移動平均、ゴールデンクロスとデッドクロス",series:[],markers:[]};
+var c2=new Chart(document.getElementById("c2"),c2cfg);
+var sIn=document.getElementById("shortN"),lIn=document.getElementById("longN");
+function updateMA(){
+  var s=+sIn.value,l=+lIn.value;
+  if(s>=l){if(this===sIn){l=s+1;lIn.value=l;}else{s=Math.max(3,l-1);sIn.value=s;}}
+  document.getElementById("shortOut").textContent=s+"日";
+  document.getElementById("longOut").textContent=l+"日";
+  var f=maType==="sma"?sma:ema,T=maType.toUpperCase();
+  var a=f(price,s),b=f(price,l);
+  var cr=crosses(a,b);
+  c2cfg.series=[
+    {name:"株価",label:"株価",values:price,color:"--price",width:1.2},
+    {name:"短期 "+s+"日"+T,label:"短期"+s+"日",values:a,color:"--s1",width:2},
+    {name:"長期 "+l+"日"+T,label:"長期"+l+"日",values:b,color:"--s2",width:2}];
+  c2cfg.markers=cr.map(function(c){return {i:c.i,v:c.type==="up"?Math.min(price[c.i],b[c.i]):Math.max(price[c.i],b[c.i]),type:c.type,label:cr.length<=14?(c.type==="up"?"GC":"DC"):""};});
+  legend(document.getElementById("lg2"),c2cfg.series);
+  var up=cr.filter(function(c){return c.type==="up";}).length;
+  document.getElementById("crossStat").innerHTML="この期間のクロス回数：ゴールデンクロス <b>"+up+"回</b>／デッドクロス <b>"+(cr.length-up)+"回</b>";
+  c2.render();
+}
+sIn.addEventListener("input",updateMA);lIn.addEventListener("input",updateMA);
+document.querySelectorAll("#maType button").forEach(function(b){
+  b.addEventListener("click",function(){
+    maType=b.dataset.t;
+    document.querySelectorAll("#maType button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+    updateMA();
+  });
+});
+
+/* ---------- 3. MACD ---------- */
+var e12=ema(price,12),e26=ema(price,26);
+var macd=price.map(function(_,i){return e12[i]!=null&&e26[i]!=null?e12[i]-e26[i]:null;});
+var sig=ema(macd,9);
+var hist=macd.map(function(v,i){return v!=null&&sig[i]!=null?v-sig[i]:null;});
+var mcr=crosses(macd,sig);
+var c3acfg={height:240,labels:true,aria:"株価と12日・26日EMA",
+  series:[{name:"株価",label:"株価",values:price,color:"--price",width:1.2},
+          {name:"12日EMA",label:"12日EMA",values:e12,color:"--s1",width:2},
+          {name:"26日EMA",label:"26日EMA",values:e26,color:"--s2",width:2}]};
+var c3bcfg={height:200,labels:true,zero:true,aria:"MACD線、シグナル線、ヒストグラム",
+  series:[{name:"MACD線",label:"MACD",values:macd,color:"--s1",width:2,dec:2},
+          {name:"シグナル線",label:"シグナル",values:sig,color:"--s2",width:2,dec:2}],
+  bars:{name:"ヒストグラム",values:hist},
+  markers:mcr.map(function(c){var v=macd[c.i];return {i:c.i,v:v,type:c.type};})};
+var c3a=new Chart(document.getElementById("c3a"),c3acfg);
+var c3b=new Chart(document.getElementById("c3b"),c3bcfg);
+c3a.peers=[c3b];c3b.peers=[c3a];
+legend(document.getElementById("lg3a"),c3acfg.series);
+legend(document.getElementById("lg3b"),[{name:"MACD線",color:"--s1"},{name:"シグナル線",color:"--s2"},{name:"ヒストグラム（＋）",color:"--pos",bar:true},{name:"ヒストグラム（−）",color:"--neg",bar:true}]);
+
+/* ---------- 描画 ---------- */
+function renderAll(){lg1draw();c1.render();updateMA();c3a.render();c3b.render();}
+renderAll();
+var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(renderAll,120);});
+if(window.matchMedia)window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",renderAll);
+})();
+</script>
+<script>
+  document.querySelectorAll('.prompt').forEach(function(el){
+    el.setAttribute('title','クリックでコピー');
+    el.addEventListener('click',function(){
+      try{ navigator.clipboard.writeText(el.innerText); el.classList.add('copied'); setTimeout(function(){el.classList.remove('copied');},1200);}catch(e){}
+    });
+  });
+</script>
+</body>
+</html>
