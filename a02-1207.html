@@ -328,7 +328,20 @@
   .prompt.copied::after{content:"コピーしました"; color:var(--s3);}
   ol.steps{list-style:none; padding:0; margin:0 0 18px;}
 
-  /* ===== テクニカルのチャート（節2） ===== */
+  /* ===== ポイント運用（節1） ===== */
+  .shots{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:0 0 22px;}
+  .shots figure{margin:0; padding:8px; display:flex; flex-direction:column; gap:6px;}
+  .shots img{display:block; width:100%; height:auto; border-radius:10px; border:1px solid var(--ring);}
+  .shots figcaption{font-size:12px; line-height:1.5; color:var(--ink-2);}
+  @media (max-width:640px){ .shots{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  svg.payoff{display:block; width:100%; height:auto;}
+  svg.payoff .g{stroke:var(--rule); stroke-width:1;}
+  svg.payoff .z{stroke:var(--axis); stroke-width:1.4;}
+  svg.payoff text{font-family:var(--mono); font-size:11px; fill:var(--muted);}
+  svg.payoff .axt{font-family:var(--sans); font-size:12px; fill:var(--ink-2);}
+  .tlegend .lg{display:inline-flex; align-items:center; gap:6px; margin:6px 14px 0 0; font-size:12.5px; color:var(--ink-2);}
+  .tlegend .lg i{display:inline-block; width:16px; height:4px; border:0; border-radius:2px; margin-right:0;}
+  /* ===== テクニカルのチャート（節3） ===== */
   :root{--price:#9a9a9a; --grid:var(--rule); --text:var(--ink); --text2:var(--ink-2); --pos:#84b9f3; --neg:#f19a9a; --zero:var(--axis);}
   @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){--price:#7a7a7a; --pos:#1b64be; --neg:#a33c3c;} }
   :root[data-theme="dark"]{--price:#7a7a7a; --pos:#1b64be; --neg:#a33c3c;}
@@ -355,7 +368,7 @@
   .stat b{color:var(--ink); font-family:var(--mono);}
   .cap{font-size:12px; color:var(--muted); margin:6px 0 0;}
 
-  /* ===== ルートマップ（節3） ===== */
+  /* ===== ルートマップ（節4） ===== */
   .route{list-style:none; margin:8px 0 6px; padding:0; display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); position:relative; counter-reset:none;}
   .route::before{content:""; position:absolute; left:5%; right:5%; top:13px; height:5px; border-radius:3px; background:linear-gradient(90deg,var(--s1) 0 58%,var(--s4) 58% 78%,var(--pop) 78%);}
   .route li{position:relative; padding:36px 4px 0; text-align:center; font-size:12px; line-height:1.45; color:var(--ink-2); border:0;}
@@ -375,7 +388,7 @@
     .route b{display:inline; margin-right:8px;}
   }
 
-  /* ===== カード（節3） ===== */
+  /* ===== カード（節4） ===== */
   .photos{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:10px; margin:0 0 20px;}
   .photos figure.photo{margin:0; padding:0; overflow:hidden; display:flex; flex-direction:column;}
   .photos img{display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; background:var(--ring);}
@@ -400,6 +413,7 @@
     <div class="eyebrow">第2回　2026年12月7日（月）　90分</div>
     <h1>うねりを読む - <em>株価ダッシュボード</em></h1>
     <dl class="facts">
+      <div><dt>ポイント運用</dt><dd>PayPayポイントで学ぶ運用　支払いへの使い方・レバレッジ・コールとプット</dd></div>
       <div><dt>担当銘柄（3年）</dt><dd>20銘柄　日本10・米国10</dd></div>
       <div><dt>経済・株式用語（廻）</dt><dd>テクニカル　うねり・移動平均・MACD</dd></div>
       <div><dt>地政学（田村）</dt><dd>マスク帝国の統合と日本　SpaceX×テスラ</dd></div>
@@ -408,12 +422,117 @@
     </dl>
   </header>
 
-  <!-- ============ 1 担当銘柄（3年） ============ -->
-  <section>
+  <!-- ============ 1 ポイント運用 ============ -->
+  <section id="point">
     <div class="num">1</div>
     <div>
+      <h2>PayPayポイントで学ぶ資産運用<span class="h2s">　-　ポイント運用</span></h2>
+      <p class="sub">買い物でもらったポイントを運用に回し、払うときに必要な分だけ引き出す。講師の実際の画面（2026年12月5日）で、日常の支払いに使う手順と、ファイナンスの基礎を確かめる。</p>
+
+      <h3>PayPayポイントは運用で増やせる</h3>
+      <dl class="tiles">
+        <div class="tile t1"><dt>運用中のポイント</dt><dd>89,320<span class="u">pt 2021年6月から</span></dd></div>
+        <div class="tile t3"><dt>運用損益</dt><dd>＋32,397<span class="u">pt ＋56.91%</span></dd></div>
+        <div class="tile"><dt>追加したポイント（元本）</dt><dd>56,923<span class="u">pt 89,320−32,397</span></dd></div>
+        <div class="tile t2"><dt>うちテクノロジーコース</dt><dd>66,574<span class="u">pt ＋41.92%</span></dd></div>
+      </dl>
+      <div class="formula">運用損益率 ＝ 運用損益 ÷ 追加したポイント ＝ 32,397 ÷ 56,923 ≒ <b>56.9%</b></div>
+      <p>運用状況のグラフの<b>灰色</b>は追加したポイント（元本）、<b>緑</b>は今の評価額。2本の差が運用益。これまでに獲得したポイント（総獲得ポイント）は83,629pt。そのうち約5.7万ptを運用に回してきた。</p>
+
+      <div class="shots">
+        <figure><img src="img/a02/paypay-1-unyo.jpg" alt="ポイント運用の運用状況画面。運用中89,320pt、運用損益＋32,397pt" width="400" height="808" loading="lazy"><figcaption>① 運用状況　緑＝評価額、灰色＝元本</figcaption></figure>
+        <figure><img src="img/a02/paypay-2-course.jpg" alt="コース一覧。逆ビットコイン、金、テクノロジー、スタンダード、3倍のチャレンジコース" width="400" height="808" loading="lazy"><figcaption>② コース一覧　値上がり・値下がり・3倍</figcaption></figure>
+        <figure><img src="img/a02/paypay-3-hikidashi.jpg" alt="テクノロジーコースから1,000ptを引き出す入力画面" width="400" height="808" loading="lazy"><figcaption>③ 引き出し（交換）　必要な分だけ入力</figcaption></figure>
+        <figure><img src="img/a02/paypay-4-kanryo.jpg" alt="1,000ptの引き出し完了画面。利用設定が支払いに使うに変わった表示" width="400" height="808" loading="lazy"><figcaption>④ 完了　すぐ通常ポイントに戻る</figcaption></figure>
+      </div>
+
+      <h3>日常の支払いに使う　運用を「財布の手前」に置く</h3>
+      <ol class="steps">
+        <li><b>ためる</b>　付与されたポイントは「ポイント運用に自動追加」で運用へ。財布（通常ポイント）には残さない</li>
+        <li><b>増やす</b>　コースを選んで運用する（下の表）</li>
+        <li><b>引き出す</b>　払う前に、必要な分だけ「引き出し（交換）」。例：12/5 15:25:15時点の評価額で1,000ptを申し込み、15:25:21に完了（約6秒）。テクノロジーコースは67,574pt → 66,574pt</li>
+        <li><b>払う</b>　引き出したポイントは通常ポイントになり、「支払いに自動で使う」設定なら次の支払いに充てられる</li>
+        <li><b>戻す</b>　引き出すと、利用設定が「ポイント運用に自動追加」から「支払いに使う」に変わる。次に付与されるポイントも運用に回すなら、設定を自動追加に戻す</li>
+      </ol>
+      <div class="formula">毎月使ってよい目安 ＝ 運用残高 × 想定利回り ÷ 12　→　89,320 × 4% ÷ 12 ≒ <b>298pt／月</b></div>
+      <p>増えた分だけを使えば、元本を減らさずに使い続けられる。年金生活の「取り崩し」と同じ考え方で、米国では「毎年4%まで」が目安としてよく使われる（4%ルール）。</p>
+      <div class="cards">
+        <div class="cardx"><span class="tg i">注意</span><b>下がったときに引き出すと損が確定</b><p>評価額は引き出しを申し込んだ時点の値で決まる。急落の直後に大きく引き出すと、戻りを待てない。支払いの予定に合わせて、少しずつ前倒しで引き出す。</p></div>
+        <div class="cardx"><span class="tg i">注意</span><b>すぐ使うお金は入れない</b><p>家賃・学費・生活防衛資金のように、決まった日に必ず要るお金は運用に回さない。運用に置くのは「下がっても困らない」ポイントだけ。</p></div>
+        <div class="cardx"><span class="tg f">事実</span><b>画面の広告と運用は別もの</b><p>「追加投資」や「PayPayマネーで投資する」はPayPay証券の広告と画面に書かれている。ポイント運用と、お金（PayPayマネー）での投資は別のサービス。</p></div>
+      </div>
+
+      <h3>コースでファイナンスの基礎を学ぶ</h3>
+      <div class="tw">
+        <table>
+          <caption>コースと、そこから学べること（コース名と説明はアプリの表示）</caption>
+          <thead><tr><th>コース</th><th>値動きの元</th><th>学べること</th></tr></thead>
+          <tbody>
+            <tr><td class="l">スタンダード</td><td class="l">米国の500企業</td><td class="l">インデックス投資・分散。1社が崩れても全体への影響は小さい</td></tr>
+            <tr class="accent"><td class="l">テクノロジー</td><td class="l">GAFAM等</td><td class="l">セクターへの集中・成長株。上がるときも下がるときも値動きが大きい</td></tr>
+            <tr><td class="l">金（ゴールド）</td><td class="l">金の価格</td><td class="l">実物資産。有事やインフレへの備え。株と違う動きで組み合わせる</td></tr>
+            <tr><td class="l">ビットコイン・イーサリアム</td><td class="l">暗号資産</td><td class="l">ボラティリティ（値動きの大きさ）とリスク</td></tr>
+            <tr><td class="l">逆ビットコイン・逆イーサリアム</td><td class="l">暗号資産の逆</td><td class="l">インバース＝値下がりで得。空売り・プットと同じ向き</td></tr>
+            <tr><td class="l">チャレンジ（GAFAM等・米国超長期国債）</td><td class="l">値動きの約3倍</td><td class="l">レバレッジ。国債は金利が下がると価格が上がる（金利と債券価格の逆の関係）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>チャレンジ＝3倍・値下がり・値上がり　レバレッジとオプション</h3>
+      <p>「値動きを3倍に」「値下がりで得」「値上がりで得」は、証券の世界ではレバレッジとオプション（コール・プット）で作る形と同じ向き。ただし<b>損の形</b>が違う。コールは「買う権利」、プットは「売る権利」で、料金（オプション料）を先に払う代わりに、損はその料金までに限られる。</p>
+      <figure>
+        <div class="ctitle"><span>値動きと損益の形　%</span><span>横＝元の指数の値動き　縦＝損益</span></div>
+        <svg class="payoff" viewBox="0 0 640 330" role="img" aria-label="値動きと損益の形：通常・3倍・逆・コール・プット">
+          <g class="pax"><line x1="46" x2="626" y1="290.0" y2="290.0" class="g"/><text x="40" y="294.0" text-anchor="end">-90</text><line x1="46" x2="626" y1="244.0" y2="244.0" class="g"/><text x="40" y="248.0" text-anchor="end">-60</text><line x1="46" x2="626" y1="198.0" y2="198.0" class="g"/><text x="40" y="202.0" text-anchor="end">-30</text><line x1="46" x2="626" y1="152.0" y2="152.0" class="z"/><text x="40" y="156.0" text-anchor="end">0</text><line x1="46" x2="626" y1="106.0" y2="106.0" class="g"/><text x="40" y="110.0" text-anchor="end">+30</text><line x1="46" x2="626" y1="60.0" y2="60.0" class="g"/><text x="40" y="64.0" text-anchor="end">+60</text><line x1="46" x2="626" y1="14.0" y2="14.0" class="g"/><text x="40" y="18.0" text-anchor="end">+90</text><line x1="46.0" x2="46.0" y1="14" y2="290" class="g"/><text x="46.0" y="306" text-anchor="middle">-30%</text><line x1="142.7" x2="142.7" y1="14" y2="290" class="g"/><text x="142.7" y="306" text-anchor="middle">-20%</text><line x1="239.3" x2="239.3" y1="14" y2="290" class="g"/><text x="239.3" y="306" text-anchor="middle">-10%</text><line x1="336.0" x2="336.0" y1="14" y2="290" class="z"/><text x="336.0" y="306" text-anchor="middle">0%</text><line x1="432.7" x2="432.7" y1="14" y2="290" class="g"/><text x="432.7" y="306" text-anchor="middle">+10%</text><line x1="529.3" x2="529.3" y1="14" y2="290" class="g"/><text x="529.3" y="306" text-anchor="middle">+20%</text><line x1="626.0" x2="626.0" y1="14" y2="290" class="g"/><text x="626.0" y="306" text-anchor="middle">+30%</text></g>
+          <path d="M46.0,198.0 L55.7,196.5 L65.3,194.9 L75.0,193.4 L84.7,191.9 L94.3,190.3 L104.0,188.8 L113.7,187.3 L123.3,185.7 L133.0,184.2 L142.7,182.7 L152.3,181.1 L162.0,179.6 L171.7,178.1 L181.3,176.5 L191.0,175.0 L200.7,173.5 L210.3,171.9 L220.0,170.4 L229.7,168.9 L239.3,167.3 L249.0,165.8 L258.7,164.3 L268.3,162.7 L278.0,161.2 L287.7,159.7 L297.3,158.1 L307.0,156.6 L316.7,155.1 L326.3,153.5 L336.0,152.0 L345.7,150.5 L355.3,148.9 L365.0,147.4 L374.7,145.9 L384.3,144.3 L394.0,142.8 L403.7,141.3 L413.3,139.7 L423.0,138.2 L432.7,136.7 L442.3,135.1 L452.0,133.6 L461.7,132.1 L471.3,130.5 L481.0,129.0 L490.7,127.5 L500.3,125.9 L510.0,124.4 L519.7,122.9 L529.3,121.3 L539.0,119.8 L548.7,118.3 L558.3,116.7 L568.0,115.2 L577.7,113.7 L587.3,112.1 L597.0,110.6 L606.7,109.1 L616.3,107.5 L626.0,106.0" fill="none" stroke="var(--s1)" stroke-width="2.6" stroke-linejoin="round"/><path d="M46.0,290.0 L55.7,285.4 L65.3,280.8 L75.0,276.2 L84.7,271.6 L94.3,267.0 L104.0,262.4 L113.7,257.8 L123.3,253.2 L133.0,248.6 L142.7,244.0 L152.3,239.4 L162.0,234.8 L171.7,230.2 L181.3,225.6 L191.0,221.0 L200.7,216.4 L210.3,211.8 L220.0,207.2 L229.7,202.6 L239.3,198.0 L249.0,193.4 L258.7,188.8 L268.3,184.2 L278.0,179.6 L287.7,175.0 L297.3,170.4 L307.0,165.8 L316.7,161.2 L326.3,156.6 L336.0,152.0 L345.7,147.4 L355.3,142.8 L365.0,138.2 L374.7,133.6 L384.3,129.0 L394.0,124.4 L403.7,119.8 L413.3,115.2 L423.0,110.6 L432.7,106.0 L442.3,101.4 L452.0,96.8 L461.7,92.2 L471.3,87.6 L481.0,83.0 L490.7,78.4 L500.3,73.8 L510.0,69.2 L519.7,64.6 L529.3,60.0 L539.0,55.4 L548.7,50.8 L558.3,46.2 L568.0,41.6 L577.7,37.0 L587.3,32.4 L597.0,27.8 L606.7,23.2 L616.3,18.6 L626.0,14.0" fill="none" stroke="var(--s2)" stroke-width="2.6" stroke-linejoin="round"/><path d="M46.0,106.0 L55.7,107.5 L65.3,109.1 L75.0,110.6 L84.7,112.1 L94.3,113.7 L104.0,115.2 L113.7,116.7 L123.3,118.3 L133.0,119.8 L142.7,121.3 L152.3,122.9 L162.0,124.4 L171.7,125.9 L181.3,127.5 L191.0,129.0 L200.7,130.5 L210.3,132.1 L220.0,133.6 L229.7,135.1 L239.3,136.7 L249.0,138.2 L258.7,139.7 L268.3,141.3 L278.0,142.8 L287.7,144.3 L297.3,145.9 L307.0,147.4 L316.7,148.9 L326.3,150.5 L336.0,152.0 L345.7,153.5 L355.3,155.1 L365.0,156.6 L374.7,158.1 L384.3,159.7 L394.0,161.2 L403.7,162.7 L413.3,164.3 L423.0,165.8 L432.7,167.3 L442.3,168.9 L452.0,170.4 L461.7,171.9 L471.3,173.5 L481.0,175.0 L490.7,176.5 L500.3,178.1 L510.0,179.6 L519.7,181.1 L529.3,182.7 L539.0,184.2 L548.7,185.7 L558.3,187.3 L568.0,188.8 L577.7,190.3 L587.3,191.9 L597.0,193.4 L606.7,194.9 L616.3,196.5 L626.0,198.0" fill="none" stroke="var(--s3)" stroke-width="2.6" stroke-linejoin="round"/><path d="M46.0,159.7 L55.7,159.7 L65.3,159.7 L75.0,159.7 L84.7,159.7 L94.3,159.7 L104.0,159.7 L113.7,159.7 L123.3,159.7 L133.0,159.7 L142.7,159.7 L152.3,159.7 L162.0,159.7 L171.7,159.7 L181.3,159.7 L191.0,159.7 L200.7,159.7 L210.3,159.7 L220.0,159.7 L229.7,159.7 L239.3,159.7 L249.0,159.7 L258.7,159.7 L268.3,159.7 L278.0,159.7 L287.7,159.7 L297.3,159.7 L307.0,159.7 L316.7,159.7 L326.3,159.7 L336.0,159.7 L345.7,158.1 L355.3,156.6 L365.0,155.1 L374.7,153.5 L384.3,152.0 L394.0,150.5 L403.7,148.9 L413.3,147.4 L423.0,145.9 L432.7,144.3 L442.3,142.8 L452.0,141.3 L461.7,139.7 L471.3,138.2 L481.0,136.7 L490.7,135.1 L500.3,133.6 L510.0,132.1 L519.7,130.5 L529.3,129.0 L539.0,127.5 L548.7,125.9 L558.3,124.4 L568.0,122.9 L577.7,121.3 L587.3,119.8 L597.0,118.3 L606.7,116.7 L616.3,115.2 L626.0,113.7" fill="none" stroke="var(--pop)" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="6 4"/><path d="M46.0,113.7 L55.7,115.2 L65.3,116.7 L75.0,118.3 L84.7,119.8 L94.3,121.3 L104.0,122.9 L113.7,124.4 L123.3,125.9 L133.0,127.5 L142.7,129.0 L152.3,130.5 L162.0,132.1 L171.7,133.6 L181.3,135.1 L191.0,136.7 L200.7,138.2 L210.3,139.7 L220.0,141.3 L229.7,142.8 L239.3,144.3 L249.0,145.9 L258.7,147.4 L268.3,148.9 L278.0,150.5 L287.7,152.0 L297.3,153.5 L307.0,155.1 L316.7,156.6 L326.3,158.1 L336.0,159.7 L345.7,159.7 L355.3,159.7 L365.0,159.7 L374.7,159.7 L384.3,159.7 L394.0,159.7 L403.7,159.7 L413.3,159.7 L423.0,159.7 L432.7,159.7 L442.3,159.7 L452.0,159.7 L461.7,159.7 L471.3,159.7 L481.0,159.7 L490.7,159.7 L500.3,159.7 L510.0,159.7 L519.7,159.7 L529.3,159.7 L539.0,159.7 L548.7,159.7 L558.3,159.7 L568.0,159.7 L577.7,159.7 L587.3,159.7 L597.0,159.7 L606.7,159.7 L616.3,159.7 L626.0,159.7" fill="none" stroke="var(--s4)" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="6 4"/>
+          <text x="336" y="326" text-anchor="middle" class="axt">元の指数の値動き（1日）</text>
+        </svg>
+        <div class="tlegend"><span class="lg"><i style="background:var(--s1)"></i>通常（1倍）</span><span class="lg"><i style="background:var(--s2)"></i>3倍（チャレンジ）</span><span class="lg"><i style="background:var(--s3)"></i>逆（インバース）</span><span class="lg"><i style="background:var(--pop);opacity:.85"></i>コール（料金5）</span><span class="lg"><i style="background:var(--s4);opacity:.85"></i>プット（料金5）</span></div>
+      </figure>
+      <div class="tw">
+        <table>
+          <caption>5つの形の比較</caption>
+          <thead><tr><th>形</th><th>値上がり</th><th>値下がり</th><th>損の上限</th></tr></thead>
+          <tbody>
+            <tr><td class="l">通常（1倍）</td><td>＋</td><td>−</td><td class="l">元本まで</td></tr>
+            <tr><td class="l">3倍（レバレッジ）</td><td>3倍の＋</td><td>3倍の−</td><td class="l">元本まで（3倍の速さで減る）</td></tr>
+            <tr><td class="l">逆（インバース）</td><td>−</td><td>＋</td><td class="l">元本まで</td></tr>
+            <tr class="accent"><td class="l">コール（買う権利）</td><td>＋（行使価格を超えた分）</td><td>料金だけ損</td><td class="l">払ったオプション料</td></tr>
+            <tr class="accent"><td class="l">プット（売る権利）</td><td>料金だけ損</td><td>＋（行使価格を下回った分）</td><td class="l">払ったオプション料</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">コースそのものはオプションではない。逆コースは値下がりで得をする向きがプットと同じで、3倍コースは値上がりを大きく取る点がコールと似ている。違いは、オプションは損が料金までに限られること。</p>
+
+      <h3>3倍は「毎日の」3倍　上下をくり返すと減る</h3>
+      <div class="tw">
+        <table>
+          <caption>元の指数が＋10%のあと−9.09%で、100に戻った場合</caption>
+          <thead><tr><th></th><th>はじめ</th><th>1日目 ＋10%</th><th>2日目 −9.09%</th><th>2日間の損益</th></tr></thead>
+          <tbody>
+            <tr><td class="l">元の指数</td><td>100</td><td>110</td><td>100</td><td>±0%</td></tr>
+            <tr class="accent"><td class="l">3倍コース</td><td>100</td><td>130</td><td>94.5</td><td>−5.5%</td></tr>
+            <tr><td class="l">逆コース</td><td>100</td><td>90</td><td>98.2</td><td>−1.8%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>指数は元に戻ったのに、3倍コースは5.5%、逆コースは1.8%減っている。毎日の値動きを3倍（または逆）にするため、上下をくり返す相場では持つほど元の指数とずれていく。チャレンジコースは短い期間・少ないポイントで試す。</p>
+
+      <h3>問い</h3>
+      <ol>
+        <li>自分の毎月の支払いのうち、いくらまでなら運用から引き出してよいか。上の目安の式で計算する</li>
+        <li>3倍コースとコールは、どちらも値上がりで大きく得をする。損の上限はどう違うか</li>
+        <li>値下がりで得をする逆コースを、ほかのコースと組み合わせる意味はどこにあるか</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 2 担当銘柄（3年） ============ -->
+  <section>
+    <div class="num">2</div>
+    <div>
       <h2>担当銘柄<span class="h2s">　-　3年</span></h2>
-      <p class="sub">20銘柄（日本10・米国10）。学籍番号順。節4のダッシュボードは、自分の担当銘柄で作る。</p>
+      <p class="sub">20銘柄（日本10・米国10）。学籍番号順。節5のダッシュボードは、自分の担当銘柄で作る。</p>
       <div class="tw">
         <table class="txt">
           <caption>3年の担当銘柄</caption>
@@ -445,9 +564,9 @@
     </div>
   </section>
 
-  <!-- ============ 2 テクニカル ============ -->
+  <!-- ============ 3 テクニカル ============ -->
   <section>
-    <div class="num">2</div>
+    <div class="num">3</div>
     <div>
       <h2>移動平均・MACD・うねり<span class="h2s">　-　経済・株式用語（廻）</span></h2>
       <p class="sub">株価チャートのギザギザの奥にある「大きな波＝うねり」を、どう見つけ、どう勢いを測るか。テクニカル分析の定番の道具2つを、うねりという考え方でつなげる。</p>
@@ -617,9 +736,9 @@
     </div>
   </section>
 
-  <!-- ============ 3 マスク帝国 ============ -->
+  <!-- ============ 4 マスク帝国 ============ -->
   <section>
-    <div class="num">3</div>
+    <div class="num">4</div>
     <div>
       <h2>マスク帝国の統合と日本<span class="h2s">　-　地政学（田村）</span></h2>
       <p class="sub">SpaceX×テスラの合併は「2026年12月〜27年初めに発表、27年後半に成立」が本線。鍵はテスラ株主の過半数。2026年12月2日時点の公開報道をもとにした整理で、投資の助言ではない。</p>
@@ -732,7 +851,7 @@
             <tr><td>個別企業</td><td class="l">テスラ株主は、交換比率とプレミアムで得か損かが決まる</td></tr>
             <tr><td>サプライチェーン</td><td class="l">電池 → チップ（Terafab）→ 打ち上げ・Starlink → AIモデル → ロボット・ロボタクシー。外部から買っていた部分を自前に</td></tr>
             <tr><td>競合</td><td class="l">トヨタ・Waymo（自動運転）、AST SpaceMobile・楽天（衛星通信）、TSMC（チップ）</td></tr>
-            <tr class="accent"><td>指標・株価</td><td class="l">時価総額3.2〜3.5兆ドル。節2のテクニカルで、テスラとSPCXの「うねり」を節4のダッシュボードで追う</td></tr>
+            <tr class="accent"><td>指標・株価</td><td class="l">時価総額3.2〜3.5兆ドル。節3のテクニカルで、テスラとSPCXの「うねり」を節5のダッシュボードで追う</td></tr>
           </tbody>
         </table>
       </div>
@@ -761,12 +880,12 @@
     </div>
   </section>
 
-  <!-- ============ 4 株価ダッシュボード ============ -->
+  <!-- ============ 5 株価ダッシュボード ============ -->
   <section>
-    <div class="num">4</div>
+    <div class="num">5</div>
     <div>
       <h2>株価ダッシュボードを作る<span class="h2s">　-　AIアプリ生成（秋山）</span></h2>
-      <p class="sub">節2の移動平均とMACDを、自分の銘柄の本物の株価で動かす。AIに頼んで1枚のダッシュボードにし、毎週自動で更新させる。</p>
+      <p class="sub">節3の移動平均とMACDを、自分の銘柄の本物の株価で動かす。AIに頼んで1枚のダッシュボードにし、毎週自動で更新させる。</p>
 
       <div class="bm">
         <div class="col"><div class="hd">集める</div><div class="bx in"><b>株価データ</b><small>自分の銘柄の日々の終値（1年分）。取引所・証券会社・金融サイトの時系列</small></div></div>
@@ -779,14 +898,14 @@
       <h3>銘柄を決める</h3>
       <ul>
         <li><b>2年</b>　自分の担当銘柄（毎週の株価推移で提出している銘柄）</li>
-        <li><b>3年</b>　節1の表の、自分の担当銘柄（第1回のマッシュアップメディアで選んだ3銘柄を足してもよい）</li>
-        <li><b>全員</b>　比べる相手として、テスラ（TSLA）と日経平均かS&amp;P500を1つ足す（節3とつなげる）</li>
+        <li><b>3年</b>　節2の表の、自分の担当銘柄（第1回のマッシュアップメディアで選んだ3銘柄を足してもよい）</li>
+        <li><b>全員</b>　比べる相手として、テスラ（TSLA）と日経平均かS&amp;P500を1つ足す（節4とつなげる）</li>
       </ul>
 
       <h3>手順</h3>
       <ol class="steps">
         <li><b>ワーク1　ダッシュボードを作る</b>（15分）　プロンプト1で、株価と移動平均・MACDのダッシュボードを作る</li>
-        <li><b>ワーク2　サインを読む</b>（10分）　直近のGC・DC、MACDのゼロライン、シグナルとのクロスを、節2の5つのポイントで読む</li>
+        <li><b>ワーク2　サインを読む</b>（10分）　直近のGC・DC、MACDのゼロライン、シグナルとのクロスを、節3の5つのポイントで読む</li>
         <li><b>ワーク3　指標とニュースを足す</b>（10分）　プロンプト2で、PER・PBR・ROE・配当利回り（第1回）と、その週のニュースを並べる</li>
         <li><b>ワーク4　毎週更新させる</b>（5分）　プロンプト3で、月曜の朝に更新するタスクにする</li>
         <li><b>カスタマイズ</b>　期間（5日・25日・75日）や表示する銘柄を、自分が見やすいように直す</li>
@@ -830,16 +949,16 @@ PER × ROE が PBR とほぼ一致するか検算し、ずれたら注意を表�
       <h3>AIの数字とグラフを疑う</h3>
       <ul>
         <li><b>終値を1日だけ確かめる</b>　グラフの最後の日の終値を、証券会社や取引所のサイトで自分で見る</li>
-        <li><b>移動平均を1つ検算する</b>　直近5日の終値を足して5で割り、グラフの5日移動平均と合うか（節2の表と同じ計算）</li>
-        <li><b>テクニカルだけで決めない</b>　急な上げ下げの日は、ニュース（節3・第1回の地政学）を必ず見る</li>
+        <li><b>移動平均を1つ検算する</b>　直近5日の終値を足して5で割り、グラフの5日移動平均と合うか（節3の表と同じ計算）</li>
+        <li><b>テクニカルだけで決めない</b>　急な上げ下げの日は、ニュース（節4・第1回の地政学）を必ず見る</li>
         <li><b>判断は自分</b>　サインは一般的な解釈で、投資の助言ではない</li>
       </ul>
     </div>
   </section>
 
-  <!-- ============ 5 提出 ============ -->
+  <!-- ============ 6 提出 ============ -->
   <section>
-    <div class="num">5</div>
+    <div class="num">6</div>
     <div>
       <h2>提出<span class="h2s">　-　Classroom</span></h2>
       <p class="sub">期限 12月13日（日）23:59。次回の授業の前まで。</p>
@@ -849,7 +968,7 @@ PER × ROE が PBR とほぼ一致するか検算し、ずれたら注意を表�
           <thead><tr><th>項目</th><th>中身</th></tr></thead>
           <tbody>
             <tr><td>1 ダッシュボード</td><td class="l">作ったダッシュボードのURL、またはスクリーンショット</td></tr>
-            <tr><td>2 サインの表</td><td class="l">節4 ワーク2の表（直近のクロス・MACD・うねり・来週の予想）</td></tr>
+            <tr><td>2 サインの表</td><td class="l">節5 ワーク2の表（直近のクロス・MACD・うねり・来週の予想）</td></tr>
             <tr><td>3 検算</td><td class="l">5日移動平均を1つ自分で計算し、グラフの値と合ったか</td></tr>
             <tr><td>4 ひとこと</td><td class="l">テスラ株を持っていたら、SpaceXとの合併に賛成か。理由を2〜3行で</td></tr>
           </tbody>
@@ -859,13 +978,14 @@ PER × ROE が PBR とほぼ一致するか検算し、ずれたら注意を表�
     </div>
   </section>
 
-  <!-- ============ 6 復習クイズ ============ -->
+  <!-- ============ 7 復習クイズ ============ -->
   <section>
-    <div class="num">6</div>
+    <div class="num">7</div>
     <div>
       <h2>復習クイズ<span class="h2s">　-　出題範囲</span></h2>
       <p class="sub">授業の後に Google フォームで回答する。</p>
       <ul>
+        <li><b>ポイント運用</b>　運用損益率の計算、毎月使ってよい目安（取り崩し）、3倍・逆コースの減価、コールとプットの損の上限</li>
         <li><b>移動平均</b>　5日移動平均の計算、SMAとEMAの違い、ゴールデンクロスとデッドクロス</li>
         <li><b>MACD</b>　MACD線・シグナル線・ヒストグラムの式、ゼロラインの意味、ダイバージェンス</li>
         <li><b>注意点</b>　遅行指標であること、横ばい相場の「だまし」</li>
@@ -874,15 +994,16 @@ PER × ROE が PBR とほぼ一致するか検算し、ずれたら注意を表�
     </div>
   </section>
 
-  <!-- ============ 7 出典 ============ -->
+  <!-- ============ 8 出典 ============ -->
   <section>
-    <div class="num">7</div>
+    <div class="num">8</div>
     <div>
       <h2>出典・参考</h2>
       <ul class="src">
-        <li>節2：廻「移動平均・MACD・うねり」（Day10 経済用語）。チャートは説明用の架空データ</li>
-        <li>節3の写真：Wikimedia Commons（Optimus＝Ulkl・パブリックドメイン／Cybertruck＝A1C6・CC0／Solar Roof＝Wikideas1・CC0／Starlink＝Official SpaceX Photos・CC0）</li>
-        <li>節3：田村「マスク帝国の統合と日本」（2026年12月2日時点の公開報道をもとに作成）。「分析」「推定」は報道と現地報告からの見立て</li>
+        <li>節1：PayPayアプリ「ポイント運用」の画面（講師のアカウント、2026年12月5日 15時台）。コース名と説明はアプリの表示。損益の形と3倍の例は説明用の計算</li>
+        <li>節3：廻「移動平均・MACD・うねり」（Day10 経済用語）。チャートは説明用の架空データ</li>
+        <li>節4の写真：Wikimedia Commons（Optimus＝Ulkl・パブリックドメイン／Cybertruck＝A1C6・CC0／Solar Roof＝Wikideas1・CC0／Starlink＝Official SpaceX Photos・CC0）</li>
+        <li>節4：田村「マスク帝国の統合と日本」（2026年12月2日時点の公開報道をもとに作成）。「分析」「推定」は報道と現地報告からの見立て</li>
         <li><a href="https://www.cnbc.com/2026/11/30/tesla-spacex-merger-investors.html">CNBC：Tesla-SpaceX merger talks: 3 key questions for investors（2026/11/30）</a></li>
         <li><a href="https://satnews.com/2026/12/01/spacex-and-tesla-advance-all-stock-merger-talks-amid-ai-and-chip-push/">SatNews：SpaceX and Tesla Advance All-Stock Merger Talks（2026/12/1）</a></li>
         <li><a href="https://www.bloomberg.com/news/articles/2026-11-12/spacex-and-tesla-talks-on-record-merger-are-said-to-progress">Bloomberg：SpaceX, Tesla Merger Talks Advance Toward Record Deal（2026/11/12）</a></li>
