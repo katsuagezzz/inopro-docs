@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="第3回（2026年12月14日）。経済・株式用語：ファンダメンタル（MOAT・ネットキャッシュ比率・バフェット／清原／シケモク・AIによる銘柄選定）。地政学：米国の過剰生産関税と日本株。AIアプリ生成：割安株スクリーナー。提出と復習クイズの出題範囲。">
+<title>堀と現金で選ぶ - 割安株スクリーナー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+  /* ===== tokens ===== イノプロB共通のポップ配色。構造・タイポは全資料共通 ===== */
+  :root{
+    --plane:#fdfaf4;
+    --surface:#ffffff;
+    --ink:#141019;
+    --ink-2:#5b5468;
+    --muted:#8d869b;
+    --rule:#e9e2f2;
+    --axis:#cfc7de;
+    --ring:rgba(20,16,25,0.12);
+    --s1:#4361ee;
+    --s2:#f8550d;
+    --s3:#0fb87f;
+    --s4:#ffb300;
+    --pop:#ff3d81;
+    --fill-in:#eef1ff;
+    --chip-o:#0fb87f;
+    --chip-x:#8d869b;
+    --sans:"Noto Sans JP","Hiragino Sans",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --plane:#120f18; --surface:#1d1926;
+      --ink:#ffffff; --ink-2:#c7c0d6; --muted:#918aa1;
+      --rule:#2e2840; --axis:#3d3653; --ring:rgba(255,255,255,0.14);
+      --s1:#6b83ff; --s2:#ff7a3d; --s3:#1fd396; --s4:#ffc233;
+      --pop:#ff5f97;
+      --fill-in:#242041;
+      --chip-o:#1fd396; --chip-x:#918aa1;
+    }
+  }
+  :root[data-theme="dark"]{
+    --plane:#120f18; --surface:#1d1926;
+    --ink:#ffffff; --ink-2:#c7c0d6; --muted:#918aa1;
+    --rule:#2e2840; --axis:#3d3653; --ring:rgba(255,255,255,0.14);
+    --s1:#6b83ff; --s2:#ff7a3d; --s3:#1fd396; --s4:#ffc233;
+    --pop:#ff5f97;
+    --fill-in:#242041;
+    --chip-o:#1fd396; --chip-x:#918aa1;
+  }
+  html{color-scheme:light dark;}
+  *{box-sizing:border-box;}
+  img{max-width:100%;}
+  [hidden]{display:none!important;}
+
+  body{
+    margin:0; background:var(--plane); color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px; margin:0 auto; padding-block:40px 88px; padding-left:24px; padding-right:24px;}
+  @media (max-width:640px){ .wrap{padding-left:16px; padding-right:16px; padding-block:28px 64px;} }
+
+  /* ---------- header ---------- */
+  .eyebrow{
+    display:inline-block; font-family:var(--mono); font-size:11.5px; letter-spacing:.08em;
+    color:#fff; background:var(--pop); padding:5px 11px; border-radius:999px;
+  }
+  h1{font-size:clamp(28px,5vw,42px); font-weight:900; letter-spacing:-.02em; margin:12px 0 18px; line-height:1.15;}
+  h1 em{font-style:normal; background:linear-gradient(transparent 62%, var(--s4) 62%);}
+  .facts{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;}
+  .facts div{flex:1 1 170px; padding:10px 14px; min-width:0; background:var(--surface); border:1px solid var(--ring); border-radius:12px;}
+  .facts dt{font-family:var(--mono); font-size:10.5px; color:var(--muted); letter-spacing:.06em;}
+  .facts dd{margin:2px 0 0; font-size:13.5px; font-weight:700;}
+
+  /* ---------- section ---------- */
+  section{
+    display:grid; grid-template-columns:44px minmax(0,1fr); gap:0 16px;
+    padding-top:36px; margin-top:34px; border-top:3px solid var(--ink);
+  }
+  section:first-of-type{margin-top:36px;}
+  @media (max-width:640px){ section{grid-template-columns:minmax(0,1fr); gap:0;} .num{margin-bottom:8px;} }
+  .num{
+    font-family:var(--mono); font-size:16px; font-weight:700; color:#fff; background:var(--ink);
+    width:32px; height:32px; border-radius:999px; display:flex; align-items:center; justify-content:center; line-height:1;
+  }
+  section:nth-of-type(1) .num{background:var(--s1);}
+  section:nth-of-type(2) .num{background:var(--s2);}
+  section:nth-of-type(3) .num{background:var(--s3);}
+  section:nth-of-type(4) .num{background:var(--s4);}
+  section:nth-of-type(5) .num{background:var(--pop);}
+  section:nth-of-type(6) .num{background:var(--s1);}
+  section:nth-of-type(7) .num{background:var(--ink);}
+  h2{font-size:23px; font-weight:900; margin:0 0 4px; line-height:1.3; letter-spacing:-.01em;}
+  .sub{font-family:var(--mono); font-size:12px; color:var(--ink-2); margin:0 0 20px;}
+  h3{
+    font-size:13px; font-weight:700; margin:28px 0 10px; letter-spacing:.02em; color:var(--ink);
+    display:inline-block; border-bottom:3px solid var(--s4); padding-bottom:2px;
+  }
+  h3:first-child{margin-top:0;}
+  h4{font-size:12px; font-weight:700; margin:20px 0 8px; letter-spacing:.02em; color:var(--ink-2);}
+  p{margin:0 0 14px; font-size:14px;}
+  .ans{margin-top:12px;}
+  .ans > :last-child{margin-bottom:0;}
+
+  /* ---------- formula ---------- */
+  .formula{
+    font-family:var(--mono); font-size:14px; font-weight:500;
+    background:var(--surface); border:1px solid var(--ring); border-left:5px solid var(--s1); border-radius:12px;
+    padding:12px 14px; margin:0 0 20px; overflow-x:auto; white-space:pre; line-height:1.85;
+  }
+
+  /* ---------- list ---------- */
+  ul{margin:0 0 18px; padding-left:0; list-style:none;}
+  li{padding:7px 0 7px 20px; border-bottom:1px solid var(--rule); font-size:14px; position:relative;}
+  li::before{content:""; position:absolute; left:2px; top:15px; width:8px; height:8px; border-radius:999px; background:var(--s4);}
+  li b{font-weight:700;}
+
+  /* ---------- number tiles ---------- */
+  .tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin:0 0 22px;}
+  .tile{background:var(--surface); border:1px solid var(--ring); border-radius:14px; padding:12px 14px;}
+  .tile dt{font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; color:var(--muted);}
+  .tile dd{margin:4px 0 0; font-family:var(--mono); font-size:24px; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.15;}
+  .tile .u{font-size:12px; font-weight:500; color:var(--ink-2); margin-left:2px;}
+  .tile.t1 dd{color:var(--s1);} .tile.t2 dd{color:var(--s2);} .tile.t3 dd{color:var(--s3);}
+
+  /* ---------- table ---------- */
+  .tw{overflow-x:auto; margin:0 0 22px; border:1px solid var(--ring); border-radius:14px; background:var(--surface);}
+  table{border-collapse:collapse; width:100%; font-size:13.5px; min-width:440px;}
+  caption{caption-side:top; text-align:left; font-family:var(--mono); font-size:11px; letter-spacing:.05em; color:var(--muted); padding:10px 12px 8px;}
+  th,td{padding:8px 12px; text-align:right; border-bottom:1px solid var(--rule); white-space:nowrap;}
+  th:first-child,td:first-child{text-align:left;}
+  thead th{font-size:11.5px; font-weight:700; color:var(--ink-2); background:var(--plane); border-bottom:2px solid var(--axis);}
+  tbody td{font-family:var(--mono); font-variant-numeric:tabular-nums;}
+  tbody td:first-child{font-family:var(--sans); font-weight:500; white-space:normal; min-width:150px;}
+  tbody tr:last-child td{border-bottom:none;}
+  tr.accent td{background:var(--fill-in);}
+  td.blank{background:var(--fill-in); min-width:92px;}
+  td.u{color:var(--muted);}
+  table.words th, table.words td{text-align:left;}
+  table.words tbody td{font-family:var(--sans);}
+  table.mix th:last-child, table.mix td:last-child{text-align:left; font-family:var(--sans);}
+
+  /* ---------- chips ---------- */
+  .chip{
+    display:inline-block; font-family:var(--mono); font-size:11px; font-weight:700; line-height:1;
+    padding:4px 9px; border-radius:999px; color:#fff; background:var(--chip-x);
+  }
+  .chip.o{background:var(--chip-o);}
+  .chip.up{background:var(--s1);}
+  .chip.dn{background:var(--s2);}
+
+  /* ---------- schematic diagram ---------- */
+  .dgwrap{overflow-x:auto;}
+  .stk{overflow-x:auto;}
+  .stk svg{min-width:600px;}
+  .dg{min-width:620px; font-family:var(--mono);}
+  .dg .pane{fill:var(--surface);}
+  .dg .hl{fill:var(--fill-in);}
+  .dg .bs{fill:none; stroke:var(--s1); stroke-width:2.5;}
+  .dg .pl{fill:none; stroke:var(--s2); stroke-width:2.5;}
+  .dg .sp{stroke:var(--axis); stroke-width:1; stroke-dasharray:4 3;}
+  .dg .cash{stroke:var(--s3); stroke-width:3.5; fill:none; stroke-linecap:round;}
+  .dg .cashh{fill:var(--s3);}
+  .dg .keep{stroke:var(--s4); stroke-width:2; fill:none; stroke-dasharray:5 4;}
+  .dg .keeph{fill:var(--s4);}
+  .dg .t{fill:var(--ink); font-size:13px; font-weight:700;}
+  .dg .s{fill:var(--ink-2); font-size:11px;}
+  .dg .lbl{fill:var(--muted); font-size:10.5px; letter-spacing:.05em;}
+  .dg .hd{fill:var(--ink-2); font-size:11.5px; font-weight:700; letter-spacing:.04em;}
+  .dg .cl{fill:var(--s3); font-size:11.5px; font-weight:700;}
+  .dg .kl{fill:var(--s4); font-size:11px; font-weight:700;}
+  .dg .out{stroke:var(--s2); stroke-width:3.5; fill:none; stroke-linecap:round; stroke-linejoin:round;}
+  .dg .outh{fill:var(--s2);}
+  .dg .ol{fill:var(--s2); font-size:11.5px; font-weight:700;}
+  .dg .swap{stroke:var(--s1); stroke-width:2.5; fill:none; stroke-dasharray:5 4;}
+  .dg .swaph{fill:var(--s1);}
+  .dg .sl{fill:var(--s1); font-size:11px; font-weight:700;}
+  .pl5 .r-rev{fill:var(--s3);}
+  .pl5 .r-pf{fill:var(--s1);}
+  .pl5 .r-pf2{fill:var(--pop);}
+  .pl5 .r-cost{fill:var(--surface); stroke:var(--axis); stroke-width:1.5; stroke-dasharray:5 3;}
+  .pl5 .rt{fill:#fff; font-size:13.5px; font-weight:700;}
+  .pl5 .rt.c{fill:var(--ink-2); font-weight:500;}
+  .pl5 .rn{fill:var(--s1); font-size:13px; font-weight:700;}
+  .pl5 .rn.p2{fill:var(--pop);}
+  .pl5 .ar{stroke:var(--s2); stroke-width:2; fill:none;}
+  .pl5 .arh{fill:var(--s2);}
+  .pl5 .at{fill:var(--ink-2); font-size:12px;}
+  .pl5 .ar.hi{stroke:var(--pop); stroke-width:3;}
+  .pl5 .arh.hi{fill:var(--pop);}
+  .pl5 .at.hi{fill:var(--pop); font-size:12.5px; font-weight:700;}
+
+  /* ---------- quadrant ---------- */
+  .quadwrap{overflow-x:auto;}
+  .quad{display:grid; grid-template-columns:76px 1fr 1fr; gap:6px; min-width:440px;}
+  .qh{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--ink-2); text-align:center; padding:4px 0;}
+  .qs{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--ink-2); display:flex; align-items:center;}
+  .qc{border-radius:14px; padding:10px 12px; background:var(--surface); border:2px solid var(--ring); font-size:12.5px;}
+  .qc b{display:block; font-family:var(--mono); font-size:11px; margin-bottom:5px;}
+  .qc.c1{border-color:var(--s1);} .qc.c1 b{color:var(--s1);}
+  .qc.c2{border-color:var(--s2);} .qc.c2 b{color:var(--s2);}
+  .qc.c3{border-color:var(--s3);} .qc.c3 b{color:var(--s3);}
+  .qc.c4{border-color:var(--axis);} .qc.c4 b{color:var(--muted);}
+  .qc ul{margin:0;} .qc li{border:none; padding:3px 0 3px 14px; font-size:12.5px;}
+  .qc li::before{top:12px; width:5px; height:5px;}
+
+  /* ---------- chart ---------- */
+  figure{margin:0 0 22px; background:var(--surface); border:1px solid var(--ring); border-radius:16px; padding:14px 12px 12px;}
+  .ctitle{display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-family:var(--mono); font-size:11px; letter-spacing:.05em; color:var(--muted); padding:0 2px 10px; flex-wrap:wrap;}
+  .legend{display:flex; gap:14px; flex-wrap:wrap; padding:10px 2px 0;}
+  .lg{display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:11.5px; color:var(--ink-2);}
+  .lg i{width:14px; height:3px; display:inline-block; border-radius:2px;}
+  .lg i.sq{height:10px; width:10px; border-radius:3px;}
+  svg{display:block; width:100%; height:auto; overflow:visible; margin-inline:auto;}
+  .gl{stroke:var(--rule); stroke-width:1;}
+  .ax{stroke:var(--axis); stroke-width:1.5;}
+  .tk{fill:var(--muted); font-family:var(--mono); font-size:10.5px;}
+  .vl{fill:var(--ink); font-family:var(--mono); font-size:11.5px; font-weight:700;}
+  .el{font-family:var(--mono); font-size:11px; font-weight:700; fill:var(--ink-2);}
+  .ln{fill:none; stroke-width:2.5; stroke-linejoin:round; stroke-linecap:round;}
+  .tip{position:fixed; z-index:50; pointer-events:none; opacity:0; background:var(--ink); color:var(--plane); font-family:var(--mono); font-size:11.5px; padding:6px 9px; border-radius:8px; white-space:pre; transition:opacity .1s;}
+
+  /* ---------- exercise / exam ---------- */
+  details{border:1px solid var(--ring); border-radius:12px; background:var(--surface); padding:10px 14px; margin:0 0 12px;}
+  summary{cursor:pointer; font-size:14px; font-weight:700;}
+  details p{margin:10px 0 0; font-family:var(--mono); font-size:13px; white-space:pre-line;}
+  .q{background:var(--surface); border:1px solid var(--ring); border-left:5px solid var(--pop); border-radius:12px; padding:12px 14px; margin:0 0 12px; font-size:14px;}
+  .q .qn{font-family:var(--mono); font-size:11px; color:var(--pop); font-weight:700; display:block; margin-bottom:4px;}
+
+  /* ---------- note / sources ---------- */
+  .note{padding:12px 14px; background:var(--fill-in); border:1px solid var(--ring); border-radius:12px; font-size:13px; color:var(--ink-2); margin:0 0 20px;}
+  .note b{color:var(--ink);}
+  a{color:var(--s1); text-decoration-thickness:1px; text-underline-offset:2px;}
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--pop); outline-offset:2px;}
+  .src{font-size:12.5px; color:var(--ink-2);}
+  .src li{padding-left:20px; font-family:var(--sans);}
+  .src code{font-family:var(--mono); font-size:11.5px;}
+
+  /* ---------- nav ---------- */
+  .nav{display:flex; flex-wrap:wrap; gap:8px; margin-top:34px; padding-top:22px; border-top:3px solid var(--ink);}
+  .nav a{flex:1 1 220px; background:var(--surface); border:1px solid var(--ring); border-radius:12px; padding:12px 14px; text-decoration:none; color:var(--ink); font-size:14px; font-weight:700;}
+  .nav a:hover{border-color:var(--s1);}
+  .nav a b{display:block; font-family:var(--mono); font-size:10.5px; color:var(--muted); font-weight:500; letter-spacing:.06em; margin-bottom:3px;}
+
+
+  /* ---------- three viewpoints ---------- */
+  .eyes{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin:0 0 22px;}
+  .eye{background:var(--surface); border:1px solid var(--ring); border-top:6px solid var(--s1); border-radius:14px; padding:12px 14px;}
+  .eye.e2{border-top-color:var(--s2);} .eye.e3{border-top-color:var(--s3);}
+  .eye .who{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--s1);}
+  .eye.e2 .who{color:var(--s2);} .eye.e3 .who{color:var(--s3);}
+  .eye .q2{font-size:15px; font-weight:900; margin:4px 0 8px; line-height:1.4;}
+  .eye .m{font-family:var(--mono); font-size:12px; color:var(--ink-2); line-height:1.7;}
+  .eye .m b{color:var(--ink);}
+  .chip.e1{background:var(--s1);} .chip.e2{background:var(--s2);} .chip.e3{background:var(--s3);}
+  .chip.warn{background:var(--pop);}
+  .steps{counter-reset:st;}
+  .steps li{padding-left:34px;}
+  .steps li::before{
+    counter-increment:st; content:counter(st); background:var(--ink); color:#fff;
+    width:20px; height:20px; top:8px; left:0; font-family:var(--mono); font-size:11px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  @media print{
+    body{background:#fff;}
+    section{break-inside:avoid;}
+    figure,.tw{break-inside:avoid;}
+  }
+  td.l{text-align:left; font-family:var(--sans);}
+  .form-link{display:inline-block; margin:0 0 22px; padding:11px 18px; background:var(--pop); color:#fff; font-weight:700; font-size:14px; text-decoration:none; border-radius:999px;}
+  .form-link:hover{filter:brightness(1.08);}
+  .form-link:focus-visible{outline:2px solid var(--s1); outline-offset:2px;}
+  table.txt th{text-align:left;}
+  table.wrap td.l{white-space:normal; min-width:120px;}
+  .h2s{font-size:15px; font-weight:500; color:var(--ink-2);}
+  table.form{font-size:12.5px;}
+  table.form th,table.form td{padding:8px 7px;}
+  table.form tbody td:first-child{min-width:0;}
+  details{margin:0 0 20px;}
+
+  /* ---------- 一覧へ戻る（ページ上部） ---------- */
+  .backtop{padding-block:14px 0;}
+  .backtop a{display:inline-block; font-family:var(--mono,inherit); font-size:11.5px; font-weight:500; letter-spacing:.06em; color:inherit; opacity:.62; text-decoration:none;}
+  .backtop a:hover{opacity:1; text-decoration:underline;}
+  .backtop a:focus-visible{opacity:1;}
+  @media print{ .backtop{display:none;} }
+
+  /* ===== 中間選挙の議席図・地図（Cook Political Report の評価色。両モード共通） ===== */
+  figure.elx .sx{overflow-x:auto;}
+  figure.elx .sx svg{min-width:600px;}
+  .elx .st{stroke:var(--surface); stroke-width:1;}
+  .elx .r-SR{fill:#b2182b;} .elx .r-LiR{fill:#d6604d;} .elx .r-LeR{fill:#f4a582;} .elx .r-T{fill:#f2c94c;}
+  .elx .r-LeD{fill:#92c5de;} .elx .r-LiD{fill:#4393c3;} .elx .r-SD{fill:#2166ac;}
+  .elx .p-D{fill:#2166ac;} .elx .p-R{fill:#b2182b;} .elx .p-V{fill:var(--rule);} .elx .p-I{fill:#8a94a6;}
+  .elx .n-RR{fill:#f2dede;} .elx .n-DD{fill:#dde7f3;} .elx .n-RD{fill:#e9e4ef;}
+  .elx .sl{font-size:11px; font-weight:800; fill:#1d2330;} .elx .sl.w{fill:#fff;} .elx .sl.tu{font-size:12.5px;}
+  .elx .sl.nl,.elx .sl.cl{fill:var(--ink-2);} .elx .pd{font-size:8.5px; font-weight:700;}
+  .elx .lead{stroke:var(--muted); stroke-width:.8; fill:none;}
+  .elx .bl{font-size:11.5px; font-weight:800; fill:#1d2330;} .elx .bl.w{fill:#fff;} .elx .bl.nn{fill:var(--ink-2);}
+  .elx .lab{font-size:12.5px; font-weight:700; fill:var(--ink);}
+  .elx .tc{font-size:11.5px; fill:var(--muted);}
+  .elx .mj{stroke:var(--ink); stroke-width:1.5; stroke-dasharray:5 4; fill:none;}
+  .clg{display:flex; flex-wrap:wrap; gap:6px 14px; padding:10px 2px 0; font-size:12px; color:var(--ink-2);}
+  .clg span{display:inline-flex; align-items:center; gap:5px;}
+  .clg i{display:inline-block; width:13px; height:13px; border-radius:3px; border:1px solid var(--ring);}
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .elx .n-RR{fill:#4a3036;} :root:not([data-theme="light"]) .elx .n-DD{fill:#2a3850;} :root:not([data-theme="light"]) .elx .n-RD{fill:#3a3346;} }
+  :root[data-theme="dark"] .elx .n-RR{fill:#4a3036;} :root[data-theme="dark"] .elx .n-DD{fill:#2a3850;} :root[data-theme="dark"] .elx .n-RD{fill:#3a3346;}
+
+  /* ===== ビジネスモデルの流れ図 ===== */
+  .bm{display:grid; grid-template-columns:1fr 28px 1.15fr 28px 1fr; gap:6px; align-items:stretch; margin:0 0 10px;}
+  .bm .col{display:flex; flex-direction:column; gap:6px;}
+  .bm .hd{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--muted); letter-spacing:.04em; text-align:center;}
+  .bm .bx{background:var(--surface); border:2px solid var(--ring); border-radius:12px; padding:9px 11px; font-size:12.5px; line-height:1.5;}
+  .bm .bx b{display:block; font-size:13px;}
+  .bm .bx small{color:var(--ink-2);}
+  .bm .in{border-color:var(--s1);} .bm .in b{color:var(--s1);}
+  .bm .me{border-color:var(--pop); background:var(--fill-in);} .bm .me b{color:var(--pop);}
+  .bm .out{border-color:var(--s2);} .bm .out b{color:var(--s2);}
+  .bm .ar{display:flex; align-items:center; justify-content:center; font-size:20px; color:var(--muted);}
+  @media (max-width:640px){ .bm{grid-template-columns:1fr;} .bm .ar{transform:rotate(90deg); height:22px;} }
+
+  /* ===== プロンプト（クリックでコピー） ===== */
+  .prompt{white-space:pre-wrap; cursor:copy; border-left-color:var(--pop); font-size:13px; position:relative;}
+  .prompt::after{content:"クリックでコピー"; position:absolute; top:8px; right:10px; font-size:10px; color:var(--muted);}
+  .prompt.copied::after{content:"コピーしました"; color:var(--s3);}
+  ol.steps{list-style:none; padding:0; margin:0 0 18px;}
+
+  /* ===== ポイント運用（節1） ===== */
+  .shots{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:0 0 22px;}
+  .shots figure{margin:0; padding:8px; display:flex; flex-direction:column; gap:6px;}
+  .shots img{display:block; width:100%; height:auto; border-radius:10px; border:1px solid var(--ring);}
+  .shots figcaption{font-size:12px; line-height:1.5; color:var(--ink-2);}
+  @media (max-width:640px){ .shots{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  svg.payoff{display:block; width:100%; height:auto;}
+  svg.payoff .g{stroke:var(--rule); stroke-width:1;}
+  svg.payoff .z{stroke:var(--axis); stroke-width:1.4;}
+  svg.payoff text{font-family:var(--mono); font-size:11px; fill:var(--muted);}
+  svg.payoff .axt{font-family:var(--sans); font-size:12px; fill:var(--ink-2);}
+  .tlegend .lg{display:inline-flex; align-items:center; gap:6px; margin:6px 14px 0 0; font-size:12.5px; color:var(--ink-2);}
+  .tlegend .lg i{display:inline-block; width:16px; height:4px; border:0; border-radius:2px; margin-right:0;}
+  /* ===== テクニカルのチャート（節3） ===== */
+  :root{--price:#9a9a9a; --grid:var(--rule); --text:var(--ink); --text2:var(--ink-2); --pos:#84b9f3; --neg:#f19a9a; --zero:var(--axis);}
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){--price:#7a7a7a; --pos:#1b64be; --neg:#a33c3c;} }
+  :root[data-theme="dark"]{--price:#7a7a7a; --pos:#1b64be; --neg:#a33c3c;}
+  .controls{display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; margin:0 0 10px; font-size:13px; color:var(--ink-2);}
+  .controls label{display:flex; align-items:center; gap:8px;}
+  .controls input[type=range]{width:140px; accent-color:var(--s1);}
+  .controls output{font-family:var(--mono); font-weight:700; min-width:3.2em; color:var(--ink);}
+  .seg{display:inline-flex; border:1px solid var(--ring); border-radius:999px; overflow:hidden;}
+  .seg button{border:0; background:var(--surface); color:var(--ink); padding:6px 14px; font:inherit; font-size:12.5px; cursor:pointer; min-height:32px;}
+  .seg button[aria-pressed="true"]{background:var(--ink); color:var(--plane);}
+  .seg button:focus-visible{outline:2px solid var(--pop); outline-offset:-2px;}
+  .tlegend{display:flex; flex-wrap:wrap; gap:6px 16px; font-family:var(--mono); font-size:11.5px; color:var(--ink-2); margin:2px 0 4px;}
+  .tlegend i{display:inline-block; width:18px; height:0; border-top:2px solid; vertical-align:middle; margin-right:6px;}
+  .tlegend i.bar{height:10px; width:10px; border:0; border-radius:2px;}
+  .chart{position:relative; width:100%;}
+  .chart svg{display:block; width:100%; overflow:visible;}
+  .chart text{font-family:var(--mono);}
+  .ctip{position:absolute; pointer-events:none; background:var(--surface); border:1px solid var(--ring); border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,.12); padding:7px 10px; font-family:var(--mono); font-size:11.5px; line-height:1.55; white-space:nowrap; opacity:0; transition:opacity .08s; z-index:5;}
+  .ctip .h{font-weight:700; margin-bottom:2px;}
+  .ctip .r{display:flex; align-items:center; gap:6px;}
+  .ctip .r i{width:12px; border-top:2px solid; display:inline-block;}
+  .ctip .r span.v{margin-left:auto; padding-left:14px; font-weight:700;}
+  .stat{font-size:13px; color:var(--ink-2); margin:6px 0 0;}
+  .stat b{color:var(--ink); font-family:var(--mono);}
+  .cap{font-size:12px; color:var(--muted); margin:6px 0 0;}
+
+  /* ===== ルートマップ（節4） ===== */
+  .route{list-style:none; margin:8px 0 6px; padding:0; display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); position:relative; counter-reset:none;}
+  .route::before{content:""; position:absolute; left:5%; right:5%; top:13px; height:5px; border-radius:3px; background:linear-gradient(90deg,var(--s1) 0 58%,var(--s4) 58% 78%,var(--pop) 78%);}
+  .route li{position:relative; padding:36px 4px 0; text-align:center; font-size:12px; line-height:1.45; color:var(--ink-2); border:0;}
+  .route li::before{content:""; position:absolute; top:4px; left:50%; transform:translateX(-50%); width:22px; height:22px; border-radius:50%; background:var(--surface); border:5px solid var(--s1);}
+  .route li.r::before{border-color:var(--s4);}
+  .route li.e::before{border-color:var(--pop); border-style:dashed;}
+  .route li.now::before{background:var(--pop); border-color:var(--surface); box-shadow:0 0 0 4px var(--pop);}
+  .route b{display:block; color:var(--ink); font-family:var(--mono); font-size:12px;}
+  .rkey{display:flex; flex-wrap:wrap; gap:14px; margin:6px 0 22px; font-size:12px; color:var(--ink-2);}
+  .rkey span::before{content:""; display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:6px; vertical-align:-1px;}
+  .rkey .k1::before{background:var(--s1);} .rkey .k2::before{background:var(--s4);} .rkey .k3::before{border:2px dashed var(--pop);}
+  @media (max-width:760px){
+    .route{grid-template-columns:1fr;}
+    .route::before{left:13px; right:auto; top:8px; bottom:8px; width:5px; height:auto; background:linear-gradient(var(--s1) 0 58%,var(--s4) 58% 78%,var(--pop) 78%);}
+    .route li{text-align:left; padding:2px 0 12px 42px;}
+    .route li::before{left:16px; top:4px;}
+    .route b{display:inline; margin-right:8px;}
+  }
+
+  /* ===== カード（節4） ===== */
+  .photos{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:10px; margin:0 0 20px;}
+  .photos figure.photo{margin:0; padding:0; overflow:hidden; display:flex; flex-direction:column;}
+  .photos img{display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; background:var(--ring);}
+  .photos figcaption{padding:10px 12px 12px; font-size:13px; line-height:1.6;}
+  .photos figcaption b{display:block; font-size:14.5px; margin-bottom:4px;}
+  .photos .credit{display:block; margin-top:6px; font-size:11.5px; color:var(--ink-2);}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:8px; margin:0 0 18px;}
+  .cardx{background:var(--surface); border:1px solid var(--ring); border-radius:14px; padding:12px 14px; font-size:13.5px;}
+  .cardx > b{display:block; font-size:14.5px; margin:4px 0 6px;}
+  .cardx p{font-size:13px; margin:0;}
+  .cardx .ground{margin-top:8px; padding-top:8px; border-top:1px dashed var(--axis); color:var(--ink-2); font-size:12.5px;}
+  .tg{display:inline-block; font-family:var(--mono); font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:999px; color:#fff;}
+  .tg.f{background:var(--s3);} .tg.i{background:var(--pop);}
+  #scTable tbody tr.off td{opacity:.38;}
+  #scTable th{cursor:pointer;}
+  #scTable th[aria-sort]::after{content:" ▾"; color:var(--muted);}
+</style>
+</head>
+<body>
+<div class="wrap backtop"><a href="index.html">← 資料一覧</a></div>
+<div class="wrap">
+
+  <!-- ============ header ============ -->
+  <header>
+    <div class="eyebrow">第3回　2026年12月14日（月）　90分</div>
+    <h1>堀と現金で選ぶ - <em>割安株スクリーナー</em></h1>
+    <dl class="facts">
+      <div><dt>経済・株式用語（田村）</dt><dd>手法② ファンダメンタル　MOAT・ネットキャッシュ比率・投資家の流派（バフェット・清原・シケモク）・AIによる銘柄選定</dd></div>
+      <div><dt>地政学（廻）</dt><dd>米国の「過剰生産」関税と日本株　どの会社に効くか</dd></div>
+      <div><dt>AIアプリ生成（秋山）</dt><dd>割安株スクリーナー　条件で銘柄をふるいにかける</dd></div>
+      <div><dt>使う数字</dt><dd>担当銘柄（日本株19社）の有価証券報告書と12月8日の終値</dd></div>
+      <div><dt>提出</dt><dd>自分のスクリーナーと、残った3社の堀と「安い理由」</dd></div>
+    </dl>
+  </header>
+
+  <!-- ============ 1 ファンダメンタル ============ -->
+  <section id="fund">
+    <div class="num">1</div>
+    <div>
+      <h2>ファンダメンタルで選ぶ<span class="h2s">　-　経済・株式用語（田村）</span></h2>
+      <p class="sub">前回のテクニカルは「株価の動き」を見た。今回のファンダメンタルは「会社そのもの」を見る。稼ぐ力が長続きするか（MOAT）、会社の持つお金に比べて株価が安いか（ネットキャッシュ比率）。2つの物差しと、それを使った有名な投資家の流派を学ぶ。</p>
+
+      <dl class="tiles">
+        <div class="tile t1"><dt>① MOAT</dt><dd>質<span class="u">稼ぐ力を守る堀</span></dd></div>
+        <div class="tile t2"><dt>② ネットキャッシュ比率</dt><dd>安さ<span class="u">お金と株価を比べる</span></dd></div>
+        <div class="tile t3"><dt>③ 投資家の流派</dt><dd>型<span class="u">質と安さの組み合わせ</span></dd></div>
+        <div class="tile"><dt>④ AIによる銘柄選定</dt><dd>道具<span class="u">ふるい分けと検算</span></dd></div>
+      </dl>
+
+      <h3>テクニカルとファンダメンタル</h3>
+      <div class="tw">
+        <table class="txt wrap">
+          <caption>2つの見方の違い</caption>
+          <thead><tr><th>　</th><th>テクニカル（第2回）</th><th>ファンダメンタル（第3回）</th></tr></thead>
+          <tbody>
+            <tr><td>見るもの</td><td class="l">株価と出来高の動き（うねり・移動平均・MACD）</td><td class="l">会社の稼ぐ力・財務・競争力（決算書・事業の中身）</td></tr>
+            <tr><td>問い</td><td class="l">いつ買うか・売るか（タイミング）</td><td class="l">何を買うか（その会社に、いくらの価値があるか）</td></tr>
+            <tr><td>時間軸</td><td class="l">数日〜数か月</td><td class="l">数年〜10年以上</td></tr>
+            <tr><td>弱点</td><td class="l">ニュースや決算の急変に追いつけない</td><td class="l">割安でも、株価が見直されるまで何年もかかることがある</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>実際には両方を組み合わせる。ファンダメンタルで「買ってよい会社」を絞り、テクニカルで「買う時期」を選ぶ。</p>
+
+      <h3>MOAT　稼ぐ力を守る「堀」</h3>
+      <p>MOAT（モート）は城のまわりの堀のこと。ウォーレン・バフェットが、ライバルが簡単にまねできない競争上の強みを「経済的な堀」と呼んだ。堀が広い会社は、高い利益率（第1回のROE）を長く保ちやすい。堀は大きく5つの型に分けられる。</p>
+      <div class="tw">
+        <table class="txt wrap">
+          <caption>MOATの5つの型と担当銘柄の例</caption>
+          <thead><tr><th>型</th><th>中身</th><th>担当銘柄の例</th></tr></thead>
+          <tbody>
+            <tr><td>1 ブランド・特許・許認可</td><td class="l">名前や権利そのものが価値を持つ。値上げしても客が離れにくい</td><td class="l">任天堂（マリオ・ポケモン）、サンリオ（キャラクター）、オリエンタルランド（ディズニーの独占ライセンス）、中外製薬（新薬の特許）、コカ・コーラ</td></tr>
+            <tr><td>2 ネットワーク効果</td><td class="l">使う人が増えるほど便利になり、さらに人が集まる</td><td class="l">メタ（SNS）、ビザ（カード網）、リクルート（求人サイト Indeed）、アップル（App Store）</td></tr>
+            <tr><td>3 乗り換えコスト</td><td class="l">他社に乗り換える手間・費用・リスクが大きい</td><td class="l">マイクロソフト（Office・Windows）、オラクル（データベース）、キーエンス（工場のセンサー）、NTT・KDDI（回線・料金のセット）</td></tr>
+            <tr><td>4 コスト優位</td><td class="l">規模や仕組みで、他社より安く作れる・売れる</td><td class="l">トヨタ（生産方式）、コストコ（会員制で薄利多売）、アマゾン（物流網）、ファーストリテイリング（製造小売）</td></tr>
+            <tr><td>5 規模の効率（寡占）</td><td class="l">市場が小さく、新しく入っても採算が合わない</td><td class="l">東京エレクトロン（半導体製造装置）、エヌビディア（GPUとCUDAの開発環境）、GEエアロスペース（航空機エンジン）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>堀は埋まることもある</b>　技術の変化（スマホとガラケー）、規制、新しいライバル（AIで急に強くなる会社）で、強みが急に失われることがある。例は代表的な見方で、どれも将来を保証するものではない。自分の銘柄の堀がどの型か、何年もつかを考える。</p>
+
+      <h3>ネットキャッシュ比率　会社のお金と株価を比べる</h3>
+      <p>清原達郎が使った物差し。会社が借金をすべて返した後に残るお金（ネットキャッシュ）が、時価総額（会社全体の値段）に比べてどれだけあるかを見る。</p>
+      <div class="formula">ネットキャッシュ ＝ 流動資産 ＋ 投資有価証券 × 70% − 負債合計
+ネットキャッシュ比率 ＝ ネットキャッシュ ÷ 時価総額</div>
+      <ul>
+        <li><b>流動資産</b>　現金・預金、売掛金、在庫など、1年以内にお金になる資産</li>
+        <li><b>投資有価証券 × 70%</b>　持っている他社の株や債券。売ると値下がりや税金がかかるので、7割だけ数える</li>
+        <li><b>負債合計</b>　借入金・社債だけでなく、買掛金や退職金の準備なども含めた、返すべきもの全部（厳しめに数える）</li>
+        <li><b>目安</b>　1を超えると「時価総額より手元のお金が多い」＝理屈の上では会社ごと買うと事業がタダで手に入る。清原はこれが高く、利益も出ている小型株を探した</li>
+      </ul>
+
+      <h4>例　任天堂（2026年3月期の有価証券報告書、株価は12月8日の終値）</h4>
+      <div class="formula">ネットキャッシュ ＝ 30,098億円 ＋ 4,209億円 × 0.7 − 8,501億円 ＝ 24,543億円
+時価総額 ＝ 8,401円 × 自己株式を除く株数 ≒ 96,857億円
+ネットキャッシュ比率 ＝ 24,543 ÷ 96,857 ≒ 0.25</div>
+      <p>任天堂は借金がほぼなく、現金が非常に多い会社。それでも比率は0.25で、時価総額の4分の1ほど。株価には、手元のお金よりはるかに大きい「将来の稼ぐ力（ゲームとキャラクターの堀）」が含まれている。</p>
+
+      <h4>担当銘柄（日本株）で計算すると</h4>
+      <div class="tw">
+        <table>
+          <caption>担当銘柄のネットキャッシュ比率（単位：億円。比率の大きい順）</caption>
+          <thead><tr><th>銘柄</th><th>担当</th><th>会計基準</th><th>流動資産</th><th>投資有価証券</th><th>負債合計</th><th>ネットキャッシュ</th><th>時価総額</th><th>NC比率</th></tr></thead>
+          <tbody>
+            <tr class="accent"><td class="l">7974 任天堂</td><td>2年・3年</td><td>JP</td><td>30,098</td><td>4,209</td><td>8,501</td><td>24,543</td><td>96,857</td><td><b>0.25</b></td></tr>
+            <tr><td class="l">6861 キーエンス</td><td>2年</td><td>JP</td><td>19,795</td><td>15,143</td><td>1,992</td><td>28,403</td><td>185,410</td><td><b>0.15</b></td></tr>
+            <tr><td class="l">4519 中外製薬</td><td>2年</td><td>IFRS</td><td>17,408</td><td>—</td><td>4,429</td><td>12,979</td><td>120,535</td><td><b>0.11</b></td></tr>
+            <tr><td class="l">8136 サンリオ</td><td>2年</td><td>JP</td><td>1,686</td><td>85</td><td>787</td><td>958</td><td>12,141</td><td><b>0.08</b></td></tr>
+            <tr><td class="l">8035 東京エレクトロン</td><td>2年</td><td>JP</td><td>18,355</td><td>2,255</td><td>7,910</td><td>12,023</td><td>198,807</td><td><b>0.06</b></td></tr>
+            <tr><td class="l">9983 ファーストリテイリング</td><td>2年</td><td>IFRS</td><td>30,203</td><td>—</td><td>17,036</td><td>13,168</td><td>240,271</td><td><b>0.05</b></td></tr>
+            <tr><td class="l">4661 オリエンタルランド</td><td>2年</td><td>JP</td><td>6,752</td><td>593</td><td>5,291</td><td>1,877</td><td>58,421</td><td><b>0.03</b></td></tr>
+            <tr><td class="l">6098 リクルートHD</td><td>2年</td><td>IFRS</td><td>15,552</td><td>—</td><td>12,057</td><td>3,495</td><td>240,641</td><td><b>0.01</b></td></tr>
+            <tr><td class="l">6501 日立製作所</td><td>2年・3年</td><td>IFRS</td><td>78,672</td><td>—</td><td>84,729</td><td>−6,056</td><td>247,024</td><td><b>−0.02</b></td></tr>
+            <tr><td class="l">6758 ソニーグループ</td><td>2年・3年</td><td>IFRS</td><td>59,500</td><td>—</td><td>75,645</td><td>−16,145</td><td>244,456</td><td><b>−0.07</b></td></tr>
+            <tr><td class="l">6752 パナソニックHD</td><td>3年</td><td>IFRS</td><td>38,798</td><td>—</td><td>49,611</td><td>−10,813</td><td>71,197</td><td><b>−0.15</b></td></tr>
+            <tr><td class="l">8001 伊藤忠商事</td><td>2年</td><td>IFRS</td><td>62,701</td><td>—</td><td>101,428</td><td>−38,728</td><td>157,556</td><td><b>−0.25</b></td></tr>
+            <tr><td class="l">7203 トヨタ自動車</td><td>2年・3年</td><td>IFRS</td><td>428,241</td><td>—</td><td>656,035</td><td>−227,794</td><td>402,698</td><td><b>−0.57</b></td></tr>
+            <tr><td class="l">8801 三井不動産</td><td>2年</td><td>JP</td><td>32,451</td><td>14,808</td><td>67,186</td><td>−24,369</td><td>40,519</td><td><b>−0.60</b></td></tr>
+            <tr><td class="l">9433 KDDI</td><td>3年</td><td>IFRS</td><td>55,784</td><td>—</td><td>139,866</td><td>−84,082</td><td>104,241</td><td><b>−0.81</b></td></tr>
+            <tr><td class="l">7267 ホンダ</td><td>3年</td><td>IFRS</td><td>130,748</td><td>—</td><td>216,918</td><td>−86,170</td><td>72,040</td><td><b>−1.20</b></td></tr>
+            <tr><td class="l">9984 ソフトバンクG</td><td>2年・3年</td><td>IFRS</td><td>118,156</td><td>—</td><td>431,277</td><td>−313,121</td><td>191,611</td><td><b>−1.63</b></td></tr>
+            <tr><td class="l">9432 NTT</td><td>3年</td><td>IFRS</td><td>113,447</td><td>—</td><td>369,936</td><td>−256,489</td><td>140,265</td><td><b>−1.83</b></td></tr>
+            <tr><td class="l">7751 キヤノン</td><td>3年</td><td>USGAAP</td><td>—</td><td>—</td><td>26,432</td><td>—</td><td>41,750</td><td><b>—</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><b>1を超える会社は1社もない</b>　大型株は人気があり、お金に比べて株価が高い。ネットキャッシュ比率で割安株を探すなら、時価総額が数百億円以下の小型株が中心になる（清原も小型株が中心）</li>
+        <li><b>大きくマイナスの会社</b>　トヨタ・ホンダ（自動車ローン）、NTT・ソフトバンクG（通信設備や投資のための借入）は、事業そのものに大きな負債を使う。マイナスだから悪い会社、とは限らない。業種によって物差しが合わない</li>
+        <li><b>会計基準の違い</b>　IFRS（国際会計基準）の会社は「投資有価証券」の科目がないため0として計算した（実際より少し低く出る）。キヤノン（米国会計基準）は流動資産の値が取れず計算していない</li>
+        <li><b>銀行は除く</b>　三菱UFJは預金（お客のお金）が負債なので、この物差しは使えない</li>
+      </ul>
+
+      <h3>投資家の流派　「質」と「安さ」の組み合わせ</h3>
+      <p>どれも「価値より安く買う（バリュー投資）」の仲間だが、何を価値と見るかが違う。</p>
+      <div class="cards">
+        <div class="cardx"><span class="tg f">シケモク</span><b>ベンジャミン・グレアム</b><p>道に落ちたタバコの吸い殻（シケモク）でも、タダで拾えばあと一服は吸える。会社の質は問わず、<b>持っているお金や資産より株価がずっと安い会社</b>を、たくさんの銘柄に分けて買う。代表的な目安は「ネットネット」＝流動資産 − 負債合計が時価総額を上回る会社。</p><p class="ground">弱点：安いまま放置されたり、事業が縮んで資産が減ったりする「バリュートラップ（割安のわな）」。</p></div>
+        <div class="cardx"><span class="tg f">質を適正価格で</span><b>ウォーレン・バフェット</b><p>若いころはグレアムの弟子としてシケモクを買っていたが、相棒のチャーリー・マンガーの影響で<b>広い堀（MOAT）を持つ素晴らしい会社を、そこそこの価格で買い、長く持つ</b>型に変わった。例：コカ・コーラ、アップル。日本では5大商社（伊藤忠など）に投資した。</p><p class="ground">弱点：素晴らしい会社は人気があり、なかなか安くならない。高すぎる価格で買うと長く報われない。</p></div>
+        <div class="cardx"><span class="tg f">日本の小型割安株</span><b>清原達郎</b><p>日本のヘッジファンドで長く高い成績を上げた投資家。著書『わが投資術』で、<b>ネットキャッシュ比率</b>の高い小型株（現金が多いのに株価が安い会社）を中心に買う方法を公開した。シケモクの日本版に近いが、利益が出ていて割安な会社を選ぶ。</p><p class="ground">弱点：小型株は売買が少なく、売りたいときに売れないことがある。大型株ではこの条件に合う会社は少ない。</p></div>
+      </div>
+      <div class="tw">
+        <table class="txt wrap">
+          <caption>3つの流派の比べ方</caption>
+          <thead><tr><th>　</th><th>シケモク（グレアム）</th><th>バフェット</th><th>清原</th></tr></thead>
+          <tbody>
+            <tr><td>重視</td><td class="l">安さ（資産より安い）</td><td class="l">質（MOAT）と適正価格</td><td class="l">安さ（ネットキャッシュ）＋利益</td></tr>
+            <tr><td>見る数字</td><td class="l">流動資産 − 負債合計 と時価総額</td><td class="l">ROE、利益の安定、事業の中身</td><td class="l">ネットキャッシュ比率、PER</td></tr>
+            <tr><td>持つ期間</td><td class="l">割安が解消したら売る（1〜2年）</td><td class="l">ずっと（「永遠に」）</td><td class="l">見直されるまで（数年）</td></tr>
+            <tr><td>銘柄の数</td><td class="l">多く分ける</td><td class="l">少なく集中</td><td class="l">多め（小型株を分散）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>AIによる銘柄選定　ふるい分けはAI、判断は自分</h3>
+      <p>AIは何千社の中から条件に合う会社を絞り込んだり、決算書の要点をまとめたりするのが得意。一方で、数字をもっともらしく作ってしまう、古いデータを使う、といった弱点がある。</p>
+      <div class="bm">
+        <div class="col"><div class="hd">条件を決める（自分）</div><div class="bx in"><b>物差し</b><small>どの流派か。PER・PBR・ネットキャッシュ比率・ROE の基準を自分で決める</small></div></div>
+        <div class="ar">→</div>
+        <div class="col"><div class="hd">ふるい分け（AI）</div><div class="bx me"><b>スクリーニング</b><small>条件に合う会社の一覧と、決算書の要点のまとめ</small></div></div>
+        <div class="ar">→</div>
+        <div class="col"><div class="hd">確かめる（自分）</div><div class="bx out"><b>一次情報で検算</b><small>有価証券報告書（EDINET）・決算短信で数字を2〜3個確かめ、堀を自分の言葉で書く</small></div></div>
+      </div>
+      <ul>
+        <li><b>数字の出典と日付を必ず出させる</b>　「どの決算期の、どの資料の数字か」を書かせる。書けない数字は使わない</li>
+        <li><b>条件を変えて結果が変わるか試す</b>　PBRの基準を1倍と1.5倍で変えるなど。結果が大きく変わる銘柄は、ぎりぎりで選ばれているだけ</li>
+        <li><b>「なぜ安いのか」を聞く</b>　安いのには理由がある（業績の悪化、訴訟、親会社の売り）。割安の理由とバリュートラップの可能性を説明させる</li>
+        <li><b>最後は自分で決める</b>　AIの選定は投資の助言ではない。説明できない銘柄は買わない</li>
+      </ul>
+
+      <h3>確認クイズ（自習用）</h3>
+      <details><summary>Q1　流動資産500億円、投資有価証券100億円、負債合計300億円、時価総額250億円。ネットキャッシュ比率は？</summary><p>1.08。ネットキャッシュ ＝ 500 ＋ 100 × 0.7 − 300 ＝ 270億円。270 ÷ 250 ＝ 1.08。時価総額より会社のお金のほうが多い</p></details>
+      <details><summary>Q2　ネットキャッシュ比率が1を超えるとは、どういう状態？</summary><p>時価総額（会社全体の値段）より、借金を返した後に残るお金のほうが多い状態。理屈の上では、会社ごと買うと事業がタダで手に入る</p></details>
+      <details><summary>Q3　シケモク投資とバフェットの投資の一番の違いは？</summary><p>シケモクは会社の質を問わず「資産より安いこと」を重視し、割安が解消したら売る。バフェットは「広い堀（MOAT）を持つ素晴らしい会社」を適正な価格で買い、長く持つ</p></details>
+      <details><summary>Q4　ネットキャッシュ比率が高いのに株価が上がらない会社があるのはなぜ？</summary><p>お金を使わずため込むだけ（配当・自社株買いをしない）、事業が縮んでいる、親会社が売りたがっている、など「安い理由」がある場合。バリュートラップと呼ぶ</p></details>
+
+      <h3>AIに聞いてみよう</h3>
+      <p>AIの答えは必ず自分でも確かめる。</p>
+      <ul>
+        <li>「＜自分の銘柄＞の堀（MOAT）は5つの型のどれ？ その堀を崩しそうな会社や技術は？」</li>
+        <li>「バフェットがシケモク投資から考え方を変えたきっかけを、エピソードで教えて」</li>
+        <li>「清原達郎のネットキャッシュ比率の式を、なぜ投資有価証券は70%で数えるのか説明して」</li>
+        <li>「バリュートラップの実例を日本株で3つ挙げ、それぞれ安いままだった理由を教えて（出典つき）」</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 2 地政学 ============ -->
+  <section id="geo">
+    <div class="num">2</div>
+    <div>
+      <h2>米国の「過剰生産」関税と日本株<span class="h2s">　-　地政学（廻）</span></h2>
+      <p class="sub">11月25日、米通商代表部（USTR）が、日本を含む14の国・地域に「過剰生産」を理由とする追加関税の案を出した。関税は会社の利益に直接効く。節1のファンダメンタルの目で「どの会社の、どの事業に効くか」を読む。</p>
+
+      <h3>主要な数字</h3>
+      <dl class="tiles">
+        <div class="tile t2"><dt>日本への関税案</dt><dd>15<span class="u">% 代替案は最大20%</span></dd></div>
+        <div class="tile"><dt>いまの日本への関税</dt><dd>12.5<span class="u">% 7月から</span></dd></div>
+        <div class="tile t1"><dt>対象の国・地域</dt><dd>14<span class="u">中国は20%案</span></dd></div>
+        <div class="tile t3"><dt>ドル円（12月2日）</dt><dd>161<span class="u">円台 7月の介入以来の円安</span></dd></div>
+      </dl>
+
+      <h3>ここまでの流れ</h3>
+      <div class="tw">
+        <table class="txt wrap">
+          <caption>関税をめぐる2026年の動き</caption>
+          <thead><tr><th>日付</th><th>出来事</th></tr></thead>
+          <tbody>
+            <tr><td>2月20日</td><td class="l">米最高裁が、緊急権限法（IEEPA）を使った関税を認めない判断（6対3）</td></tr>
+            <tr><td>2月〜7月</td><td class="l">別の法律（通商法122条）で、全世界に一律10%の一時的な関税（最長150日）</td></tr>
+            <tr><td>7月</td><td class="l">通商法301条を使い、日本への関税を12.5%に切り替え。自動車・鉄鋼は別枠</td></tr>
+            <tr><td>11月25日</td><td class="l">USTRが「過剰生産」を理由に、14の国・地域への301条関税の案を発表。日本は15%（協議が不十分なら最大20%）</td></tr>
+            <tr><td>11月26日</td><td class="l">日本政府が「遺憾」と米国に伝える。「日本に構造的な過剰生産はない」と反論</td></tr>
+            <tr><td>12月3日</td><td class="l">日本への措置案が米国の官報に載り、意見の募集が始まる</td></tr>
+            <tr><td>2027年1月25日</td><td class="l">公聴会の予定。発動は早ければ1月中との報道（まだ決まっていない）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>自動車・鉄鋼は別の法律（232条）</b>　自動車には15%、鉄鋼・アルミには50%の関税がすでにかかっており、今回の案では対象から外れる候補とされる。外れるかどうかは、これからの協議で決まる。</p>
+
+      <h3>市場の反応　関税より「AIと金利」</h3>
+      <ul>
+        <li><b>発表の翌日（11月26日）は反発</b>　日経平均は487円高の57,499円。トヨタは小幅安</li>
+        <li><b>この2週間の株価を動かしたのはAI・半導体</b>　12月4日に1,665円安で6万円を割り込み（AI企業の報道）、12月8日に6万円台を回復、12月9日は東京エレクトロンが大きく下げて反落</li>
+        <li><b>円安が関税を打ち消す面も</b>　1ドル＝161円の円安は、輸出企業の円での売上を増やす。関税と為替のどちらが利益に効くかを、会社ごとに考える</li>
+      </ul>
+
+      <h3>どの会社に効くか　分解する型で読む</h3>
+      <p>関税の影響は「米国でどれだけ売っているか」×「どこで作っているか」×「別枠（232条）か」で決まる。数字は各社の有価証券報告書の「セグメント情報」「地域別売上」で確かめる。</p>
+      <div class="tw">
+        <table class="txt wrap">
+          <caption>担当銘柄の影響の大きさ（推定。除外品目の決まり方で変わる）</caption>
+          <thead><tr><th>影響</th><th>銘柄</th><th>理由</th></tr></thead>
+          <tbody>
+            <tr><td>別枠</td><td class="l">トヨタ、ホンダ</td><td class="l">自動車は232条の15%がすでにかかっている。今回の上乗せは外れる見込みだが、円相場の影響が大きい</td></tr>
+            <tr><td>大きくなりうる</td><td class="l">キーエンス、日立、キヤノン、パナソニックHD、ソニーG</td><td class="l">日本で作って米国へ輸出する機械・電機・消費財は、15〜20%の対象になりうる。どの製品をどこで作っているかは各社の開示で確認</td></tr>
+            <tr><td>まだ分からない</td><td class="l">東京エレクトロン</td><td class="l">半導体製造装置が別枠に入るか、報道でははっきりしない</td></tr>
+            <tr><td>小さい</td><td class="l">NTT、KDDI、オリエンタルランド、三井不動産</td><td class="l">売上の大半が国内（内需株）。関税より金利や国内の景気が効く</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>これからのシナリオ</h3>
+      <div class="cards">
+        <div class="cardx"><span class="tg f">A</span><b>協議で15%以下に収まる</b><p>いまの12.5%から2.5ポイントの上乗せで済む。日本経済全体への影響は小さい（民間の試算では名目GDPを0.06%ほど押し下げる程度）。</p></div>
+        <div class="cardx"><span class="tg i">B</span><b>協議が不十分とされ20%に</b><p>別枠から外れない機械・電機・消費財の負担が広がる。米国売上が多く、日本で作っている会社ほど利益が削られる。</p></div>
+        <div class="cardx"><span class="tg i">C</span><b>円高と関税が重なる</b><p>日銀が利上げして円高に振れると、関税の負担に円高の目減りが加わる。輸出企業には一番厳しい組み合わせ。</p></div>
+      </div>
+
+      <h3>今後の注目点</h3>
+      <ul>
+        <li><b>12月10日</b>　米国の金融政策会合（FOMC）の結果。利下げの有無と、ドル円への影響</li>
+        <li><b>12月17〜18日</b>　日銀の金融政策決定会合。1.25%から1.5%への利上げが予想されている</li>
+        <li><b>160〜161円</b>　円安が進んだときの、為替介入の有無</li>
+        <li><b>2027年1月25日</b>　米国の公聴会。日本の意見と、対象から外れる品目のリスト</li>
+      </ul>
+
+      <h3>問い</h3>
+      <div class="q"><span class="qn">問1</span>自分の担当銘柄は、上の表のどこに入るか。有価証券報告書の「地域別売上」で、米国（北米）の売上の割合を調べて答える。</div>
+      <div class="q"><span class="qn">問2</span>関税が15%から20%になったとき、円安（1ドル＝161円）と円高（1ドル＝145円）では、輸出企業の利益への効き方はどう違うか。</div>
+      <div class="q"><span class="qn">問3</span>関税の発表の後も、日本株を大きく動かしたのはAI・半導体のニュースだった。なぜ関税のニュースへの反応は小さかったと考えられるか。</div>
+    </div>
+  </section>
+
+  <!-- ============ 3 割安株スクリーナー ============ -->
+  <section id="screener">
+    <div class="num">3</div>
+    <div>
+      <h2>割安株スクリーナーを作る<span class="h2s">　-　AIアプリ生成（秋山）</span></h2>
+      <p class="sub">スクリーナーは「条件で銘柄をふるいにかける道具」。節1の物差し（PER・PBR・ネットキャッシュ比率・ROE・配当利回り）で、自分の流派に合う銘柄を絞り込む。まずこのページの見本で操作してから、AIに自分用のものを作らせる。</p>
+
+      <div class="bm">
+        <div class="col"><div class="hd">集める</div><div class="bx in"><b>決算と株価</b><small>有価証券報告書（EDINET）の数字と、直近の終値</small></div></div>
+        <div class="ar">→</div>
+        <div class="col"><div class="hd">ふるう（AI）</div><div class="bx me"><b>スクリーナー</b><small>条件のスライダーで絞り込み、並べ替え、合う銘柄に印</small></div></div>
+        <div class="ar">→</div>
+        <div class="col"><div class="hd">確かめる</div><div class="bx out"><b>残った銘柄を調べる</b><small>堀（MOAT）と「安い理由」を一次情報で確かめる</small></div></div>
+      </div>
+
+      <h3>見本　担当銘柄（日本株）で試す</h3>
+      <p>2年・3年の担当銘柄のうち、日本株19社（銀行の三菱UFJは除く）。スライダーを動かすと、条件に合う銘柄だけが濃く残る。</p>
+      <div class="controls" role="group" aria-label="スクリーニングの条件">
+        <label>PER ≦ <input type="range" id="fPer" min="5" max="60" step="1" value="60"><output id="oPer">上限なし</output></label>
+        <label>PBR ≦ <input type="range" id="fPbr" min="0.5" max="10" step="0.1" value="10"><output id="oPbr">上限なし</output></label>
+        <label>NC比率 ≧ <input type="range" id="fNc" min="-1.5" max="1" step="0.05" value="-1.5"><output id="oNc">下限なし</output></label>
+        <label>ROE ≧ <input type="range" id="fRoe" min="-5" max="30" step="1" value="-5"><output id="oRoe">下限なし</output></label>
+        <label>配当利回り ≧ <input type="range" id="fDy" min="0" max="5" step="0.1" value="0"><output id="oDy">0.0%</output></label>
+      </div>
+      <div class="controls" role="group" aria-label="流派のプリセット">
+        <span>流派で試す</span>
+        <div class="seg" id="preset">
+          <button type="button" data-p="all" aria-pressed="true">すべて</button>
+          <button type="button" data-p="graham" aria-pressed="false">シケモク</button>
+          <button type="button" data-p="kiyohara" aria-pressed="false">清原</button>
+          <button type="button" data-p="buffett" aria-pressed="false">バフェット</button>
+        </div>
+      </div>
+      <p class="stat" id="scStat"></p>
+      <div class="tw">
+        <table id="scTable">
+          <caption>担当銘柄のスクリーニング（見出しをクリックで並べ替え）</caption>
+          <thead><tr><th data-k="name">銘柄</th><th data-k="price">株価</th><th data-k="cap">時価総額<br>億円</th><th data-k="per">PER</th><th data-k="pbr">PBR</th><th data-k="nc">NC比率</th><th data-k="roe">ROE</th><th data-k="dy">配当利回り</th><th data-k="ok">条件</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note" id="scNote"></p>
+
+      <h3>手順</h3>
+      <ol class="steps">
+        <li><b>ワーク1　流派を決める</b>（5分）　シケモク・バフェット・清原のどれで選ぶか決め、条件を自分の言葉で3つ書く</li>
+        <li><b>ワーク2　スクリーナーを作る</b>（20分）　プロンプト1で、自分の銘柄とその同業5〜10社のスクリーナーを作る</li>
+        <li><b>ワーク3　残った銘柄を調べる</b>（10分）　プロンプト2で、条件に合った上位3社の堀（MOAT）と「安い理由」を調べる</li>
+        <li><b>ワーク4　検算する</b>（5分）　1社だけ、有価証券報告書の数字でネットキャッシュ比率を自分で計算し、AIの値と比べる</li>
+      </ol>
+
+      <h4>プロンプト1　スクリーナーを作る</h4>
+      <div class="formula prompt">日本株の割安株スクリーナーを1ページのウェブページで作ってください。
+対象：＜自分の担当銘柄＞と、同じ業種の上場企業5〜10社
+・各社の株価（直近の終値）、時価総額、PER、PBR、ROE、配当利回り、ネットキャッシュ比率を表にする
+・ネットキャッシュ比率 ＝（流動資産 ＋ 投資有価証券 × 0.7 − 負債合計）÷ 時価総額
+・数字は最新の有価証券報告書（EDINET）か決算短信から取り、決算期と出典URLを各行に書く
+・PER・PBR・ネットキャッシュ比率・ROE・配当利回りの条件をスライダーで変えられるようにし、条件に合う行に印をつける
+・見出しのクリックで並べ替えられるようにする。取得できない数字は空欄にし、推測で埋めない</div>
+
+      <h4>プロンプト2　残った銘柄を調べる</h4>
+      <div class="formula prompt">スクリーナーで条件に合った上位3社について、次の3点をまとめてください。
+1. その会社の堀（MOAT）は5つの型（ブランド・特許／ネットワーク効果／乗り換えコスト／コスト優位／規模の効率）のどれか、根拠つきで
+2. 株価が安い理由として考えられること（業績、事業の縮小、親会社、訴訟、市場の見方など）と、バリュートラップの可能性
+3. それぞれ根拠にした資料（有価証券報告書・決算説明資料・ニュース）の名前・日付・URL</div>
+
+      <h3>AIの数字を疑う</h3>
+      <ul>
+        <li><b>時価総額を1社だけ検算する</b>　株価 × 発行済株式数（自己株式を除く）。証券会社のサイトの値とほぼ合うか</li>
+        <li><b>決算期をそろえる</b>　3月決算と12月決算の会社が混ざると、比べる時期がずれる。表に決算期の列を作る</li>
+        <li><b>会計基準の違い</b>　IFRS（国際会計基準）の会社は「投資有価証券」の科目がないことがある。何で代わりに数えたかを書かせる</li>
+        <li><b>銀行・保険は別</b>　預金や保険料はお客のお金で、ネットキャッシュ比率の考え方が当てはまらない。自動車ローンを持つ自動車会社や、設備の多い通信会社も大きくマイナスに出やすい</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 4 提出 ============ -->
+  <section>
+    <div class="num">4</div>
+    <div>
+      <h2>提出<span class="h2s">　-　Classroom</span></h2>
+      <p class="sub">期限 12月20日（日）23:59。次回の授業の前まで。</p>
+      <div class="tw">
+        <table class="txt wrap">
+          <caption>提出するもの</caption>
+          <thead><tr><th>項目</th><th>中身</th></tr></thead>
+          <tbody>
+            <tr><td>1 スクリーナー</td><td class="l">作ったスクリーナーのURL、またはスクリーンショット</td></tr>
+            <tr><td>2 流派と条件</td><td class="l">選んだ流派（シケモク・バフェット・清原）と、条件3つ（例：PBR 1倍以下）</td></tr>
+            <tr><td>3 残った3社</td><td class="l">条件に合った上位3社の堀（MOATの型）と「安い理由」を、各2〜3行で</td></tr>
+            <tr><td>4 検算</td><td class="l">1社のネットキャッシュ比率を有価証券報告書の数字で自分で計算し、AIの値と合ったか</td></tr>
+            <tr><td>5 関税</td><td class="l">節2の問1。自分の担当銘柄の米国売上の割合と、関税の影響の大きさ</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>2年</b>　毎週の終値と次週の予想の提出は、これまでどおり続ける。<br><b>3年</b>　毎週の株価推移のフォームも提出する（<a href="k08-3nen-kabuka.html">3年 株価推移</a>）。<br><b>次回（12/21）</b>　手法③ カラ売り・オプション（コール・プット）と、損益シミュレーター。</p>
+    </div>
+  </section>
+
+  <!-- ============ 5 復習クイズ ============ -->
+  <section>
+    <div class="num">5</div>
+    <div>
+      <h2>復習クイズ<span class="h2s">　-　出題範囲</span></h2>
+      <p class="sub">授業の後に Google フォームで回答する。</p>
+      <ul>
+        <li><b>テクニカルとファンダメンタル</b>　見るもの・問い・時間軸の違い</li>
+        <li><b>MOAT</b>　5つの型（ブランド・特許／ネットワーク効果／乗り換えコスト／コスト優位／規模の効率）と担当銘柄の例</li>
+        <li><b>ネットキャッシュ比率</b>　式（投資有価証券は70%）、計算、1を超える意味、使えない業種（銀行）</li>
+        <li><b>投資家の流派</b>　シケモク（グレアム）・バフェット・清原の違い、バリュートラップ</li>
+        <li><b>AIによる銘柄選定</b>　ふるい分けはAI・判断は自分、出典と日付の確認</li>
+        <li><b>関税と日本株</b>　「過剰生産」301条関税案（日本15%・最大20%）、232条の別枠（自動車）、関税と為替の組み合わせ</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 6 出典 ============ -->
+  <section>
+    <div class="num">6</div>
+    <div>
+      <h2>出典・参考</h2>
+      <ul class="src">
+        <li>節1・節3の決算の数字：各社の有価証券報告書（金融庁 EDINET。EDINET DB〔Cabocia株式会社〕で構造化されたデータを2026年12月9日に取得）。決算期は各社の直近の通期（多くは2026年3月期）。株価は Yahoo Finance の2026年12月8日の終値。時価総額・PER・PBR・ROE・配当利回り・ネットキャッシュ比率は本資料の計算</li>
+        <li>節1：清原達郎『わが投資術 市場は誰に微笑むか』（講談社、2024年）のネットキャッシュ比率の考え方。MOATの5つの型は一般的な分類（ブランド・特許／ネットワーク効果／乗り換えコスト／コスト優位／規模の効率）</li>
+        <li>節1：ウォーレン・バフェット「株主への手紙」（バークシャー・ハザウェイ、1989年ほか）、ベンジャミン・グレアム『賢明なる投資家』</li>
+        <li>節2：廻「米国の過剰生産関税と日本株」（2026年12月9日時点の公開報道をもとに作成。影響の大きさは報道と各社の事業からの推定）</li>
+        <li><a href="https://news.mynavi.jp/techplus/article/20261126-5411509/">マイナビニュース：米USTR、過剰生産を理由とする301条関税案（2026/11/26）</a></li>
+        <li><a href="https://www.cnbc.com/2026/11/25/us-tariffs-trump-section-301.html">CNBC：US proposes Section 301 tariffs on 14 economies（2026/11/25）</a></li>
+        <li><a href="https://novaist.jp/articles/us-overcapacity-tariff-plan/">Novaist：米国の過剰生産関税案の中身</a></li>
+        <li><a href="https://www.jiji.com/jc/article?k=2026112600994&amp;g=pol">時事通信：日本政府、米国に遺憾の意（2026/11/26）</a></li>
+        <li><a href="https://www.jiji.com/jc/article?k=2026071800305&amp;g=int">時事通信：対日関税を12.5%に（2026/7）</a></li>
+        <li><a href="https://hirose-office.jp/new/trump-tariffs-update-2026-07">広瀬事務所：トランプ関税の経緯（最高裁判断・122条）</a></li>
+        <li><a href="https://coki.jp/article/column/98300/">coki：自動車・鉄鋼の232条関税</a></li>
+        <li><a href="https://www.nri.com/jp/media/column/kiuchi/20261126.html">野村総合研究所 木内登英：関税上乗せのGDPへの影響（2026/11/26）</a></li>
+        <li><a href="https://s.kabutan.jp/news/n202611260984/">株探：11月26日の日経平均</a></li>
+        <li><a href="https://www.oanda.jp/lab-education/market_news/20261204_nikkei_60000_drop/">OANDA：12月4日 日経平均6万円割れ</a></li>
+        <li><a href="https://txbiz.tv-tokyo.co.jp/wbs/news/post_353599">テレ東BIZ：ドル円161円台（2026/12/2）</a></li>
+        <li><a href="https://www.bloomberg.com/jp/news/articles/2026-12-01/TPCO2BKK3NY800">Bloomberg：日銀12月会合の利上げ観測（2026/12/1）</a></li>
+        <li>前回： <a href="a02-1207.html">第2回　うねりを読む - 株価ダッシュボード</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="nav">
+    <a href="a02-1207.html"><b>前の回</b>第2回　株価ダッシュボード</a>
+    <a href="index.html"><b>一覧</b>資料一覧へ戻る</a>
+  </nav>
+</div>
+<script>
+(function(){
+"use strict";
+var D=[{"code": "6501", "name": "日立製作所", "price": 5559.0, "cap": 247024, "per": 31.4, "pbr": 3.81, "nc": -0.02, "roe": 12.9, "dy": 0.9, "std": "IFRS", "fy": 2026}, {"code": "7203", "name": "トヨタ自動車", "price": 3419.0, "cap": 402698, "per": 11.6, "pbr": 1.12, "nc": -0.57, "roe": 10.1, "dy": 2.78, "std": "IFRS", "fy": 2026}, {"code": "7751", "name": "キヤノン", "price": 5010.0, "cap": 41750, "per": 13.6, "pbr": 1.26, "nc": null, "roe": 9.7, "dy": 3.19, "std": "USGAAP", "fy": 2025}, {"code": "7974", "name": "任天堂", "price": 8401.0, "cap": 96857, "per": 23.0, "pbr": 3.28, "nc": 0.25, "roe": 14.9, "dy": 2.61, "std": "JP", "fy": 2026}, {"code": "9432", "name": "NTT", "price": 173.4, "cap": 140265, "per": 13.8, "pbr": 1.45, "nc": -1.83, "roe": 10.4, "dy": 3.06, "std": "IFRS", "fy": 2026}, {"code": "9433", "name": "KDDI", "price": 2821.0, "cap": 104241, "per": 15.4, "pbr": 2.12, "nc": -0.81, "roe": 14.0, "dy": 2.84, "std": "IFRS", "fy": 2026}, {"code": "9984", "name": "ソフトバンクG", "price": 3362.0, "cap": 191611, "per": 3.8, "pbr": 1.1, "nc": -1.63, "roe": 34.3, "dy": 0.33, "std": "IFRS", "fy": 2026}, {"code": "6752", "name": "パナソニックHD", "price": 3049.0, "cap": 71197, "per": 37.6, "pbr": 1.37, "nc": -0.15, "roe": 3.8, "dy": 1.31, "std": "IFRS", "fy": 2026}, {"code": "7267", "name": "ホンダ", "price": 1850.5, "cap": 72040, "per": null, "pbr": 0.61, "nc": -1.2, "roe": -3.5, "dy": 3.78, "std": "IFRS", "fy": 2026}, {"code": "6758", "name": "ソニーグループ", "price": 4186.0, "cap": 244456, "per": null, "pbr": 3.05, "nc": -0.07, "roe": -4.0, "dy": 0.6, "std": "IFRS", "fy": 2026}, {"code": "4661", "name": "オリエンタルランド", "price": 3562.0, "cap": 58421, "per": 47.9, "pbr": 5.31, "nc": 0.03, "roe": 11.7, "dy": 0.42, "std": "JP", "fy": 2026}, {"code": "4519", "name": "中外製薬", "price": 7326.0, "cap": 120535, "per": 27.8, "pbr": 5.95, "nc": 0.11, "roe": 22.1, "dy": 3.71, "std": "IFRS", "fy": 2025}, {"code": "9983", "name": "ファーストリテイリング", "price": 78300.0, "cap": 240271, "per": 44.3, "pbr": 8.44, "nc": 0.05, "roe": 21.2, "dy": 1.09, "std": "IFRS", "fy": 2026}, {"code": "8801", "name": "三井不動産", "price": 1505.0, "cap": 40519, "per": 14.9, "pbr": 1.25, "nc": -0.6, "roe": 8.7, "dy": 2.33, "std": "JP", "fy": 2026}, {"code": "8001", "name": "伊藤忠商事", "price": 2284.0, "cap": 157556, "per": 17.8, "pbr": 2.42, "nc": -0.25, "roe": 14.6, "dy": 1.84, "std": "IFRS", "fy": 2026}, {"code": "6098", "name": "リクルートHD", "price": 17360.0, "cap": 240641, "per": 49.6, "pbr": 15.31, "nc": 0.01, "roe": 31.0, "dy": 0.14, "std": "IFRS", "fy": 2026}, {"code": "6861", "name": "キーエンス", "price": 15290.0, "cap": 185410, "per": 41.6, "pbr": 5.34, "nc": 0.15, "roe": 13.5, "dy": 0.72, "std": "JP", "fy": 2026}, {"code": "8035", "name": "東京エレクトロン", "price": 8783.0, "cap": 198807, "per": 35.0, "pbr": 9.76, "nc": 0.06, "roe": 29.6, "dy": 1.43, "std": "JP", "fy": 2026}, {"code": "8136", "name": "サンリオ", "price": 1000.5, "cap": 12141, "per": 22.1, "pbr": 7.79, "nc": 0.08, "roe": 41.6, "dy": 1.38, "std": "JP", "fy": 2026}];
+var P={all:{per:60,pbr:10,nc:-1.5,roe:-5,dy:0},graham:{per:60,pbr:1,nc:0,roe:-5,dy:0},kiyohara:{per:25,pbr:10,nc:0.2,roe:-5,dy:0},buffett:{per:30,pbr:10,nc:-1.5,roe:15,dy:0}};
+var NOTE={all:"条件なし。スライダーか流派のボタンで絞り込む。",
+ graham:"PBR 1倍以下 かつ NC比率 0以上。担当銘柄では0社。PBR 1倍以下はホンダだけで、自動車ローンの負債が大きくNC比率はマイナス。大型株にシケモクはほとんどない。",
+ kiyohara:"NC比率 0.2以上 かつ PER 25倍以下（利益も出ていて割安）。担当銘柄では任天堂だけ。それでもNC比率は1にほど遠い。清原の型は小型株で探す。",
+ buffett:"ROE 15%以上（稼ぐ力）かつ PER 30倍以下（高すぎない）。残るのは中外製薬・サンリオ・ソフトバンクG。ソフトバンクGのROEは主に投資先の評価益によるもので、毎年続く稼ぐ力とは限らない。数字だけでなく、利益の中身と堀（MOAT）を節1の表で確かめる。"};
+var key="nc",dir=-1,$=function(id){return document.getElementById(id);};
+function f(v,d){ if(v===null||v===undefined) return "—"; var s=Math.abs(v).toLocaleString("ja-JP",{minimumFractionDigits:d,maximumFractionDigits:d}); return (v<0?"−":"")+s; }
+function cond(){ return {per:+$("fPer").value,pbr:+$("fPbr").value,nc:+$("fNc").value,roe:+$("fRoe").value,dy:+$("fDy").value}; }
+function ok(r,c){
+  if(c.per<60 && (r.per===null||r.per>c.per)) return false;
+  if(c.pbr<10 && r.pbr>c.pbr) return false;
+  if(c.nc>-1.5 && (r.nc===null||r.nc<c.nc)) return false;
+  if(c.roe>-5 && r.roe<c.roe) return false;
+  if(r.dy<c.dy) return false;
+  return true;
+}
+function draw(){
+  var c=cond();
+  $("oPer").textContent=c.per>=60?"上限なし":c.per+"倍"; $("oPbr").textContent=c.pbr>=10?"上限なし":c.pbr.toFixed(1)+"倍";
+  $("oNc").textContent=c.nc<=-1.5?"下限なし":f(c.nc,2); $("oRoe").textContent=c.roe<=-5?"下限なし":c.roe+"%"; $("oDy").textContent=c.dy.toFixed(1)+"%";
+  var rs=D.map(function(r){ var o={}; for(var k in r) o[k]=r[k]; o.ok=ok(r,c)?1:0; return o; });
+  rs.sort(function(a,b){ var x=a[key],y=b[key]; if(key==="name"){ return dir*String(a.code).localeCompare(String(b.code)); } if(x===null) return 1; if(y===null) return -1; return dir*(x-y); });
+  var n=0, h="";
+  rs.forEach(function(r){ n+=r.ok;
+    h+='<tr class="'+(r.ok?"":"off")+'"><td class="l">'+r.code+" "+r.name+"</td><td>"+f(r.price,r.price<1000?1:0)+"</td><td>"+f(r.cap,0)+"</td><td>"+(r.per===null?"赤字":f(r.per,1))+"</td><td>"+f(r.pbr,2)+"</td><td>"+(r.nc===null?"—":f(r.nc,2))+"</td><td>"+f(r.roe,1)+"%</td><td>"+f(r.dy,2)+"%</td><td>"+(r.ok?'<span class="chip o">合う</span>':"")+"</td></tr>"; });
+  document.querySelector("#scTable tbody").innerHTML=h;
+  $("scStat").innerHTML="条件に合う銘柄 <b>"+n+"</b> / "+D.length+"社";
+}
+function preset(p){ var v=P[p]; $("fPer").value=v.per; $("fPbr").value=v.pbr; $("fNc").value=v.nc; $("fRoe").value=v.roe; $("fDy").value=v.dy;
+  document.querySelectorAll("#preset button").forEach(function(b){ b.setAttribute("aria-pressed",b.dataset.p===p?"true":"false"); });
+  $("scNote").innerHTML="<b>"+({all:"すべて",graham:"シケモク",kiyohara:"清原",buffett:"バフェット"})[p]+"</b>　"+NOTE[p]; draw(); }
+["fPer","fPbr","fNc","fRoe","fDy"].forEach(function(id){ $(id).addEventListener("input",function(){ document.querySelectorAll("#preset button").forEach(function(b){ b.setAttribute("aria-pressed","false"); }); draw(); }); });
+document.querySelectorAll("#preset button").forEach(function(b){ b.addEventListener("click",function(){ preset(b.dataset.p); }); });
+document.querySelectorAll("#scTable th").forEach(function(th){ th.addEventListener("click",function(){ var k=th.dataset.k; if(k===key) dir=-dir; else { key=k; dir=(k==="name"||k==="per"||k==="pbr")?1:-1; }
+  document.querySelectorAll("#scTable th").forEach(function(t){ t.removeAttribute("aria-sort"); }); th.setAttribute("aria-sort",dir>0?"ascending":"descending"); draw(); }); });
+preset("all");
+document.querySelectorAll(".prompt").forEach(function(el){ el.addEventListener("click",function(){
+  try{ navigator.clipboard.writeText(el.innerText); el.classList.add("copied"); setTimeout(function(){el.classList.remove("copied");},1200);}catch(e){} }); });
+})();
+</script>
+</body>
+</html>
