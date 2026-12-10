@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="第3回（2026年12月14日）。経済・株式用語：ファンダメンタル（MOAT・ネットキャッシュ比率・バフェット／清原／シケモク・AIによる銘柄選定）。地政学：米国の過剰生産関税と日本株。AIアプリ生成：割安株スクリーナー。提出と復習クイズの出題範囲。">
+<meta name="description" content="第3回（2026年12月14日）。経済・株式用語：ファンダメンタル（MOAT・ネットキャッシュ比率・バフェット／清原／シケモク・AIによる銘柄選定）、AnthropicとOpenAIの比較。地政学：米国の過剰生産関税と日本株。AIアプリ生成：割安株スクリーナー。提出と復習クイズの出題範囲。">
 <title>堀と現金で選ぶ - 割安株スクリーナー</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
@@ -424,6 +424,34 @@
   .prof dd.bad{color:var(--s2); font-weight:500;}
   @media (max-width:640px){ .route.tl{grid-template-columns:1fr;} }
   @media (max-width:640px){ .pmap{height:340px;} .pmap .pin{padding:4px 7px;} .pmap .pin b{font-size:11.5px;} .pmap .pin small{display:none;} }
+  /* ===== AnthropicとOpenAI（節2） ===== */
+  table.ao{min-width:560px;}
+  table.ao th, table.ao td{text-align:left; white-space:normal; vertical-align:top;}
+  table.ao tbody td{font-family:var(--sans); font-size:13px; line-height:1.6;}
+  table.ao tbody td:first-child{min-width:96px; font-weight:700;}
+  table.ao th.an{color:var(--s2);} table.ao th.oa{color:var(--s3);}
+  .pt{padding:12px 14px; border-left:4px solid var(--s1); background:var(--fill-in); border-radius:0 12px 12px 0; font-size:13.5px; margin:0 0 18px;}
+  .wn{padding:12px 14px; border-left:4px solid var(--s4); background:var(--surface); border:1px solid var(--ring); border-left-width:4px; border-radius:0 12px 12px 0; font-size:13px; color:var(--ink-2); margin:0 0 18px;}
+  .wn b{color:var(--ink);}
+  details.two summary{font-weight:700;} details.two summary .k{color:var(--pop); margin-right:6px;}
+  details.two p{font-family:var(--sans); font-size:13.5px; white-space:normal;}
+  .chain{border:1px solid var(--ring); border-radius:14px; overflow:hidden; background:var(--surface); margin:0 0 8px;}
+  .chain .ly{display:grid; grid-template-columns:130px minmax(0,1fr) minmax(0,1fr); border-top:1px solid var(--rule); font-size:13px; line-height:1.55;}
+  .chain .ly:first-child{border-top:none;}
+  .chain .ly > div{padding:9px 11px;}
+  .chain .ly > div + div{border-left:1px solid var(--rule);}
+  .chain .nm{background:var(--plane); font-weight:700;}
+  .chain .hd > div{font-size:11.5px; font-weight:700; color:var(--ink-2); background:var(--plane); border-bottom:2px solid var(--axis);}
+  .chain .hd .an{color:var(--s2);} .chain .hd .oa{color:var(--s3);}
+  .chain .md > div:not(.nm){background:var(--fill-in); font-weight:700;}
+  .chain .sp{grid-column:2 / span 2;}
+  .tgo,.tgr{display:inline-block; font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:999px; margin-left:4px; vertical-align:1px; white-space:nowrap;}
+  .tgo{color:var(--s3); border:1px solid var(--s3);}
+  .tgr{color:var(--muted); border:1px solid var(--axis);}
+  .sd{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:8px; margin:0 0 18px;}
+  .sd > div{background:var(--surface); border:1px solid var(--ring); border-radius:14px; padding:12px 14px; font-size:13.5px;}
+  .sd h4{margin:0 0 6px;} .sd ul{margin:0; padding-left:1.2em;} .sd li{margin-bottom:4px;}
+  @media (max-width:640px){ .chain .ly{grid-template-columns:84px minmax(0,1fr) minmax(0,1fr); font-size:12px;} .chain .ly > div{padding:8px 7px;} }
 </style>
 </head>
 <body>
@@ -436,6 +464,7 @@
     <h1>堀と現金で選ぶ - <em>割安株スクリーナー</em></h1>
     <dl class="facts">
       <div><dt>経済・株式用語（田村）</dt><dd>手法② ファンダメンタル　MOAT・ネットキャッシュ比率・投資家の6つの流派（グレアム・フィッシャー・バフェット・リンチ・グリーンブラット・清原）・AIによる銘柄選定</dd></div>
+      <div><dt>経済・株式用語（廻）</dt><dd>AnthropicとOpenAIの比較　売上・株主・AIサプライチェーンの位置</dd></div>
       <div><dt>地政学（廻）</dt><dd>米国の「過剰生産」関税と日本株　どの会社に効くか</dd></div>
       <div><dt>AIアプリ生成（秋山）</dt><dd>割安株スクリーナー　条件で銘柄をふるいにかける</dd></div>
       <div><dt>使う数字</dt><dd>担当銘柄（日本株19社）の有価証券報告書と12月8日の終値</dd></div>
@@ -674,9 +703,134 @@
     </div>
   </section>
 
-  <!-- ============ 2 地政学 ============ -->
-  <section id="geo">
+  <!-- ============ 2 AnthropicとOpenAI ============ -->
+  <section id="ai2">
     <div class="num">2</div>
+    <div>
+      <h2>AnthropicとOpenAIの比較<span class="h2s">　-　経済・株式用語（廻）</span></h2>
+      <p class="sub">AIの会社として名前がよく並ぶAnthropic（Claudeの会社）とOpenAI（ChatGPTの会社）を、<b>売上・株主・AIサプライチェーンの位置</b>の3つで比べる。片方は11月19日に上場し、もう片方はまだ上場していない。「同じところ」と「違うところ」を分けると、2社の見え方がはっきりする。数字は2026年12月10日に確認したもの（株価は12月1日時点）。</p>
+
+      <div class="cards">
+        <div class="cardx"><span class="tg f">覚える語 1</span><b>年換算売上（ランレート）</b><p>直近1か月の売上×12。「いまの稼ぐ勢い」。決算の売上とは別物。</p></div>
+        <div class="cardx"><span class="tg f">覚える語 2</span><b>株主</b><p>会社の持ち主。誰が持っているかで、誰と組んでいるかが分かる。</p></div>
+        <div class="cardx"><span class="tg f">覚える語 3</span><b>サプライチェーンの層</b><p>半導体からアプリまでの段のどこにいるか。お金の流れる向きが分かる。</p></div>
+      </div>
+      <p>この3語は、秋山さんのダッシュボードで自分の銘柄を見るときにも、「この会社はAIのどの層にお金を払っているか・受け取っているか」を考える材料になる。</p>
+
+      <h3>まず2社のプロフィール</h3>
+      <div class="tw"><table class="ao">
+        <thead><tr><th></th><th class="an">Anthropic（アンソロピック）</th><th class="oa">OpenAI（オープンエーアイ）</th></tr></thead>
+        <tbody>
+          <tr><td>主な製品</td><td>Claude（チャット）、Claude Code（プログラミング）。企業・開発者向けが中心</td><td>ChatGPT（チャット）、API。個人向けが土台で、企業向けが急拡大</td></tr>
+          <tr><td>上場</td><td><b>上場済み</b>。2026年11月19日、米ナスダック、銘柄コード「ANT」</td><td><b>非上場</b>。上場は2027年前半にずれ込むと報道（12月1日、FT）</td></tr>
+          <tr><td>会社の形</td><td>公益法人（PBC）。利益だけでなく「AIの安全」も目的に掲げる</td><td>公益法人（OpenAI Group PBC）。非営利の「OpenAI財団」が支配する（2025年10月から）</td></tr>
+          <tr><td>設立</td><td>2021年。OpenAIを辞めた7人が作った</td><td>2015年。非営利の研究所として始まった</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>売上　どちらがどれだけ稼いでいるか</h3>
+      <div class="tw"><table class="ao">
+        <thead><tr><th>項目</th><th class="an">Anthropic</th><th class="oa">OpenAI</th></tr></thead>
+        <tbody>
+          <tr><td>年換算売上</td><td><b>約810億ドル</b>（2026年10月末）</td><td><b>約500億ドル</b>（2026年9月末）。約700億ドルとする報道もあり、数字が割れている</td></tr>
+          <tr><td>2025年の売上</td><td>約46億ドル</td><td>約131億ドル</td></tr>
+          <tr><td>2026年の売上</td><td>1〜9月で約332億ドル（7〜9月だけで約170億ドル）</td><td>通年で約350億ドルの見込み（FT報道）</td></tr>
+          <tr><td>お金を払う人</td><td>企業・開発者。年10万ドル以上払う企業が11,900社超。売上の約48%はAWS・Google Cloud・Azure経由（2026年1〜6月）</td><td>もとは個人の有料プラン（月20ドルなど）が中心。週の利用者12億人（11月、会社発表）、有料会員5,000万人超（2月）。2026年に企業向けが追い上げた</td></tr>
+          <tr><td>利益</td><td>2025年は営業損失 約81億ドル。2026年1〜9月の純損失は約1,040億ドルだが、大部分は社債などの評価替えで現金は出ていない。営業キャッシュフローは<b>プラス</b>（1〜9月で約66億ドル）</td><td>2025年は営業損失 約209億ドル。直近の四半期も営業損失 約135億ドル（FT報道）。<b>現金を大きく使っている</b></td></tr>
+        </tbody>
+      </table></div>
+      <p class="pt"><b>ポイント</b>　2025年の売上は、OpenAIがAnthropicの約3倍だった（131億ドル対46億ドル）。ところが年換算売上で比べると、2026年の秋にはAnthropic（10月末 約810億ドル）がOpenAI（9月末 約500億ドル）を上回っている。Anthropicの売上は2024年の約3.9億ドルから2025年の約46億ドルへ、1年で約12倍になった。</p>
+      <p class="wn"><b>注意</b>　年換算売上は会計のルールで決まった数字ではない。会社ごとに計算の仕方が違い、利用が急に増えた月があると大きく出る。「年換算売上」と「決算の売上」を混ぜて比べないこと。</p>
+      <details class="two"><summary><span class="k">二択で考えよう①</span>赤字の会社の株価を比べるとき、PER（株価÷1株あたり利益）は使える？ 使えない？</summary><p>答え：使えない。利益がマイナスだとPERはマイナスになり、意味のある比較ができない。代わりに<b>時価総額÷売上（PSR）</b>で「売上の何倍の値段がついているか」を見る。Anthropicは約1.42兆ドル÷年換算売上810億ドル＝<b>約17.5倍</b>、OpenAIは企業価値1.25兆ドル÷500億ドル＝<b>約25倍</b>（年換算売上を700億ドルとすると約18倍）。どちらも、普通の会社よりかなり高い倍率。</p></details>
+
+      <h3>株主　誰が持っているか</h3>
+      <div class="tw"><table class="ao">
+        <thead><tr><th>主な株主</th><th class="an">Anthropic（上場時の目論見書ベース）</th><th class="oa">OpenAI（2025年10月の再編時、会社発表）</th></tr></thead>
+        <tbody>
+          <tr><td>大手IT</td><td><b>Amazon 約14.6%</b>、<b>Google 約13.4%</b>（2社で約28%）。ほかにNVIDIAが上場時に100億ドル分を購入</td><td><b>Microsoft 約27%</b>。2026年3月の資金調達ではAmazonが500億ドル、NVIDIAが300億ドルを出した</td></tr>
+          <tr><td>投資会社など</td><td>個別に約2%を超える投資会社はないとされる</td><td><b>ソフトバンクグループ</b>：累計646億ドル、持ち分 約13%（日本の上場企業）</td></tr>
+          <tr><td>創業者・非営利</td><td>創業者7人で約12.7%。「長期利益信託」が特別な1株を持ち、取締役の過半数を選ぶ</td><td>非営利の<b>OpenAI財団 約26%</b>。取締役を選ぶ権利を持つ</td></tr>
+          <tr><td>会社の値段</td><td>時価総額 約1.42兆ドル（12月1日、上場している株で計算）。公開価格は83ドル、初日の終値は97.17ドル（+17%）</td><td>企業価値 8,520億ドル（2026年3月末、1,220億ドルを調達）。11月からは1.25兆ドルで追加調達を進めているが、目標を300億ドルから200億ドルに減らしたと報道</td></tr>
+        </tbody>
+      </table></div>
+      <p class="pt"><b>ポイント</b>　AnthropicはAmazon・Googleの陣営、OpenAIはMicrosoft・ソフトバンクの陣営、とまとめられる。ただしAmazonとNVIDIAは両方にお金を出している。日本から見ると、<b>ソフトバンクグループの株価はOpenAIの評価に左右されやすい</b>のが大事な点（第7回のソフトバンクGの時価純資産の話）。</p>
+      <details class="two"><summary><span class="k">二択で考えよう②</span>AmazonはAnthropicの株主。AnthropicのClaudeが売れると、Amazonにとって良いこと？ 悪いこと？</summary><p>答え：良いこと（しかも2重に）。①持っている株の値打ちが上がる。②AnthropicはAmazonのデータセンター（AWS）で計算するので、AWSの売上も増える。株主であり、仕入れ先でもあるという関係。Googleも同じ形（ただしGoogleは自社のGeminiと競合する面もある）。</p></details>
+
+      <h3>AIサプライチェーンのどこにいるか</h3>
+      <p>AIのサービスは、下の段から上の段へと積み上がってできている。お金は<b>上の段から下の段へ</b>流れる（アプリの利用者が払ったお金が、モデル会社→クラウド→チップ→製造装置へと流れていく）。</p>
+      <div class="chain" role="table" aria-label="AIサプライチェーンの層ごとの、AnthropicとOpenAIの位置">
+        <div class="ly hd"><div>層</div><div class="an">Anthropic</div><div class="oa">OpenAI</div></div>
+        <div class="ly"><div class="nm">アプリ・利用者</div><div>Claude、Claude Code。企業が自社サービスに組み込む使い方が多い</div><div>ChatGPT。個人の利用者12億人（週）。広告も始めた</div></div>
+        <div class="ly md"><div class="nm">AIモデル</div><div>Claude <span class="tgo">自社</span></div><div>GPTシリーズ <span class="tgo">自社</span></div></div>
+        <div class="ly"><div class="nm">クラウド</div><div>AWS・Google Cloud・Azureから借りる <span class="tgr">借りる</span><br>最低支払いの約束 約4,170億ドル（Google 1,100億超、Amazon 1,100億、Microsoft 約310億、報道）</div><div>Azure（追加2,500億ドル）、AWS（累計1,380億ドル）などから借りる <span class="tgr">借りる</span></div></div>
+        <div class="ly"><div class="nm">データセンター・電力</div><div>クラウド会社のものを使う <span class="tgr">借りる</span></div><div>「スターゲート」でOracle・ソフトバンクと自前の計算拠点を建設中（Oracleと約3,000億ドルの契約） <span class="tgo">一部自前</span></div></div>
+        <div class="ly"><div class="nm">チップ設計</div><div>GoogleのTPU、AmazonのTrainium、NVIDIAのGPUを使い分ける <span class="tgr">他社製</span></div><div>主にNVIDIAのGPU、AMDとも契約。Broadcomと<b>自社チップ</b>を開発中（2026年末から） <span class="tgo">自社開発へ</span></div></div>
+        <div class="ly"><div class="nm">製造・装置・材料</div><div class="sp">両社とも直接は関わらない。TSMC（製造）、東京エレクトロン・アドバンテスト（装置）、信越化学（材料）などが、チップの注文を通じて間接的に恩恵を受ける</div></div>
+      </div>
+      <p class="note">層の分け方は資料<a href="b09-ai-sangyo.html">「AI産業の市場地図」</a><a href="b10-butsuri.html">「AIの物理層講義」</a>をもとにまとめている。</p>
+      <p class="pt"><b>ポイント</b>　両社とも「AIモデル」の層にいる会社で、その下の層はほとんど他社から借りている。だから売上が増えるほど、クラウドやチップの会社に払うお金も増える。資料「AI産業の市場地図」の見出しのとおり、いま利益が集まっているのは下の層（チップ・装置など）で、モデルの層は赤字が中心。</p>
+      <details class="two"><summary><span class="k">二択で考えよう③</span>東京エレクトロンはAnthropicともOpenAIとも直接の取引はない。2社のAI利用が増えたら、東京エレクトロンにとってプラス？ 関係ない？</summary><p>答え：プラス（間接的に）。利用が増える→クラウド会社がチップを買う→TSMCがチップを作るための装置を買う、と下の層に注文が流れるから。第2回の「サプライチェーン」と同じ考え方。</p></details>
+
+      <h3>同じところ・違うところ</h3>
+      <div class="sd">
+        <div><h4>同じところ</h4><ul>
+          <li>どちらもサプライチェーンの<b>「AIモデル」の層</b>にいる</li>
+          <li>計算の場所（クラウド・データセンター）を<b>他社から借りて</b>いて、何千億ドルもの支払いを約束している</li>
+          <li>大手IT企業が<b>株主であり、同時に仕入れ先</b>でもある</li>
+          <li>どちらも<b>公益法人（PBC）</b>で、安全や公益を目的に掲げている</li>
+          <li>売上が1年で数倍に伸びている一方、PERでは測れない（赤字、または一時的な損失が大きい）</li>
+        </ul></div>
+        <div><h4>違うところ</h4><ul>
+          <li><b>上場</b>：Anthropicは上場済みで毎日株価がつく／OpenAIは非上場で、値段は資金調達のときだけ決まる</li>
+          <li><b>お客さん</b>：Anthropicは企業・開発者が中心／OpenAIは個人が土台</li>
+          <li><b>株主の陣営</b>：Amazon・Google／Microsoft・ソフトバンク・非営利財団</li>
+          <li><b>下の層との関わり方</b>：Anthropicは他社のチップを使い分ける／OpenAIは自社チップや自前の計算拠点にも踏み込む</li>
+          <li><b>現金</b>：Anthropicは本業で現金が入っている（営業キャッシュフローがプラス）／OpenAIは大きく現金を使っていて、追加の資金調達が必要</li>
+        </ul></div>
+      </div>
+      <details class="two"><summary><span class="k">二択で考えよう④</span>節1のMOAT（堀＝まねされにくい強み）で考えると、2社の堀は「深い」？「まだ浅い」？</summary><p>考え方の例：意見が分かれるところ。「深い」とする理由は、利用者や企業の数、開発者に使われている実績。「まだ浅い」とする理由は、同じ層にGoogle（Gemini）、Meta、xAI、中国のDeepSeekなどがいて、値下げ競争が起きやすいこと、そして計算資源を他社に頼っていること。どちらを選んでも、理由を1つ言えれば正解。</p></details>
+
+      <h3>日本株とのつながりと、これからの日程</h3>
+      <div class="tw"><table class="ao">
+        <thead><tr><th>銘柄（担当銘柄の例）</th><th>2社との関係</th><th>どちらが伸びると良いか</th></tr></thead>
+        <tbody>
+          <tr><td>ソフトバンクグループ</td><td>OpenAIの大株主（持ち分約13%）</td><td>OpenAI</td></tr>
+          <tr><td>アマゾン・アルファベット</td><td>Anthropicの大株主で、計算資源の仕入れ先</td><td>Anthropic（アルファベットは自社のGeminiと競合も）</td></tr>
+          <tr><td>マイクロソフト</td><td>OpenAIの大株主。Anthropicにも計算資源を売る</td><td>どちらでも（とくにOpenAI）</td></tr>
+          <tr><td>エヌビディア</td><td>両社にチップを売り、両社に出資もしている</td><td>どちらでも</td></tr>
+          <tr><td>東京エレクトロン・アドバンテスト</td><td>チップを作る装置・検査装置（間接的）</td><td>どちらでも（AI全体の伸び）</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tw"><table class="ao">
+        <caption>これから見る日</caption>
+        <thead><tr><th>日付</th><th>出来事</th></tr></thead>
+        <tbody>
+          <tr><td>12月15日（火）</td><td>Anthropicの上場前からの株主の一部（最大約3億株）が売れるようになる日。売りが出ると株価が下がりやすい（「ロックアップ解除」）</td></tr>
+          <tr><td>2027年1〜2月</td><td>Anthropicの上場後はじめての決算発表（日にちは未定）</td></tr>
+          <tr><td>2027年前半</td><td>OpenAIの上場（報道ベース、未定）。上場すれば、ソフトバンクGが持つOpenAI株に毎日値段がつく</td></tr>
+        </tbody>
+      </table></div>
+      <p class="wn"><b>ダッシュボードで追うとき</b>　Anthropic（ANT）は上場して1か月もたっていない。25日移動平均やMACD（26日のEMAを使う）は、データが足りずにまだ十分に計算できない点に注意。</p>
+
+      <h3>確認クイズ（自習用）</h3>
+      <details class="two"><summary>Q1　年換算売上とは何か。決算の売上と何が違うか。</summary><p>直近1か月の売上×12で出す「いまの勢い」。会計のルールで決まった数字ではなく、会社ごとに計算の仕方が違う。</p></details>
+      <details class="two"><summary>Q2　AnthropicとOpenAI、それぞれの最大の株主グループは？</summary><p>AnthropicはAmazon（約14.6%）とGoogle（約13.4%）。OpenAIはMicrosoft（約27%）と非営利のOpenAI財団（約26%）。日本のソフトバンクグループはOpenAIの約13%を持つ。</p></details>
+      <details class="two"><summary>Q3　2社はサプライチェーンのどの層にいるか。その下の層との関係は？</summary><p>AIモデルの層。クラウド・データセンター・チップの多くを他社から借りたり買ったりしていて、売上が増えると下の層への支払いも増える。</p></details>
+      <details class="two"><summary>Q4　赤字の会社の値段の高さを測るのに、PERの代わりに使う指標は？</summary><p>PSR（時価総額÷売上）。Anthropicは約17.5倍、OpenAIは約25倍（年換算売上で計算）。</p></details>
+
+      <h3>AIに聞いてみよう</h3>
+      <p>AIの答えは、数字の日付と出どころを必ず自分で確かめる。とくにOpenAIの売上は報道によって数字が大きく違う。</p>
+      <div class="formula prompt">AnthropicとOpenAIを、売上・株主・AIサプライチェーンの位置の3つで比べて、表にして。数字には日付と出典をつけて</div>
+      <div class="formula prompt">自分の担当銘柄＜銘柄名＞は、AnthropicとOpenAIのどちらが伸びると得をする？サプライチェーンのどの層でつながっているかも教えて</div>
+      <div class="formula prompt">赤字の会社をPSRで比べるときの注意点を、高校生にもわかるように説明して</div>
+      <div class="formula prompt">ロックアップ解除とは何か、Anthropicの12月15日の例で説明して。株価にはどんな影響が出やすい？</div>
+      <p class="wn"><b>この節の数字について</b>　OpenAIは上場していないため、売上・損益の多くは報道（流出した投資家向け資料を含む）によるもので、会社の正式な決算ではない。Anthropicの財務の数字も、上場時の目論見書を伝えた報道による。時価総額は株数の数え方によって約1.2兆〜2兆ドルの幅がある。株主の比率はAnthropicが上場時点、OpenAIが2025年10月時点のもので、その後の資金調達で変わっている。この節は投資をすすめるものではない。</p>
+    </div>
+  </section>
+
+  <!-- ============ 3 地政学 ============ -->
+  <section id="geo">
+    <div class="num">3</div>
     <div>
       <h2>米国の「過剰生産」関税と日本株<span class="h2s">　-　地政学（廻）</span></h2>
       <p class="sub">11月25日、米通商代表部（USTR）が、日本を含む14の国・地域に「過剰生産」を理由とする追加関税の案を出した。関税は会社の利益に直接効く。節1のファンダメンタルの目で「どの会社の、どの事業に効くか」を読む。</p>
@@ -751,9 +905,9 @@
     </div>
   </section>
 
-  <!-- ============ 3 割安株スクリーナー ============ -->
+  <!-- ============ 4 割安株スクリーナー ============ -->
   <section id="screener">
-    <div class="num">3</div>
+    <div class="num">4</div>
     <div>
       <h2>割安株スクリーナーを作る<span class="h2s">　-　AIアプリ生成（秋山）</span></h2>
       <p class="sub">スクリーナーは「条件で銘柄をふるいにかける道具」。節1の物差し（PER・PBR・ネットキャッシュ比率・ROE・配当利回り）で、自分の流派に合う銘柄を絞り込む。まずこのページの見本で操作してから、AIに自分用のものを作らせる。</p>
@@ -827,9 +981,9 @@
     </div>
   </section>
 
-  <!-- ============ 4 提出 ============ -->
+  <!-- ============ 5 提出 ============ -->
   <section>
-    <div class="num">4</div>
+    <div class="num">5</div>
     <div>
       <h2>提出<span class="h2s">　-　Classroom</span></h2>
       <p class="sub">期限 12月20日（日）23:59。次回の授業の前まで。</p>
@@ -842,7 +996,7 @@
             <tr><td>2 流派と条件</td><td class="l">選んだ流派（シケモク・バフェット・清原）と、条件3つ（例：PBR 1倍以下）</td></tr>
             <tr><td>3 残った3社</td><td class="l">条件に合った上位3社の堀（MOATの型）と「安い理由」を、各2〜3行で</td></tr>
             <tr><td>4 検算</td><td class="l">1社のネットキャッシュ比率を有価証券報告書の数字で自分で計算し、AIの値と合ったか</td></tr>
-            <tr><td>5 関税</td><td class="l">節2の問1。自分の担当銘柄の米国売上の割合と、関税の影響の大きさ</td></tr>
+            <tr><td>5 関税</td><td class="l">節3の問1。自分の担当銘柄の米国売上の割合と、関税の影響の大きさ</td></tr>
           </tbody>
         </table>
       </div>
@@ -850,9 +1004,9 @@
     </div>
   </section>
 
-  <!-- ============ 5 復習クイズ ============ -->
+  <!-- ============ 6 復習クイズ ============ -->
   <section>
-    <div class="num">5</div>
+    <div class="num">6</div>
     <div>
       <h2>復習クイズ<span class="h2s">　-　出題範囲</span></h2>
       <p class="sub">授業の後に Google フォームで回答する。</p>
@@ -862,22 +1016,34 @@
         <li><b>ネットキャッシュ比率</b>　式（投資有価証券は70%）、計算、1を超える意味、使えない業種（銀行）</li>
         <li><b>投資家の流派</b>　6つの流派（グレアム・フィッシャー・バフェット・リンチ・グリーンブラット・清原）の価値の測り方と指標（NCAV、PER×PBR、PEGレシオ、ROCと益回り、キャッシュニュートラルPER）、本質的価値と安全域、バリュートラップ</li>
         <li><b>AIによる銘柄選定</b>　ふるい分けはAI・判断は自分、出典と日付の確認</li>
+        <li><b>AnthropicとOpenAI</b>　年換算売上（ランレート）と決算の売上の違い、PSR、2社の株主の陣営、AIサプライチェーンの層と下の層へのお金の流れ</li>
         <li><b>関税と日本株</b>　「過剰生産」301条関税案（日本15%・最大20%）、232条の別枠（自動車）、関税と為替の組み合わせ</li>
       </ul>
     </div>
   </section>
 
-  <!-- ============ 6 出典 ============ -->
+  <!-- ============ 7 出典 ============ -->
   <section>
-    <div class="num">6</div>
+    <div class="num">7</div>
     <div>
       <h2>出典・参考</h2>
       <ul class="src">
-        <li>節1・節3の決算の数字：各社の有価証券報告書（金融庁 EDINET。EDINET DB〔Cabocia株式会社〕で構造化されたデータを2026年12月9日に取得）。決算期は各社の直近の通期（多くは2026年3月期）。株価は Yahoo Finance の2026年12月8日の終値。時価総額・PER・PBR・ROE・配当利回り・ネットキャッシュ比率は本資料の計算</li>
+        <li>節1・節4の決算の数字：各社の有価証券報告書（金融庁 EDINET。EDINET DB〔Cabocia株式会社〕で構造化されたデータを2026年12月9日に取得）。決算期は各社の直近の通期（多くは2026年3月期）。株価は Yahoo Finance の2026年12月8日の終値。時価総額・PER・PBR・ROE・配当利回り・ネットキャッシュ比率は本資料の計算</li>
         <li>節1：清原達郎『わが投資術 市場は誰に微笑むか』（講談社、2024年）のネットキャッシュ比率の考え方。MOATの5つの型は一般的な分類（ブランド・特許／ネットワーク効果／乗り換えコスト／コスト優位／規模の効率）</li>
         <li>節1：ウォーレン・バフェット「株主への手紙」（バークシャー・ハザウェイ、1989年ほか）、ベンジャミン・グレアム『賢明なる投資家』</li>
         <li>節1の6つの流派：<a href="https://claude.ai/artifact/SWsNzvXPpyfMFPGrJE6saw">「ファンダメンタル投資の6つの流派」（大学生のための投資入門）</a>をもとに構成。参考書：グレアム『賢明なる投資家』、フィッシャー『株式投資で普通でない利益を得る』、リンチ『ピーター・リンチの株で勝つ』、グリーンブラット『株デビューする前に知っておくべき「魔法の公式」』、清原達郎『わが投資術 市場は誰に微笑むか』</li>
-        <li>節2：廻「米国の過剰生産関税と日本株」（2026年12月9日時点の公開報道をもとに作成。影響の大きさは報道と各社の事業からの推定）</li>
+        <li>節2：廻「AnthropicとOpenAIの比較」（2026年12月10日に確認した数字。株価は12月1日時点）</li>
+        <li><a href="https://www.anthropic.com/news/anthropic-prices-initial-public-offering">Anthropic：Anthropic Prices Initial Public Offering（2026/11/18）</a></li>
+        <li><a href="https://dealroom.co/news/173751-anthropic-guides-its-ipo-to-the-top-of-the-range-or-above-as-a-filing-sh/">Dealroom：上場の調達額・株主比率（2026/11/19）</a></li>
+        <li><a href="https://trendyflash.com/news/anthropic-nasdaq-ipo-ant-record-81b-offering-s1-economics-aws-google-stakes">Trendyflash：年換算売上・2026年1〜9月の売上と損益（2026/11/20）</a></li>
+        <li><a href="https://www.useluminix.com/reports/company-overviews/who-owns-anthropic">Luminix：Who Owns Anthropic（上場後の株主構成、2026/11/20更新）</a></li>
+        <li><a href="https://www.fool.com/investing/2026/12/01/should-you-buy-anthropic-right-now/">The Motley Fool：時価総額・株価（2026/12/1）</a></li>
+        <li><a href="https://cryptobriefing.com/anthropic-lock-up-expiration-december-15/">CryptoBriefing：12月15日のロックアップ解除</a></li>
+        <li><a href="https://www.useluminix.com/reports/company-overviews/openai-financial-fact-sheet-june-2026">Luminix：OpenAI Financial Fact Sheet（2025年の損益・株主構成）</a></li>
+        <li><a href="https://valueaddvc.com/pulse/openai-20b-round-1-25t-valuation-ipo-2027-2026">Value Add VC：FT報道の要約（追加調達・上場時期・2026年売上見込み、2026/12/2）</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/OpenAI">Wikipedia：OpenAI（会社の形・計算資源の契約）</a></li>
+        <li>授業資料：<a href="b09-ai-sangyo.html">AI産業の市場地図</a>、<a href="b10-butsuri.html">AIの物理層講義</a>、<a href="d12-1102.html">第4回 PER・Anthropicの上場申請と空売り</a></li>
+        <li>節3：廻「米国の過剰生産関税と日本株」（2026年12月9日時点の公開報道をもとに作成。影響の大きさは報道と各社の事業からの推定）</li>
         <li><a href="https://news.mynavi.jp/techplus/article/20261126-5411509/">マイナビニュース：米USTR、過剰生産を理由とする301条関税案（2026/11/26）</a></li>
         <li><a href="https://www.cnbc.com/2026/11/25/us-tariffs-trump-section-301.html">CNBC：US proposes Section 301 tariffs on 14 economies（2026/11/25）</a></li>
         <li><a href="https://novaist.jp/articles/us-overcapacity-tariff-plan/">Novaist：米国の過剰生産関税案の中身</a></li>
