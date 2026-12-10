@@ -405,6 +405,25 @@
   #scTable tbody tr.off td{opacity:.38;}
   #scTable th{cursor:pointer;}
   #scTable th[aria-sort]::after{content:" ▾"; color:var(--muted);}
+  /* ---------- 6流派 ---------- */
+  .pmap{position:relative; height:300px; border:1px solid var(--ring); border-radius:14px; background:linear-gradient(var(--rule),var(--rule)) center/1px 100% no-repeat, linear-gradient(var(--rule),var(--rule)) center/100% 1px no-repeat, var(--surface); margin:0 0 10px;}
+  .pmap .ax{position:absolute; font-family:var(--mono); font-size:10.5px; color:var(--muted);}
+  .pmap .xl{left:10px; bottom:6px;} .pmap .xr{right:10px; bottom:6px;} .pmap .yt{left:10px; top:8px;} .pmap .yb{right:10px; top:8px;}
+  .pmap .pin{position:absolute; transform:translate(-50%,-50%); background:var(--ink); color:var(--plane); border-radius:10px; padding:5px 9px; text-align:center; text-decoration:none; line-height:1.25; white-space:nowrap;}
+  .pmap .pin b{display:block; font-size:12.5px;} .pmap .pin small{display:block; font-size:10px; opacity:.8;}
+  .pmap .pin:hover,.pmap .pin:focus-visible{background:var(--pop); outline:none;}
+  .route.tl{grid-template-columns:repeat(6,minmax(0,1fr));}
+  .inv{border:1px solid var(--ring); border-radius:14px; background:var(--surface); padding:14px 16px 4px; margin:0 0 14px; scroll-margin-top:16px;}
+  .inv .invh{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+  .inv .yr{font-family:var(--mono); font-size:11px; color:var(--muted);}
+  .inv h4{margin:8px 0 6px;} .inv h4 .one{font-weight:500; color:var(--ink-2); font-size:13px;}
+  .inv .tw{margin-bottom:12px;}
+  .prof{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:8px; margin:0 0 12px;}
+  .prof div{background:var(--fill-in); border-radius:10px; padding:8px 10px;}
+  .prof dt{font-family:var(--mono); font-size:10.5px; color:var(--muted);} .prof dd{margin:2px 0 0; font-size:13px;}
+  .prof dd.bad{color:var(--s2); font-weight:500;}
+  @media (max-width:640px){ .route.tl{grid-template-columns:1fr;} }
+  @media (max-width:640px){ .pmap{height:340px;} .pmap .pin{padding:4px 7px;} .pmap .pin b{font-size:11.5px;} .pmap .pin small{display:none;} }
 </style>
 </head>
 <body>
@@ -416,7 +435,7 @@
     <div class="eyebrow">第3回　2026年12月14日（月）　90分</div>
     <h1>堀と現金で選ぶ - <em>割安株スクリーナー</em></h1>
     <dl class="facts">
-      <div><dt>経済・株式用語（田村）</dt><dd>手法② ファンダメンタル　MOAT・ネットキャッシュ比率・投資家の流派（バフェット・清原・シケモク）・AIによる銘柄選定</dd></div>
+      <div><dt>経済・株式用語（田村）</dt><dd>手法② ファンダメンタル　MOAT・ネットキャッシュ比率・投資家の6つの流派（グレアム・フィッシャー・バフェット・リンチ・グリーンブラット・清原）・AIによる銘柄選定</dd></div>
       <div><dt>地政学（廻）</dt><dd>米国の「過剰生産」関税と日本株　どの会社に効くか</dd></div>
       <div><dt>AIアプリ生成（秋山）</dt><dd>割安株スクリーナー　条件で銘柄をふるいにかける</dd></div>
       <div><dt>使う数字</dt><dd>担当銘柄（日本株19社）の有価証券報告書と12月8日の終値</dd></div>
@@ -434,7 +453,7 @@
       <dl class="tiles">
         <div class="tile t1"><dt>① MOAT</dt><dd>質<span class="u">稼ぐ力を守る堀</span></dd></div>
         <div class="tile t2"><dt>② ネットキャッシュ比率</dt><dd>安さ<span class="u">お金と株価を比べる</span></dd></div>
-        <div class="tile t3"><dt>③ 投資家の流派</dt><dd>型<span class="u">質と安さの組み合わせ</span></dd></div>
+        <div class="tile t3"><dt>③ 投資家の流派</dt><dd>6<span class="u">人の型　価値をどう測るか</span></dd></div>
         <div class="tile"><dt>④ AIによる銘柄選定</dt><dd>道具<span class="u">ふるい分けと検算</span></dd></div>
       </dl>
 
@@ -522,25 +541,93 @@
         <li><b>銀行は除く</b>　三菱UFJは預金（お客のお金）が負債なので、この物差しは使えない</li>
       </ul>
 
-      <h3>投資家の流派　「質」と「安さ」の組み合わせ</h3>
-      <p>どれも「価値より安く買う（バリュー投資）」の仲間だが、何を価値と見るかが違う。</p>
+      <h3>投資家の流派　6つの型で比べる</h3>
+      <p>どれも「企業の価値を見て、株価がそれより安いときに買う」という点は同じ。違うのは、<b>何を価値と呼び、どの数字で測るか</b>。6人の投資家を同じ型で比べる。</p>
       <div class="cards">
-        <div class="cardx"><span class="tg f">シケモク</span><b>ベンジャミン・グレアム</b><p>道に落ちたタバコの吸い殻（シケモク）でも、タダで拾えばあと一服は吸える。会社の質は問わず、<b>持っているお金や資産より株価がずっと安い会社</b>を、たくさんの銘柄に分けて買う。代表的な目安は「ネットネット」＝流動資産 − 負債合計が時価総額を上回る会社。</p><p class="ground">弱点：安いまま放置されたり、事業が縮んで資産が減ったりする「バリュートラップ（割安のわな）」。</p></div>
-        <div class="cardx"><span class="tg f">質を適正価格で</span><b>ウォーレン・バフェット</b><p>若いころはグレアムの弟子としてシケモクを買っていたが、相棒のチャーリー・マンガーの影響で<b>広い堀（MOAT）を持つ素晴らしい会社を、そこそこの価格で買い、長く持つ</b>型に変わった。例：コカ・コーラ、アップル。日本では5大商社（伊藤忠など）に投資した。</p><p class="ground">弱点：素晴らしい会社は人気があり、なかなか安くならない。高すぎる価格で買うと長く報われない。</p></div>
-        <div class="cardx"><span class="tg f">日本の小型割安株</span><b>清原達郎</b><p>日本のヘッジファンドで長く高い成績を上げた投資家。著書『わが投資術』で、<b>ネットキャッシュ比率</b>の高い小型株（現金が多いのに株価が安い会社）を中心に買う方法を公開した。シケモクの日本版に近いが、利益が出ていて割安な会社を選ぶ。</p><p class="ground">弱点：小型株は売買が少なく、売りたいときに売れないことがある。大型株ではこの条件に合う会社は少ない。</p></div>
+        <div class="cardx"><span class="tg f">用語</span><b>本質的価値</b><p>将来生み出すお金や、今持っている資産から見積もる「本当の値段」。株価は毎日動くが、本質的価値はそれほど速く変わらない。</p></div>
+        <div class="cardx"><span class="tg f">用語</span><b>安全域</b><p>見積もった価値と株価の差。見積もりが外れても損しにくくするクッション。グレアムが最も重視した。</p></div>
+        <div class="cardx"><span class="tg f">用語</span><b>流派の違い</b><p>価値を「今ある資産」で測るか、「利益」か、「将来の成長」か。安さと質・成長のどちらを重く見るか。</p></div>
       </div>
+      <figure>
+        <div class="ctitle"><span>6つの流派の位置</span><span>名前を押すと説明へ</span></div>
+        <div class="pmap" role="img" aria-label="横軸は安さ重視から質・成長重視、縦軸は今ある資産を見るから将来の利益を見る。グレアムは左上、清原は左のやや上、グリーンブラットは中央下、バフェットは右上寄り、リンチは右下、フィッシャーは右のやや下">
+          <span class="ax xl">← 安さ重視</span><span class="ax xr">質・成長重視 →</span><span class="ax yt">↑ 今ある資産を見る</span><span class="ax yb">↓ 将来の利益を見る</span>
+          <a class="pin" href="#inv-graham" style="left:20%;top:22%"><b>グレアム</b><small>ディープバリュー</small></a><a class="pin" href="#inv-kiyohara" style="left:30%;top:41%"><b>清原達郎</b><small>割安小型成長株</small></a><a class="pin" href="#inv-greenblatt" style="left:40%;top:64%"><b>グリーンブラット</b><small>魔法の公式</small></a><a class="pin" href="#inv-buffett" style="left:68%;top:35%"><b>バフェット</b><small>質の高い企業</small></a><a class="pin" href="#inv-lynch" style="left:63%;top:80%"><b>リンチ</b><small>GARP</small></a><a class="pin" href="#inv-fisher" style="left:84%;top:61%"><b>フィッシャー</b><small>成長株</small></a>
+        </div>
+        <p class="note">位置は考え方の傾向を示す概念図で、数値に基づく配置ではない。</p>
+      </figure>
+      <ol class="route tl">
+        <li><b>1934</b>グレアム『証券分析』</li>
+        <li><b>1958</b>フィッシャー『普通でない利益』</li>
+        <li><b>1965</b>バフェット、バークシャー経営</li>
+        <li><b>1977</b>リンチ、マゼラン運用開始</li>
+        <li><b>2005</b>グリーンブラット『魔法の公式』</li>
+        <li class="now"><b>2024</b>清原達郎『わが投資術』</li>
+      </ol>
+
+      <div class="inv" id="inv-graham">
+        <div class="invh"><span class="tg f">流派 1 / 6</span><span class="yr">1934〜／バリュー投資の父</span></div>
+        <h4>ベンジャミン・グレアム　<span class="one">資産より安く買い、損をしない</span></h4>
+        <ul><li>大恐慌の経験から「元本を失わないこと」を最優先にした</li><li>株価が会社の清算価値を下回るとき、つまり安全域が大きいときだけ買う</li><li>1社に賭けず、割安株を多数に分散して確率で勝つ（シケモク投資）</li></ul>
+        <div class="tw"><table class="txt wrap"><caption>重視する指標</caption><thead><tr><th>指標</th><th>計算式</th><th>見方・基準</th></tr></thead><tbody><tr><td>NCAV</td><td class="l">流動資産 − 負債合計</td><td class="l">時価総額がNCAVの2/3以下なら「ネットネット株」</td></tr><tr><td>PER×PBR</td><td class="l">株価収益率 × 株価純資産倍率</td><td class="l">22.5以下（PER15倍×PBR1.5倍）</td></tr><tr><td>安全域</td><td class="l">（本質的価値 − 株価）÷ 本質的価値</td><td class="l">大きいほど良い</td></tr></tbody></table></div>
+        <dl class="prof"><div><dt>保有期間</dt><dd>1〜3年（割安が解消されたら売る）</dd></div><div><dt>向いている人</dt><dd>損を避けたい人。数字で機械的に判断したい人</dd></div><div><dt>落とし穴</dt><dd class="bad">バリュートラップ：安いまま何年も上がらない</dd></div></dl>
+      </div>
+      <div class="inv" id="inv-fisher">
+        <div class="invh"><span class="tg f">流派 2 / 6</span><span class="yr">1958〜／成長株投資の祖</span></div>
+        <h4>フィリップ・フィッシャー　<span class="one">優れた経営と成長力を、足で調べる</span></h4>
+        <ul><li>財務の数字より、事業と経営陣の質を重視する</li><li>顧客・取引先・競合・元社員に話を聞く「周辺取材（スカトルバット）」で実態をつかむ</li><li>本当に優れた会社を見つけたら、ほとんど売らずに持ち続ける</li></ul>
+        <div class="tw"><table class="txt wrap"><caption>重視する指標</caption><thead><tr><th>指標</th><th>計算式</th><th>見方・基準</th></tr></thead><tbody><tr><td>売上成長率</td><td class="l">今期売上 ÷ 前期売上 − 1</td><td class="l">数年先まで大きく伸びる製品があるか</td></tr><tr><td>営業利益率</td><td class="l">営業利益 ÷ 売上</td><td class="l">業界平均以上で、維持・改善しているか</td></tr><tr><td>研究開発費率</td><td class="l">研究開発費 ÷ 売上</td><td class="l">次の成長の種に投資しているか</td></tr></tbody></table></div>
+        <dl class="prof"><div><dt>保有期間</dt><dd>10年以上（理由がなければ売らない）</dd></div><div><dt>向いている人</dt><dd>業界や会社を深く調べるのが好きな人</dd></div><div><dt>落とし穴</dt><dd class="bad">高値づかみ、成長の見込み違い</dd></div></dl>
+      </div>
+      <div class="inv" id="inv-buffett">
+        <div class="invh"><span class="tg f">流派 3 / 6</span><span class="yr">1965〜／バークシャー・ハザウェイ</span></div>
+        <h4>ウォーレン・バフェット　<span class="one">広い堀を持つ素晴らしい会社を、そこそこの価格で</span></h4>
+        <ul><li>若いころはグレアムの弟子としてシケモクを買っていた</li><li>相棒チャーリー・マンガーの影響で、会社の「質」を重視する型に変わった</li><li>理解できる事業で、長く高い利益を上げる会社（コカ・コーラ、アップル、日本の5大商社など）を長く持つ</li></ul>
+        <div class="tw"><table class="txt wrap"><caption>重視する指標</caption><thead><tr><th>指標</th><th>計算式</th><th>見方・基準</th></tr></thead><tbody><tr><td>MOAT</td><td class="l">節1の5つの型</td><td class="l">ライバルがまねできない強みが長く続くか</td></tr><tr><td>ROE</td><td class="l">純利益 ÷ 自己資本</td><td class="l">高い水準を何年も保っているか（借金で上げていないか）</td></tr><tr><td>利益の安定</td><td class="l">数年分の純利益・営業利益</td><td class="l">景気が悪い年も大きく崩れないか</td></tr></tbody></table></div>
+        <dl class="prof"><div><dt>保有期間</dt><dd>長期（理想は永久）</dd></div><div><dt>向いている人</dt><dd>待てる人。事業の中身を理解したい人</dd></div><div><dt>落とし穴</dt><dd class="bad">高すぎる価格で買う。素晴らしい会社はなかなか安くならない</dd></div></dl>
+      </div>
+      <div class="inv" id="inv-lynch">
+        <div class="invh"><span class="tg f">流派 4 / 6</span><span class="yr">1977〜90／マゼラン・ファンド</span></div>
+        <h4>ピーター・リンチ　<span class="one">成長を、適正な価格で（GARP）</span></h4>
+        <ul><li>日常生活で見つけた「いい商品・いい店」から調べ始める</li><li>株を6種類（低成長・優良・急成長・市況関連・業績回復・資産）に分け、種類ごとに見方を変える</li><li>成長率に対してPERが安いかで割安度を判断する</li></ul>
+        <div class="tw"><table class="txt wrap"><caption>重視する指標</caption><thead><tr><th>指標</th><th>計算式</th><th>見方・基準</th></tr></thead><tbody><tr><td>PEGレシオ</td><td class="l">PER ÷ EPS成長率（%）</td><td class="l">1以下で割安、2以上で割高の目安</td></tr><tr><td>配当込みPEG</td><td class="l">PER ÷（成長率＋配当利回り）</td><td class="l">低成長株・優良株の評価に使う</td></tr><tr><td>在庫・負債</td><td class="l">在庫増加率と売上増加率の比較</td><td class="l">在庫が売上より速く増えていたら警戒</td></tr></tbody></table></div>
+        <dl class="prof"><div><dt>保有期間</dt><dd>株の種類による（急成長株は数年、市況株は短め）</dd></div><div><dt>向いている人</dt><dd>日常の気づきを調査につなげられる人</dd></div><div><dt>落とし穴</dt><dd class="bad">話題性だけで買う。急成長がいつか止まる</dd></div></dl>
+      </div>
+      <div class="inv" id="inv-greenblatt">
+        <div class="invh"><span class="tg f">流派 5 / 6</span><span class="yr">2005〜／『魔法の公式』</span></div>
+        <h4>ジョエル・グリーンブラット　<span class="one">「良い会社」×「安い会社」を機械的に選ぶ</span></h4>
+        <ul><li>資本利益率（良い会社か）と益回り（安いか）の2つで全銘柄に順位を付ける</li><li>2つの順位の合計が上位の20〜30銘柄を買い、1年ごとに入れ替える</li><li>判断を公式に任せ、感情で売買しない</li></ul>
+        <div class="tw"><table class="txt wrap"><caption>重視する指標</caption><thead><tr><th>指標</th><th>計算式</th><th>見方・基準</th></tr></thead><tbody><tr><td>ROC</td><td class="l">EBIT ÷（正味運転資本＋純固定資産）</td><td class="l">事業に使う資産でどれだけ稼ぐか。高いほど良い</td></tr><tr><td>益回り</td><td class="l">EBIT ÷ EV（時価総額＋有利子負債−現金）</td><td class="l">高いほど割安。PERの逆数を精密にしたもの</td></tr><tr><td>順位の合計</td><td class="l">ROC順位 ＋ 益回り順位</td><td class="l">合計が小さい順に買う</td></tr></tbody></table></div>
+        <dl class="prof"><div><dt>保有期間</dt><dd>1年で入れ替え（を何年も続ける）</dd></div><div><dt>向いている人</dt><dd>ルールを守れる人。調査に時間をかけられない人</dd></div><div><dt>落とし穴</dt><dd class="bad">数年負け続ける時期があり、続けられなくなる</dd></div></dl>
+      </div>
+      <div class="inv" id="inv-kiyohara">
+        <div class="invh"><span class="tg f">流派 6 / 6</span><span class="yr">2024年『わが投資術』／元タワー投資顧問</span></div>
+        <h4>清原達郎　<span class="one">割安な小型株から、成長株を探す</span></h4>
+        <ul><li>機関投資家が買いにくく、放置されがちな日本の小型株に注目する</li><li>現金を多く持ち、PERも低い「下がりにくい株」に絞る</li><li>その中から成長の芽がある会社を選び、大きな値上がりを狙う</li></ul>
+        <div class="tw"><table class="txt wrap"><caption>重視する指標</caption><thead><tr><th>指標</th><th>計算式</th><th>見方・基準</th></tr></thead><tbody><tr><td>ネットキャッシュ比率</td><td class="l">（流動資産＋投資有価証券×70%−負債）÷ 時価総額</td><td class="l">高いほど下値が堅い。1倍超は会社をタダ同然で買える計算</td></tr><tr><td>キャッシュニュートラルPER</td><td class="l">PER ×（1 − ネットキャッシュ比率）</td><td class="l">余分な現金を除いた本業の割安度</td></tr><tr><td>時価総額</td><td class="l">株価 × 発行済株式数</td><td class="l">小さいほど見過ごされやすい</td></tr></tbody></table></div>
+        <dl class="prof"><div><dt>保有期間</dt><dd>数年（成長が株価に反映されるまで）</dd></div><div><dt>向いている人</dt><dd>日本の小型株を地道に探せる人</dd></div><div><dt>落とし穴</dt><dd class="bad">流動性が低い。現金を貯め込むだけの会社をつかむ</dd></div></dl>
+      </div>
+
+      <h4>例　任天堂のキャッシュニュートラルPER（清原の指標）</h4>
+      <div class="formula">PER 23.0倍 ×（1 − ネットキャッシュ比率 0.25）≒ 17.3倍</div>
+      <p>手元の余分なお金を除いて本業だけで見ると、PERは23倍から17倍ほどに下がる。現金の多い会社は、見かけのPERより割安なことがある。</p>
+
       <div class="tw">
         <table class="txt wrap">
-          <caption>3つの流派の比べ方</caption>
-          <thead><tr><th>　</th><th>シケモク（グレアム）</th><th>バフェット</th><th>清原</th></tr></thead>
-          <tbody>
-            <tr><td>重視</td><td class="l">安さ（資産より安い）</td><td class="l">質（MOAT）と適正価格</td><td class="l">安さ（ネットキャッシュ）＋利益</td></tr>
-            <tr><td>見る数字</td><td class="l">流動資産 − 負債合計 と時価総額</td><td class="l">ROE、利益の安定、事業の中身</td><td class="l">ネットキャッシュ比率、PER</td></tr>
-            <tr><td>持つ期間</td><td class="l">割安が解消したら売る（1〜2年）</td><td class="l">ずっと（「永遠に」）</td><td class="l">見直されるまで（数年）</td></tr>
-            <tr><td>銘柄の数</td><td class="l">多く分ける</td><td class="l">少なく集中</td><td class="l">多め（小型株を分散）</td></tr>
-          </tbody>
+          <caption>6流派の比較　自分に合うのはどれか</caption>
+          <thead><tr><th>流派</th><th>価値の測り方</th><th>主な指標</th><th>保有期間</th><th>向いている人</th><th>落とし穴</th></tr></thead>
+          <tbody><tr><td>グレアム</td><td class="l">今ある資産</td><td class="l">NCAV、PER×PBR</td><td class="l">1〜3年</td><td class="l">損を避けたい人</td><td class="l">安いまま上がらない</td></tr><tr><td>フィッシャー</td><td class="l">経営と成長力</td><td class="l">売上成長率、利益率</td><td class="l">10年以上</td><td class="l">深く調べるのが好きな人</td><td class="l">高値づかみ</td></tr><tr><td>バフェット</td><td class="l">長く稼ぐ力（堀）</td><td class="l">MOAT、ROE</td><td class="l">長期（理想は永久）</td><td class="l">待てる人</td><td class="l">高すぎる価格で買う</td></tr><tr><td>リンチ</td><td class="l">成長と価格のバランス</td><td class="l">PEGレシオ</td><td class="l">株の種類による</td><td class="l">日常の気づきを活かせる人</td><td class="l">話題性で買う</td></tr><tr><td>グリーンブラット</td><td class="l">良さ×安さの順位</td><td class="l">ROC、益回り</td><td class="l">1年で入替</td><td class="l">ルールを守れる人</td><td class="l">負けが続くと続かない</td></tr><tr><td>清原</td><td class="l">現金と低PER＋成長</td><td class="l">ネットキャッシュ比率</td><td class="l">数年</td><td class="l">小型株を探せる人</td><td class="l">流動性が低い</td></tr></tbody>
         </table>
       </div>
+
+      <h4>次の一歩　今日から始めるなら</h4>
+      <ol class="steps">
+        <li><b>1社の決算短信を読む</b>　身近な会社を1社選び、売上・営業利益・貸借対照表だけ見る。理解できる業界から始める</li>
+        <li><b>指標を自分で計算する</b>　アプリの数字を写すのではなく、元の数字から一度自分で出すと意味が身につく</li>
+        <li><b>1つの流派の型で見る</b>　同じ会社を、流派ごとの指標で見比べる。評価が割れるところに、その会社の論点がある</li>
+        <li><b>少額で、記録を残して試す</b>　NISA口座などで少額から。買った理由と売る条件を先にメモし、後で振り返る</li>
+      </ol>
+      <p class="note">基準値は各投資家の目安で、業種や時期によって適切な水準は変わる。学習用の一般的な解説で、特定銘柄の売買をすすめるものではない。</p>
 
       <h3>AIによる銘柄選定　ふるい分けはAI、判断は自分</h3>
       <p>AIは何千社の中から条件に合う会社を絞り込んだり、決算書の要点をまとめたりするのが得意。一方で、数字をもっともらしく作ってしまう、古いデータを使う、といった弱点がある。</p>
@@ -563,6 +650,7 @@
       <details><summary>Q2　ネットキャッシュ比率が1を超えるとは、どういう状態？</summary><p>時価総額（会社全体の値段）より、借金を返した後に残るお金のほうが多い状態。理屈の上では、会社ごと買うと事業がタダで手に入る</p></details>
       <details><summary>Q3　シケモク投資とバフェットの投資の一番の違いは？</summary><p>シケモクは会社の質を問わず「資産より安いこと」を重視し、割安が解消したら売る。バフェットは「広い堀（MOAT）を持つ素晴らしい会社」を適正な価格で買い、長く持つ</p></details>
       <details><summary>Q4　ネットキャッシュ比率が高いのに株価が上がらない会社があるのはなぜ？</summary><p>お金を使わずため込むだけ（配当・自社株買いをしない）、事業が縮んでいる、親会社が売りたがっている、など「安い理由」がある場合。バリュートラップと呼ぶ</p></details>
+      <details><summary>Q5　PER 30倍で、EPSが毎年20%伸びる会社のPEGレシオは？ リンチの目安で割安か？</summary><p>1.5。30 ÷ 20 ＝ 1.5。1以下が割安、2以上が割高の目安なので、その中間（やや割高寄り）</p></details>
 
       <h3>AIに聞いてみよう</h3>
       <p>AIの答えは必ず自分でも確かめる。</p>
@@ -761,7 +849,7 @@
         <li><b>テクニカルとファンダメンタル</b>　見るもの・問い・時間軸の違い</li>
         <li><b>MOAT</b>　5つの型（ブランド・特許／ネットワーク効果／乗り換えコスト／コスト優位／規模の効率）と担当銘柄の例</li>
         <li><b>ネットキャッシュ比率</b>　式（投資有価証券は70%）、計算、1を超える意味、使えない業種（銀行）</li>
-        <li><b>投資家の流派</b>　シケモク（グレアム）・バフェット・清原の違い、バリュートラップ</li>
+        <li><b>投資家の流派</b>　6つの流派（グレアム・フィッシャー・バフェット・リンチ・グリーンブラット・清原）の価値の測り方と指標（NCAV、PER×PBR、PEGレシオ、ROCと益回り、キャッシュニュートラルPER）、本質的価値と安全域、バリュートラップ</li>
         <li><b>AIによる銘柄選定</b>　ふるい分けはAI・判断は自分、出典と日付の確認</li>
         <li><b>関税と日本株</b>　「過剰生産」301条関税案（日本15%・最大20%）、232条の別枠（自動車）、関税と為替の組み合わせ</li>
       </ul>
@@ -777,6 +865,7 @@
         <li>節1・節3の決算の数字：各社の有価証券報告書（金融庁 EDINET。EDINET DB〔Cabocia株式会社〕で構造化されたデータを2026年12月9日に取得）。決算期は各社の直近の通期（多くは2026年3月期）。株価は Yahoo Finance の2026年12月8日の終値。時価総額・PER・PBR・ROE・配当利回り・ネットキャッシュ比率は本資料の計算</li>
         <li>節1：清原達郎『わが投資術 市場は誰に微笑むか』（講談社、2024年）のネットキャッシュ比率の考え方。MOATの5つの型は一般的な分類（ブランド・特許／ネットワーク効果／乗り換えコスト／コスト優位／規模の効率）</li>
         <li>節1：ウォーレン・バフェット「株主への手紙」（バークシャー・ハザウェイ、1989年ほか）、ベンジャミン・グレアム『賢明なる投資家』</li>
+        <li>節1の6つの流派：<a href="https://claude.ai/artifact/SWsNzvXPpyfMFPGrJE6saw">「ファンダメンタル投資の6つの流派」（大学生のための投資入門）</a>をもとに構成。参考書：グレアム『賢明なる投資家』、フィッシャー『株式投資で普通でない利益を得る』、リンチ『ピーター・リンチの株で勝つ』、グリーンブラット『株デビューする前に知っておくべき「魔法の公式」』、清原達郎『わが投資術 市場は誰に微笑むか』</li>
         <li>節2：廻「米国の過剰生産関税と日本株」（2026年12月9日時点の公開報道をもとに作成。影響の大きさは報道と各社の事業からの推定）</li>
         <li><a href="https://news.mynavi.jp/techplus/article/20261126-5411509/">マイナビニュース：米USTR、過剰生産を理由とする301条関税案（2026/11/26）</a></li>
         <li><a href="https://www.cnbc.com/2026/11/25/us-tariffs-trump-section-301.html">CNBC：US proposes Section 301 tariffs on 14 economies（2026/11/25）</a></li>
