@@ -451,6 +451,21 @@
   .sd > div{background:var(--surface); border:1px solid var(--ring); border-radius:14px; padding:12px 14px; font-size:13.5px;}
   .sd h4{margin:0 0 6px;} .sd ul{margin:0; padding-left:1.2em;} .sd li{margin-bottom:4px;}
   @media (max-width:640px){ .chain .ly{grid-template-columns:84px minmax(0,1fr) minmax(0,1fr); font-size:12px;} .chain .ly > div{padding:8px 7px;} }
+  /* ===== ワーク（目立たせる枠） ===== */
+  .work{position:relative; margin:28px 0 30px; padding:18px 18px 6px; border:2px solid var(--pop); border-radius:18px; background:linear-gradient(180deg, color-mix(in srgb, var(--pop) 9%, var(--surface)) 0, var(--surface) 120px); box-shadow:0 6px 0 color-mix(in srgb, var(--pop) 22%, transparent);}
+  .work-hd{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 8px;}
+  .work-hd h4{margin:0; font-size:17px; line-height:1.4;}
+  .work-tag{display:inline-block; background:var(--pop); color:#fff; font-weight:700; font-size:13px; letter-spacing:.08em; padding:4px 12px; border-radius:999px;}
+  .work-tag::before{content:"✎ ";}
+  .work-lead{margin:0 0 14px; font-size:14px;}
+  .wk{background:var(--surface); border:1px solid var(--ring); border-radius:14px; padding:12px 14px 2px; margin:0 0 14px;}
+  .wk-hd{display:flex; align-items:center; gap:10px; margin:0 0 8px;}
+  .wk-hd b{font-size:15px;}
+  .wk-no{display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--s1); color:#fff; font-weight:700; font-family:var(--mono);}
+  .wk > p{font-size:13.5px; margin:0 0 8px;}
+  .wk .prompt{margin-bottom:10px; padding-top:26px;}
+  .wk .note{margin-bottom:12px;}
+  @media (max-width:640px){ .work{padding:14px 12px 4px;} .wk{padding:10px 10px 2px;} }
 </style>
 </head>
 <body>
@@ -532,11 +547,6 @@
 時価総額 ＝ 8,401円 × 自己株式を除く株数 ≒ 96,857億円
 ネットキャッシュ比率 ＝ 24,543 ÷ 96,857 ≒ 0.25</div>
       <p>任天堂は借金がほぼなく、現金が非常に多い会社。それでも比率は0.25で、時価総額の4分の1ほど。株価には、手元のお金よりはるかに大きい「将来の稼ぐ力（ゲームとキャラクターの堀）」が含まれている。</p>
-
-      <h4>ワーク　担当銘柄のネットキャッシュ比率をAIで調べる</h4>
-      <p>下の表を見る前に、自分の担当銘柄で計算してみる。＜担当銘柄＞を自分の銘柄名に置き換えてAIに聞き、答えを下の表と見比べる。</p>
-      <div class="formula prompt">＜担当銘柄＞のネットキャッシュ比率を調べて。同じ業種の競合と比較した表を作成して</div>
-      <p class="note">見るところ：式が上と同じ（流動資産 ＋ 投資有価証券 × 0.7 − 負債合計）÷ 時価総額 になっているか。決算期と時価総額の日付がそろっているか。1を超える会社があれば、なぜ安いままなのかも考える。</p>
 
       <h4>担当銘柄（日本株）で計算すると</h4>
       <div class="tw">
@@ -652,11 +662,21 @@
         </table>
       </div>
 
-      <h4>ワーク　担当銘柄のMOATとネットキャッシュ比率をAIで調べる</h4>
-      <p>6つの流派の考え方がわかったら、自分の担当銘柄で試してみる。＜担当銘柄＞を自分の銘柄名に置き換えて、AIに聞く。AIの答えは、有価証券報告書や会社の決算資料で必ず確かめる。</p>
-      <p><b>ワークA　MOAT（堀）</b></p>
-      <div class="formula prompt">＜担当銘柄＞のMOATは何か？同じ業種の競合への優位性は？また＜担当銘柄＞が属する市場のサプライチェーンでの＜担当銘柄＞の競合優位は何か、明確に明示して</div>
-      <p class="note">見るところ：答えが上の5つの型（ブランド・特許／ネットワーク効果／乗り換えコスト／コスト優位／規模の効率）のどれに当たるか。サプライチェーンのどこ（原材料・部品・製造・販売・サービス）で強いのか。</p>
+      <div class="work" id="work">
+        <div class="work-hd"><span class="work-tag">ワーク</span><h4>担当銘柄のMOATとネットキャッシュ比率をAIで調べる</h4></div>
+        <p class="work-lead">6つの流派の考え方がわかったら、自分の担当銘柄で試してみる。＜担当銘柄＞を自分の銘柄名に置き換えて、AIに聞く。AIの答えは、有価証券報告書や会社の決算資料で必ず確かめる。</p>
+        <div class="wk">
+          <div class="wk-hd"><span class="wk-no">A</span><b>MOAT（堀）</b></div>
+          <div class="formula prompt">＜担当銘柄＞のMOATは何か？同じ業種の競合への優位性は？また＜担当銘柄＞が属する市場のサプライチェーンでの＜担当銘柄＞の競合優位は何か、明確に明示して</div>
+          <p class="note">見るところ：答えが上の5つの型（ブランド・特許／ネットワーク効果／乗り換えコスト／コスト優位／規模の効率）のどれに当たるか。サプライチェーンのどこ（原材料・部品・製造・販売・サービス）で強いのか。</p>
+        </div>
+        <div class="wk">
+          <div class="wk-hd"><span class="wk-no">B</span><b>ネットキャッシュ比率</b></div>
+          <p>自分の担当銘柄で計算してみる。答えを、上の「担当銘柄（日本株）で計算すると」の表と見比べる。</p>
+          <div class="formula prompt">＜担当銘柄＞のネットキャッシュ比率を調べて。同じ業種の競合と比較した表を作成して</div>
+          <p class="note">見るところ：式が上と同じ（流動資産 ＋ 投資有価証券 × 0.7 − 負債合計）÷ 時価総額 になっているか。決算期と時価総額の日付がそろっているか。1を超える会社があれば、なぜ安いままなのかも考える。</p>
+        </div>
+      </div>
 
       <h4>次の一歩　今日から始めるなら</h4>
       <ol class="steps">
