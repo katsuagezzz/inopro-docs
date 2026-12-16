@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>株の取引手法入門</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eff2);--sea:light-dark(#bfe3ee,#173a4b);--brown:light-dark(#a8551b,#e08a4c);--mag:light-dark(#d6127e,#ff5cad);--line:light-dark(#13242e22,#e6eff222);--soft:light-dark(#13242eb3,#e6eff2b3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Overpass","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Overpass","Noto Sans JP",sans-serif;font-weight:800;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(26px,4.2vw,44px)}h3{font-size:19px}
+p{margin:0 0 .8em;max-width:62ch}b{color:var(--mag)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.slide{padding:clamp(36px,5vw,64px) max(5vw,16px);border-bottom:1px solid var(--line)}
+.slide:nth-of-type(even){background:light-dark(#f4f4e9,#10222b)}
+.toc{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;padding:8px 12px;border:1px solid var(--line);border-radius:4px;min-height:40px;display:flex;align-items:center}
+.toc a:hover{border-color:var(--ink)}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:5}}
+.in{max-width:1100px;margin:0 auto}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--brown);margin-bottom:10px}
+.tag i{font-style:normal;color:var(--soft);font-weight:400;margin-left:8px}
+.note{margin-top:22px;border-top:1px solid var(--line);padding-top:10px;max-width:70ch;font-size:15px;color:var(--soft)}
+.note summary{cursor:pointer;font-weight:700;min-height:32px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(16px,3vw,40px);align-items:start}
+.box{background:var(--sea);padding:18px 20px;border-radius:10px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+ul{margin:0 0 .8em;padding-left:1.2em}li{margin-bottom:.35em}
+.big{font-family:Overpass,sans-serif;font-weight:800;font-size:clamp(34px,6vw,64px);line-height:1}
+</style>
+
+<nav class="toc" aria-label="目次"><a href="#map">全体像</a><a href="#genbutsu">現物</a><a href="#shinyo">信用買い</a><a href="#karauri">空売り</a><a href="#option">オプション</a><a href="#payoff">損益図</a><a href="#futures">先物・CFD</a><a href="#compare">比較</a><a href="#caution">注意点</a><a href="#work1">演習1</a><a href="#work2">演習2</a><a href="#summary">まとめ</a></nav>
+<main>
+
+<!-- 1 表紙 -->
+<style>
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+@media(max-width:720px){.cover{grid-template-columns:1fr}}
+.cover h1{font-size:clamp(36px,6vw,58px);margin-bottom:.35em}
+.cover .lead{font-size:18px}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.keys span{background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:4px;font-weight:700;font-size:15px}
+.hero{background:var(--sea);border-radius:14px;padding:12px}
+.hero svg{display:block;width:100%;height:auto}
+</style>
+<section class="slide" id="top">
+ <div class="in cover">
+  <div>
+   <span class="tag">株式取引の基礎<i>目安 0:30</i></span>
+   <h1>株式の主要な取引手法とそのリスク</h1>
+   <p class="lead">現物取引から派生商品まで、各手法を「方向・最大損失・期限」の3つの観点で整理します。</p>
+   <div class="keys"><span>利益が出る方向</span><span>最大損失</span><span>期限</span></div>
+   <details class="note"><summary>話すポイント</summary>株式投資は「安く買って高く売る」ものと捉えられがちですが、本資料では下落局面でも収益を得る手法と、それに伴うリスクを併せて解説します。</details>
+  </div>
+  <div class="hero" aria-label="株価が上下する線と、上昇・下落それぞれで利益を取るイメージ図">
+   <svg viewBox="0 0 400 260">
+    <g stroke="var(--line)" stroke-width="1"><path d="M20 60H390M20 130H390M20 200H390"/></g>
+    <path d="M20 170 L70 150 L110 160 L150 95 L190 110 L225 60 L255 80 L290 150 L330 185 L390 205" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M150 95 L225 60" stroke="var(--mag)" stroke-width="10" stroke-linecap="round" opacity=".35"/>
+    <path d="M225 60 L330 185" stroke="var(--brown)" stroke-width="10" stroke-linecap="round" opacity=".35"/>
+    <circle cx="225" cy="60" r="7" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+    <g font-size="15" font-weight="800" font-family="Noto Sans JP,sans-serif">
+     <rect x="96" y="40" width="96" height="28" rx="6" fill="var(--mag)"/><text x="144" y="59" fill="#fff" text-anchor="middle">買いで利益</text>
+     <rect x="262" y="86" width="112" height="28" rx="6" fill="var(--brown)"/><text x="318" y="105" fill="#fff" text-anchor="middle">売りで利益</text>
+    </g>
+    <text x="22" y="245" font-size="13" fill="var(--ink)" opacity=".7" font-family="Noto Sans JP,sans-serif">株価のイメージ（架空）</text>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<!-- 2 全体マップ -->
+<style>
+.map{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.map .h{font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px}
+.map .v{writing-mode:vertical-rl;padding:6px 2px}
+.cell{border-radius:10px;padding:14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;min-height:96px}
+.safe{background:var(--sea)}.risk{background:light-dark(#f3dfcf,#3a2516)}
+.chip{background:var(--bg);border:2px solid var(--ink);border-radius:8px;padding:5px 10px;font-weight:700;font-size:15px}
+.chip.o{border-style:dashed}
+</style>
+<section class="slide" id="map">
+ <div class="in">
+  <span class="tag">全体像<i>目安 1:00</i></span>
+  <h2>手法は「方向」と「損失の上限」で4つに分かれる</h2>
+  <div class="map">
+   <div></div><div class="h">上がると利益</div><div class="h">下がると利益</div>
+   <div class="h v">損失に上限あり</div>
+   <div class="cell safe"><span class="chip">現物買い</span><span class="chip o">コール買い</span></div>
+   <div class="cell safe"><span class="chip o">プット買い</span></div>
+   <div class="h v">損失が膨らみうる</div>
+   <div class="cell risk"><span class="chip">信用買い</span><span class="chip">先物・CFD買い</span><span class="chip o">プット売り</span></div>
+   <div class="cell risk"><span class="chip">空売り</span><span class="chip">先物・CFD売り</span><span class="chip o">コール売り</span></div>
+  </div>
+  <p style="margin-top:12px;font-size:15px">点線はオプション。オプションの売りは「あまり動かない」ときにも利益が出ます。</p>
+  <details class="note"><summary>話すポイント</summary>本資料の全体像です。右列は下落局面で利益が出る手法、下段は損失が膨らみうる手法です。下段の手法は、いずれもレバレッジまたは借入の仕組みを伴います。</details>
+ </div>
+</section>
+
+<!-- 3 現物 -->
+<section class="slide" id="genbutsu">
+ <div class="in">
+  <span class="tag">手法 1　現物取引<i>目安 0:30</i></span>
+  <h2>現物取引：自己資金で株式を保有する基本形</h2>
+  <div class="cols">
+   <div>
+    <p>自己資金の範囲内で株式を購入する、最も基本的な取引です。</p>
+    <ul><li>利益：値上がり益＋<b>配当・株主優待</b></li><li>期限：なし。何年でも持てる</li><li>最悪でも株価0円＝<b>投資額を失うまで</b></li></ul>
+   </div>
+   <div class="box">
+    <h3>3つの観点による整理</h3>
+    <p>方向：上昇のみ<br>最大損失：投資額まで<br>期限：なし</p>
+   </div>
+  </div>
+  <details class="note"><summary>話すポイント</summary>以降の手法は、いずれも現物取引との相違点として整理できます。</details>
+ </div>
+</section>
+
+<!-- 4 信用買い -->
+<style>
+.bars{display:grid;gap:14px;margin-top:6px}
+.bar .lbl{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:700;margin-bottom:4px;flex-wrap:wrap}
+.track{height:26px;background:var(--line);border-radius:6px;overflow:hidden}
+.fill{height:100%;background:var(--brown);border-radius:6px}
+</style>
+<section class="slide" id="shinyo">
+ <div class="in">
+  <span class="tag">手法 2　信用買い<i>目安 1:00</i></span>
+  <h2>信用買い：資金を借り入れ、保証金の約3.3倍まで取引する</h2>
+  <div class="cols">
+   <div>
+    <p>証券会社に担保（委託保証金）を預けて、その約3.3倍まで株を買えます。</p>
+    <ul><li>利益も損失も<b>約3.3倍</b>になる</li><li>借りたお金には<b>金利</b>がかかる</li><li>制度信用は原則<b>6か月以内</b>に決済</li><li>担保が足りなくなると<b>追証</b>（追加の入金）</li></ul>
+   </div>
+   <div class="box">
+    <h3>例：手元資金30万円、株価が10%下がったら</h3>
+    <div class="bars">
+     <div class="bar"><div class="lbl"><span>現物（30万円分）</span><span>−3万円＝資金の10%</span></div><div class="track"><div class="fill" style="width:10%"></div></div></div>
+     <div class="bar"><div class="lbl"><span>信用（100万円分）</span><span>−10万円＝資金の33%</span></div><div class="track"><div class="fill" style="width:33%"></div></div></div>
+    </div>
+    <p style="margin-top:12px;font-size:15px">残った担保は20万円で、買った額100万円の20%。これを下回ると追証が発生する水準であり、わずか10%の下落で上限に達します。</p>
+   </div>
+  </div>
+  <details class="note"><summary>話すポイント</summary>利益が約3.3倍になることは、損失も約3.3倍になることを意味します。株価が半値になれば、預けた保証金を超える損失が生じます。</details>
+ </div>
+</section>
+
+<!-- 5 空売り -->
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 18px}
+@media(max-width:600px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.step{background:var(--sea);border-radius:10px;padding:12px}
+.step .n{font-family:Overpass;font-weight:800;font-size:28px;color:var(--mag);line-height:1}
+.step b{color:var(--ink);display:block;margin:4px 0 2px}
+.step span{font-size:14px}
+</style>
+<section class="slide" id="karauri">
+ <div class="in">
+  <span class="tag">手法 3　空売り（信用売り）<i>目安 1:00</i></span>
+  <h2>空売り：株式を借りて売却し、下落局面で利益を得る</h2>
+  <div class="steps">
+   <div class="step"><div class="n">1</div><b>借りる</b><span>証券会社から株を借りる</span></div>
+   <div class="step"><div class="n">2</div><b>売る</b><span>2,000円で売る</span></div>
+   <div class="step"><div class="n">3</div><b>買い戻す</b><span>1,600円に下がったら買う</span></div>
+   <div class="step"><div class="n">4</div><b>返す</b><span>差の400円が利益</span></div>
+  </div>
+  <div class="cols">
+   <div>
+    <ul><li>下落で利益。持ち株の<b>値下がりに備えるヘッジ</b>にも使う</li><li>株を借りる費用（貸株料、ときに<b>逆日歩</b>）がかかる</li><li>配当の時期をまたぐと、配当相当額を<b>払う</b>側になる</li></ul>
+   </div>
+   <div class="box">
+    <h3>いちばん大事な注意点</h3>
+    <p>株価の下がり幅は最大で0円までですが、<b>上がり幅に上限はありません</b>。2,000円が5,000円になれば1株あたり3,000円の損失。理論上、損失に上限がありません。</p>
+   </div>
+  </div>
+  <details class="note"><summary>話すポイント</summary>現物取引とは損益の構造が逆になります。利益は最大でも売却価格までである一方、損失には上限がありません。</details>
+ </div>
+</section>
+
+<!-- 6 オプション基礎 -->
+<style>
+.q4{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px}
+.q4 .h{font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:15px}
+.q4 .c{border-radius:10px;padding:14px;font-size:15px}
+.q4 .c b{display:block;font-size:17px;color:var(--ink);margin-bottom:4px}
+</style>
+<section class="slide" id="option">
+ <div class="in">
+  <span class="tag">手法 4　オプション（基礎）<i>目安 1:00</i></span>
+  <h2>オプション：一定の価格で売買する「権利」を取引する</h2>
+  <p>コール＝<b>買う権利</b>、プット＝<b>売る権利</b>。権利の値段を<b>プレミアム</b>と呼びます。日本では日経225オプションが代表的です。</p>
+  <div class="q4">
+   <div></div><div class="h">コール（買う権利）</div><div class="h">プット（売る権利）</div>
+   <div class="h">買い手</div>
+   <div class="c safe"><b>上昇で利益</b>損失はプレミアムまで</div>
+   <div class="c safe"><b>下落で利益</b>損失はプレミアムまで。持ち株の保険になる</div>
+   <div class="h">売り手</div>
+   <div class="c risk"><b>横ばい・下落で利益</b>利益はプレミアムまで、損失は膨らみうる</div>
+   <div class="c risk"><b>横ばい・上昇で利益</b>利益はプレミアムまで、急落で大きな損失</div>
+  </div>
+  <p style="margin-top:12px">買い手は<b>保険の契約者</b>、売り手は<b>保険会社</b>に相当します。また、権利には満期があり、時間の経過とともに価値が減少します（タイムディケイ）。</p>
+  <details class="note"><summary>話すポイント</summary>火災保険に例えると、買い手は保険料（プレミアム）を支払い、有事に大きな補償を受け取ります。売り手は平時に保険料を得る一方、有事には多額の支払いを負います。</details>
+ </div>
+</section>
+
+<!-- 7 損益図 -->
+<style>
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.seg button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.chart{background:var(--sea);border-radius:12px;padding:10px}
+.chart svg{display:block;width:100%;height:auto}
+#pdesc{min-height:3.2em}
+</style>
+<section class="slide" id="payoff">
+ <div class="in">
+  <span class="tag">手法 4　オプション（損益図）<i>目安 1:00</i></span>
+  <h2>オプションの満期損益は「折れ線」で表される</h2>
+  <div class="cols">
+   <div>
+    <div class="seg" id="seg">
+     <button data-k="cb" aria-pressed="true">コール買い</button><button data-k="cs" aria-pressed="false">コール売り</button><button data-k="pb" aria-pressed="false">プット買い</button><button data-k="ps" aria-pressed="false">プット売り</button>
+    </div>
+    <p id="pdesc"></p>
+    <p style="font-size:14px;color:var(--soft)">例：権利行使価格1,000円、プレミアム50円、満期の時点での1株あたりの損益（架空の数字）。</p>
+   </div>
+   <div class="chart"><svg id="pay" viewBox="0 0 400 260" role="img" aria-label="オプションの満期損益図"></svg></div>
+  </div>
+  <details class="note"><summary>話すポイント</summary>4種類の損益図を比較すると、買いは損失が限定され利益が伸びる構造、売りは利益が限定され損失が伸びる構造であり、両者は上下対称の関係にあります。</details>
+ </div>
+</section>
+
+<!-- 8 先物・CFD -->
+<section class="slide" id="futures">
+ <div class="in">
+  <span class="tag">手法 5　先物・CFD<i>目安 1:00</i></span>
+  <h2>先物・CFD：指数単位で、上昇・下落の双方に取引できる</h2>
+  <div class="cols">
+   <div class="box">
+    <h3>先物</h3>
+    <ul><li>決まった期日（<b>限月</b>）に、決まった価格で売買する約束</li><li>例：日経225先物（ラージ・ミニ・マイクロ）</li><li>少ない証拠金で大きな額を動かせる</li><li>損益は<b>毎日精算</b>され、証拠金が減ると追加の差し入れが必要</li><li>続けたいときは次の限月に乗り換える（ロールオーバー）</li></ul>
+   </div>
+   <div class="box">
+    <h3>CFD（差金決済取引）</h3>
+    <ul><li>現物を受け渡しせず、値動きの<b>差額だけ</b>をやり取りする</li><li>株価指数・個別株・商品などを売りからも取引できる</li><li>期限がない商品が多い</li><li>持ち続ける間は<b>金利の調整</b>がかかる</li></ul>
+   </div>
+  </div>
+  <p style="margin-top:14px">いずれも損失が膨らみうる手法に分類され、証拠金を超える損失が生じる可能性があります。</p>
+  <details class="note"><summary>話すポイント</summary>個別銘柄ではなく市場全体の方向に対してポジションを取る手段であり、機関投資家のヘッジ手段としても広く用いられます。</details>
+ </div>
+</section>
+
+<!-- 9 比較表 -->
+<style>
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:800;border-bottom:2px solid var(--ink)}
+td:first-child{font-weight:800}
+.hi{color:var(--brown);font-weight:700}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:400;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<section class="slide" id="compare">
+ <div class="in">
+  <span class="tag">比較<i>目安 0:30</i></span>
+  <h2>各手法の比較</h2>
+  <table class="stack">
+   <thead><tr><th>手法</th><th>どっちで利益</th><th>最大損失</th><th>期限</th><th>持つコスト</th></tr></thead>
+   <tbody id="cmp"></tbody>
+  </table>
+  <details class="note"><summary>話すポイント</summary>赤茶色の文字は、損失が膨らみうる項目を示しています。</details>
+ </div>
+</section>
+
+<!-- 10 注意点 -->
+<style>
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.three div{border-top:6px solid var(--mag);background:var(--sea);border-radius:0 0 10px 10px;padding:16px}
+.three .big{color:var(--mag);margin-bottom:6px}
+</style>
+<section class="slide" id="caution">
+ <div class="in">
+  <span class="tag">注意点<i>目安 0:30</i></span>
+  <h2>現物以外の手法には、共通する落とし穴が3つある</h2>
+  <div class="three">
+   <div><div class="big">×3.3</div><h3>レバレッジは損失も拡大する</h3><p>小幅な値動きでも資金が大きく減少し、追証や強制決済に至る場合がある。</p></div>
+   <div><div class="big">期限</div><h3>期限内に収益化できない場合がある</h3><p>予想した方向に動いても、期限までに到達しなければ利益にならない。</p></div>
+   <div><div class="big">¥/日</div><h3>保有期間に応じてコストが発生する</h3><p>金利、貸株料、時間価値の減少など、保有が長期化するほど不利になる。</p></div>
+  </div>
+  <p style="margin-top:14px;font-size:15px">保証金率や金利などの条件は証券会社や時期で変わります。実際に取引するときは各社の最新の条件を確認しましょう。</p>
+ </div>
+</section>
+
+<!-- 11 ワーク1 -->
+<style>
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.qc{background:var(--sea);border-radius:10px;padding:14px 16px}
+.qc .s{font-weight:700;margin-bottom:10px}
+.qc .opts{display:flex;flex-wrap:wrap;gap:6px}
+.qc button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 12px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.qc button.ok{background:var(--mag);border-color:var(--mag);color:#fff}
+.qc button.ng{background:var(--brown);border-color:var(--brown);color:#fff;opacity:.85}
+.qc .fb{font-size:14px;margin-top:8px;min-height:0}
+.score{font-weight:800;font-size:18px;margin:4px 0 12px}
+.reset{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+</style>
+<section class="slide" id="work1">
+ <div class="in">
+  <span class="tag">演習 1　ケース判定<i>目安 1:30</i></span>
+  <h2>各ケースに適した手法を選択する</h2>
+  <p>各ケースについて最も適した手法を選択してください。判断の基準は「方向・最大損失・期限」です。</p>
+  <div class="score" id="score">0 / 6 問正解</div>
+  <div class="quiz" id="quiz"></div>
+  <p style="margin-top:12px"><button class="reset" id="qreset">リセット</button></p>
+ </div>
+</section>
+
+<!-- 12 ワーク2 -->
+<style>
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.cc{background:var(--sea);border-radius:10px;padding:16px}
+.cc .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.cc input{font:inherit;font-size:16px;width:9em;min-height:44px;padding:0 10px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+.cc button{font:inherit;font-weight:700;min-height:44px;padding:0 14px;border-radius:8px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+.cc .fb{margin-top:8px;font-size:15px}
+</style>
+<section class="slide" id="work2">
+ <div class="in">
+  <span class="tag">演習 2　損益計算<i>目安 1:30</i></span>
+  <h2>各手法の損益を計算する</h2>
+  <p>手数料・金利は考慮しません。解答は円単位で入力してください（損失はマイナス）。</p>
+  <div class="calc" id="calc"></div>
+ </div>
+</section>
+
+<!-- 13 まとめ -->
+<style>
+.end{display:grid;gap:10px;margin:8px 0 18px}
+.end div{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;align-items:center;background:var(--sea);border-radius:10px;padding:14px 16px}
+.end .big{color:var(--mag);font-size:40px}
+.end h3{margin:0 0 2px}.end p{margin:0}
+</style>
+<section class="slide" id="summary">
+ <div class="in">
+  <span class="tag">まとめ<i>目安 0:30</i></span>
+  <h2>取引手法を評価する3つの観点</h2>
+  <div class="end">
+   <div><div class="big">?</div><div><h3>利益が出る方向</h3><p>上昇・下落・横ばいのいずれで収益が生じるか。下落局面で利益を得る手法も存在する。</p></div></div>
+   <div><div class="big">¥</div><div><h3>最大損失</h3><p>損失に上限があるのは現物取引とオプションの買いのみで、それ以外は膨らみうる。</p></div></div>
+   <div><div class="big">⏱</div><div><h3>期限</h3><p>信用取引・先物・オプションには期限があり、時間の経過そのものがリスクとなる。</p></div></div>
+  </div>
+  <p style="font-size:14px;color:var(--soft)">本資料は各取引の仕組みを解説するものであり、特定の取引を推奨するものではありません。</p>
+ </div>
+</section>
+
+</main>
+
+
+<script>
+{
+/* 比較表 */
+const cmp=[
+ ['現物','上昇','投資額まで','なし','売買手数料のみ',0],
+ ['信用買い','上昇','保証金を超えうる','制度は原則6か月','金利',1],
+ ['空売り','下落','理論上は上限なし','制度は原則6か月','貸株料・逆日歩',1],
+ ['オプション買い','上昇か下落（選べる）','プレミアムまで','満期あり','時間価値の減少',0],
+ ['オプション売り','横ばい＋どちらか','膨らみうる','満期あり','証拠金が必要',1],
+ ['先物','上昇・下落どちらも','証拠金を超えうる','限月あり','乗り換えのコスト',1],
+ ['CFD','上昇・下落どちらも','証拠金を超えうる','多くはなし','金利の調整',1]
+];
+document.getElementById('cmp').innerHTML=cmp.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="${r[5]?'hi':''}">${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('');
+
+/* 損益図 */
+const K=1000,P=50,lo=700,hi=1300,ymin=-300,ymax=300;
+const fns={
+ cb:{f:s=>Math.max(s-K,0)-P,d:'株価が上がるほど利益が伸びる。外れても損失は払ったプレミアム50円まで。損益分岐は1,050円。'},
+ cs:{f:s=>P-Math.max(s-K,0),d:'1,000円以下なら50円がまるごと利益。ただし株価が上がるほど損失が膨らみ、上限はない。'},
+ pb:{f:s=>Math.max(K-s,0)-P,d:'株価が下がるほど利益が伸びる。損失は50円まで。持ち株の値下がりへの保険として使える。損益分岐は950円。'},
+ ps:{f:s=>P-Math.max(K-s,0),d:'1,000円以上なら50円が利益。急落すると大きな損失になる。'}
+};
+const X=s=>50+(s-lo)/(hi-lo)*330, Y=v=>20+(ymax-v)/(ymax-ymin)*200;
+const svg=document.getElementById('pay');
+const draw=k=>{
+ const f=fns[k].f,pts=[lo,K,hi].map(s=>X(s)+','+Y(f(s))).join(' ');
+ const be=k[0]==='c'?K+P:K-P;
+ const col=k[1]==='b'?'var(--mag)':'var(--brown)';
+ let g='';
+ [-200,-100,100,200].forEach(v=>g+=`<line x1="50" x2="380" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="44" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--ink)">${v>0?'+':''}${v}</text>`);
+ g+=`<line x1="50" x2="380" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.5"/><text x="44" y="${Y(0)+4}" text-anchor="end" font-size="11" fill="var(--ink)">0</text>`;
+ g+=`<line x1="${X(K)}" x2="${X(K)}" y1="20" y2="220" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".5"/>`;
+ [700,850,1000,1150,1300].forEach(s=>g+=`<text x="${X(s)}" y="238" text-anchor="middle" font-size="11" fill="var(--ink)">${s.toLocaleString()}</text>`);
+ g+=`<text x="215" y="255" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="Noto Sans JP,sans-serif">満期の株価（円）</text>`;
+ g+=`<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
+ g+=`<circle cx="${X(be)}" cy="${Y(0)}" r="6" fill="var(--bg)" stroke="${col}" stroke-width="3"/><text x="${X(be)}" y="${Y(0)+(k==='cb'||k==='ps'?20:-12)}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" font-family="Noto Sans JP,sans-serif">損益分岐 ${be.toLocaleString()}円</text>`;
+ svg.innerHTML=g;
+ document.getElementById('pdesc').textContent=fns[k].d;
+ document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+};
+document.getElementById('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)draw(b.dataset.k)});
+draw('cb');
+
+/* ワーク1 */
+const Q=[
+ {s:'長期的な成長が見込まれる銘柄を、期限を設けずに保有したい。',o:['現物','信用買い','コール買い'],a:0,e:'期限がなく、配当も受け取れる現物が合う。信用やオプションには期限がある。'},
+ {s:'業績悪化により株価の下落が予想される。当該銘柄は保有していない。',o:['信用買い','空売り','現物'],a:1,e:'下落で利益を出せるのは空売り。ただし予想が外れて上がると損失に上限はない。'},
+ {s:'株価の上昇を見込むが、予想が外れた場合の損失は当初の支払額に限定したい。',o:['信用買い','コール買い','コール売り'],a:1,e:'コールの買いなら損失はプレミアムまで。上昇すれば利益は伸びる。'},
+ {s:'保有株は売却せずに、短期的な急落に対するヘッジを行いたい。',o:['プット買い','信用買い','コール売り'],a:0,e:'プットの買いは「売る権利」。急落したときの損を埋める保険になる。'},
+ {s:'自己資金30万円で、約100万円分の上昇局面に投資したい。',o:['現物','信用買い','プット買い'],a:1,e:'信用買いなら約3.3倍まで買える。そのかわり損失も約3.3倍になり、追証もある。'},
+ {s:'個別銘柄ではなく、日本株市場全体の下落に備えたい。',o:['日経225先物の売り','現物','コール買い'],a:0,e:'指数ごと売れるのが先物（またはCFD）。証拠金を超える損失がありうる。'}
+];
+const quiz=document.getElementById('quiz');
+let done=new Set(),score=0;
+const renderQ=()=>{
+ done=new Set();score=0;
+ document.getElementById('score').textContent='0 / '+Q.length+' 問正解';
+ quiz.innerHTML=Q.map((q,i)=>`<div class="qc" data-i="${i}"><div class="s">${i+1}. ${q.s}</div><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><div class="fb"></div></div>`).join('');
+};
+quiz.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const card=b.closest('.qc'),i=+card.dataset.i,j=+b.dataset.j,q=Q[i];
+ if(done.has(i))return;
+ done.add(i);
+ const bs=card.querySelectorAll('button');
+ bs[q.a].classList.add('ok');
+ if(j!==q.a)b.classList.add('ng');else score++;
+ card.querySelector('.fb').textContent=(j===q.a?'正解。':'答えは「'+q.o[q.a]+'」。')+q.e;
+ document.getElementById('score').textContent=score+' / '+Q.length+' 問正解';
+});
+document.getElementById('qreset').addEventListener('click',renderQ);
+renderQ();
+
+/* ワーク2 */
+const C=[
+ {t:'信用買い',q:'保証金30万円で、株価1,000円の株を1,000株（100万円分）信用買い。株価が900円に下がった。損益は？',a:-100000,e:'(900−1,000)×1,000株＝−10万円。資金30万円の3分の1が消え、追証の水準に届く。'},
+ {t:'空売り',q:'株価2,000円の株を100株空売り。1,600円で買い戻した。損益は？',a:40000,e:'(2,000−1,600)×100株＝＋4万円。もし2,500円に上がっていたら−5万円。'},
+ {t:'コール買い',q:'権利行使価格1,000円のコールを、1株あたりプレミアム50円で買った。満期の株価は1,200円。1株あたりの損益は？',a:150,e:'(1,200−1,000)−50＝＋150円。株価が900円なら権利を使わず、損失は−50円で止まる。'},
+ {t:'プット買い（保険）',q:'株価1,000円の持ち株に、権利行使価格950円のプットを1株あたり30円で買った。満期に株価が700円まで急落。株とプットを合わせた1株あたりの損益は？',a:-80,e:'株は−300円、プットは(950−700)−30＝＋220円。合計−80円。保険がなければ−300円だった。'}
+];
+const calc=document.getElementById('calc');
+calc.innerHTML=C.map((c,i)=>`<div class="cc"><h3>${i+1}. ${c.t}</h3><p>${c.q}</p><div class="row"><label for="ans${i}" style="font-size:14px">答え</label><input id="ans${i}" type="number" inputmode="numeric" step="1"><span>円</span><button data-i="${i}">答え合わせ</button></div><div class="fb" id="fb${i}"></div></div>`).join('');
+calc.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const i=+b.dataset.i,c=C[i],v=document.getElementById('ans'+i).value;
+ const fb=document.getElementById('fb'+i);
+ if(v===''){fb.textContent='数字を入れてから押してください。';return}
+ fb.innerHTML='';
+ const s=document.createElement('b');
+ s.textContent=(+v===c.a?'正解。 ':'答えは '+c.a.toLocaleString()+'円。 ');
+ fb.append(s,document.createTextNode(c.e));
+});
+}
+</script>
+</body>
+</html>
