@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="3年イノプロD クイズ・株価推移の記録。担当銘柄の毎週の終値と次週予測（2026年12月9日時点）。">
+<meta name="description" content="3年イノプロD クイズ・株価推移の記録。担当銘柄の毎週の終値と次週予測（2026年12月16日時点）。">
 <title>3年 株価推移</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
@@ -331,7 +331,7 @@
 <div class="wrap">
 
   <header>
-    <div class="eyebrow">3年イノプロD　クイズ・株価推移の記録　2026年12月9日時点</div>
+    <div class="eyebrow">3年イノプロD　クイズ・株価推移の記録　2026年12月16日時点</div>
     <h1>3年 担当銘柄の<em>株価推移</em></h1>
     <dl class="facts">
       <div><dt>対象</dt><dd>3年生の担当銘柄 20銘柄</dd></div>
@@ -344,11 +344,13 @@
     <div class="num">1</div>
     <div>
       <h2>記入状況</h2>
-      <p class="sub">2026年12月9日時点。学生の記入値をそのまま掲載。日本株は円、米国株はドル。</p>
+      <p class="sub">2026年12月16日時点。学生の記入値をそのまま掲載。日本株は円、米国株はドル。</p>
       <dl class="tiles">
         <div class="tile"><dt>担当銘柄</dt><dd>20<span class="u">銘柄</span></dd></div>
-        <div class="tile t1"><dt>12月7日の記入</dt><dd>4<span class="u">/ 20</span></dd></div>
-        <div class="tile"><dt>次週予測の記入</dt><dd>4<span class="u">/ 20</span></dd></div>
+        <div class="tile"><dt>12月7日の記入</dt><dd>7<span class="u">/ 20</span></dd></div>
+        <div class="tile t1"><dt>12月14日の記入</dt><dd>5<span class="u">/ 20</span></dd></div>
+        <div class="tile"><dt>次週予測の記入</dt><dd>5<span class="u">/ 20</span></dd></div>
+        <div class="tile t2"><dt>前回予測の当たり</dt><dd>3<span class="u">/ 3</span></dd></div>
       </dl>
     </div>
   </section>
@@ -357,11 +359,17 @@
     <div class="num">2</div>
     <div>
       <h2>騰落率</h2>
-      <p class="sub">記入が1回分（12月7日）のため、騰落率と答え合わせは次の週の記入から。</p>
+      <p class="sub">12月7日 → 12月14日 の終値。両方の記入がある銘柄のみ。色はこの期間の予測（前回予測）（青＝上がる、橙＝下がる、黄＝予測なし）。灰色は参考の指数。</p>
+      <figure>
+        <div class="ctitle"><span>株価の騰落率　%</span><span>3銘柄</span></div>
+        <div id="c-chg"></div>
+        <div class="legend" id="lg-chg"></div>
+      </figure>
       <ul>
-        <li><b>答え合わせ</b>　次週予測（上がる・下がる）と、次の週の終値を比べて「当たり・外れ」を判定する</li>
+        <li><b>答え合わせ</b>　前回予測（前の週に書いた予想）と、この1週間の騰落を比べて「当たり・外れ」を判定。一覧の「結果」の列</li>
         <li><b>比べる相手</b>　同じ期間の指数（日本株は日経平均・TOPIX、米国株はS&amp;P500）と比べて、銘柄固有の動きか市場全体の動きかを判断</li>
       </ul>
+
     </div>
   </section>
 
@@ -373,28 +381,28 @@
       <div class="tw">
         <table>
           <caption>担当銘柄の終値と次週予測</caption>
-          <thead><tr><th>学籍番号</th><th>銘柄</th><th>単位</th><th>12月7日</th><th>騰落率</th><th>次週予測</th></tr></thead>
+          <thead><tr><th>学籍番号</th><th>銘柄</th><th>単位</th><th>12月7日</th><th>12月14日</th><th>騰落率</th><th>前回予測</th><th>結果</th><th>次週予測</th></tr></thead>
           <tbody>
-            <tr><td>21IM0037</td><td class="l">6501 日立製作所</td><td class="u">円</td><td>—</td><td>—</td><td>—</td></tr>
-            <tr><td>22IM0057</td><td class="l">7203 トヨタ自動車</td><td class="u">円</td><td>3,484</td><td>—</td><td>下がる</td></tr>
-            <tr><td>22IM0137</td><td class="l">NVDA エヌビディア</td><td class="u">ドル</td><td>—</td><td>—</td><td>—</td></tr>
-            <tr><td>22IM0160</td><td class="l">7751 キヤノン</td><td class="u">円</td><td>—</td><td>—</td><td>—</td></tr>
-            <tr><td>23IM0167</td><td class="l">AAPL アップル</td><td class="u">ドル</td><td>—</td><td>—</td><td>—</td></tr>
-            <tr><td>24IM0012</td><td class="l">7974 任天堂</td><td class="u">円</td><td>8,489</td><td>—</td><td>上がる</td></tr>
-            <tr><td>24IM0020</td><td class="l">GOOGL アルファベット（Google）</td><td class="u">ドル</td><td>—</td><td>—</td><td>—</td></tr>
-            <tr><td>24IM0029</td><td class="l">9432 NTT</td><td class="u">円</td><td>—</td><td>—</td><td>—</td></tr>
-            <tr><td>24IM0042</td><td class="l">AMZN アマゾン・ドット・コム</td><td class="u">ドル</td><td>—</td><td>—</td><td>—</td></tr>
-            <tr><td>24IM0047</td><td class="l">9433 KDDI</td><td class="u">円</td><td>—</td><td>—</td><td>—</td></tr>
-            <tr><td>24IM0052</td><td class="l">META メタ・プラットフォームズ</td><td class="u">ドル</td><td>—</td><td>—</td><td>—</td></tr>
-            <tr><td>24IM0070</td><td class="l">9984 ソフトバンクグループ</td><td class="u">円</td><td>—</td><td>—</td><td>—</td></tr>
-            <tr><td>24IM0077</td><td class="l">TSLA テスラ</td><td class="u">ドル</td><td>368.12</td><td>—</td><td>下がる</td></tr>
-            <tr><td>24IM0083</td><td class="l">MSFT マイクロソフト</td><td class="u">ドル</td><td>—</td><td>—</td><td>—</td></tr>
-            <tr><td>24IM0093</td><td class="l">NFLX ネットフリックス</td><td class="u">ドル</td><td>—</td><td>—</td><td>—</td></tr>
-            <tr><td>24IM0102</td><td class="l">6752 パナソニック ホールディングス</td><td class="u">円</td><td>—</td><td>—</td><td>—</td></tr>
-            <tr><td>24IM0134</td><td class="l">AMD アドバンスト・マイクロ・デバイセズ（AMD）</td><td class="u">ドル</td><td>—</td><td>—</td><td>—</td></tr>
-            <tr><td>24IM0140</td><td class="l">7267 本田技研工業（ホンダ）</td><td class="u">円</td><td>—</td><td>—</td><td>—</td></tr>
-            <tr><td>24IM0146</td><td class="l">ORCL オラクル</td><td class="u">ドル</td><td>94.80</td><td>—</td><td>下がる</td></tr>
-            <tr><td>24IM0149</td><td class="l">6758 ソニーグループ</td><td class="u">円</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>21IM0037</td><td class="l">6501 日立製作所</td><td class="u">円</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>22IM0057</td><td class="l">7203 トヨタ自動車</td><td class="u">円</td><td>3,484</td><td>3,450</td><td>−1.0%</td><td>下がる</td><td>当たり</td><td>上がる</td></tr>
+            <tr><td>22IM0137</td><td class="l">NVDA エヌビディア</td><td class="u">ドル</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>22IM0160</td><td class="l">7751 キヤノン</td><td class="u">円</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>23IM0167</td><td class="l">AAPL アップル</td><td class="u">ドル</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>24IM0012</td><td class="l">7974 任天堂</td><td class="u">円</td><td>8,489</td><td>—</td><td>—</td><td>上がる</td><td>—</td><td>—</td></tr>
+            <tr><td>24IM0020</td><td class="l">GOOGL アルファベット（Google）</td><td class="u">ドル</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>24IM0029</td><td class="l">9432 NTT</td><td class="u">円</td><td>173</td><td>177</td><td>＋2.3%</td><td>上がる</td><td>当たり</td><td>上がる</td></tr>
+            <tr><td>24IM0042</td><td class="l">AMZN アマゾン・ドット・コム</td><td class="u">ドル</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>24IM0047</td><td class="l">9433 KDDI</td><td class="u">円</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>24IM0052</td><td class="l">META メタ・プラットフォームズ</td><td class="u">ドル</td><td>—</td><td>659.14</td><td>—</td><td>—</td><td>—</td><td>上がる</td></tr>
+            <tr><td>24IM0070</td><td class="l">9984 ソフトバンクグループ</td><td class="u">円</td><td>—</td><td>3,512</td><td>—</td><td>—</td><td>—</td><td>下がる</td></tr>
+            <tr><td>24IM0077</td><td class="l">TSLA テスラ</td><td class="u">ドル</td><td>368.12</td><td>362.57</td><td>−1.5%</td><td>下がる</td><td>当たり</td><td>上がる</td></tr>
+            <tr><td>24IM0083</td><td class="l">MSFT マイクロソフト</td><td class="u">ドル</td><td>458.57</td><td>—</td><td>—</td><td>下がる</td><td>—</td><td>—</td></tr>
+            <tr><td>24IM0093</td><td class="l">NFLX ネットフリックス</td><td class="u">ドル</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>24IM0102</td><td class="l">6752 パナソニック ホールディングス</td><td class="u">円</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>24IM0134</td><td class="l">AMD アドバンスト・マイクロ・デバイセズ（AMD）</td><td class="u">ドル</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>24IM0140</td><td class="l">7267 本田技研工業（ホンダ）</td><td class="u">円</td><td>1,875</td><td>—</td><td>—</td><td>下がる</td><td>—</td><td>—</td></tr>
+            <tr><td>24IM0146</td><td class="l">ORCL オラクル</td><td class="u">ドル</td><td>94.80</td><td>—</td><td>—</td><td>下がる</td><td>—</td><td>—</td></tr>
+            <tr><td>24IM0149</td><td class="l">6758 ソニーグループ</td><td class="u">円</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
           </tbody>
         </table>
       </div>
@@ -408,7 +416,7 @@
     <div>
       <h2>出典</h2>
       <ul class="src">
-        <li>イノプロ3D_テスト集約の毎週の回答タブ（「127 株価推移」など。担当銘柄は「学生名簿(後期）」）（Google フォームの回答）　2026年12月9日取得</li>
+        <li>イノプロ3D_テスト集約の毎週の回答タブ（「127 株価推移」など。担当銘柄は「学生名簿(後期）」）（Google フォームの回答）　2026年12月16日取得</li>
         
         <li>担当銘柄の割り振りは授業で配布した担当企業一覧。氏名は掲載しない</li>
       </ul>
@@ -574,6 +582,15 @@ var LC=(function(){
 
   return {lines:lines,bars:bars,hbars:hbars,fmt:fmt,legend:legend};
 })();
+
+LC.hbars("#c-chg",{
+  w:640,h:160,pad:{l:200,r:70,t:24},alt:"担当銘柄の株価騰落率",max:640,bh:16,
+  x:{min:-5,max:5,ticks:[-5,0,5]},
+  digits:1,unit:"%",
+  valueFmt:function(v){ return (v>0?"＋":"")+LC.fmt(v,1)+"%"; },
+  data:[["9432 NTT",2.31,"var(--s1)"],["7203 トヨタ自動車",-0.98,"var(--s2)"],["TSLA テスラ",-1.51,"var(--s2)"]]
+});
+LC.legend("#lg-chg",[{name:"予測 上がる",color:"var(--s1)",square:true},{name:"予測 下がる",color:"var(--s2)",square:true},{name:"予測なし",color:"var(--s4)",square:true},{name:"指数",color:"var(--muted)",square:true}]);
 
 </script>
 </body>
