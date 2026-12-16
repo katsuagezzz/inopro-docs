@@ -327,6 +327,19 @@
   .prompt::after{content:"クリックでコピー"; position:absolute; top:8px; right:10px; font-size:10px; color:var(--muted);}
   .prompt.copied::after{content:"コピーしました"; color:var(--s3);}
   ol.steps{list-style:none; padding:0; margin:0 0 18px;}
+  /* plan:css */
+  .plan{margin:0 0 30px;}
+  .plan h2{font-size:15px; margin:0 0 8px;}
+  .plan table{font-size:12.5px; min-width:640px;}
+  .plan th{text-align:left;}
+  .plan td{text-align:left; font-family:var(--sans); vertical-align:top; white-space:normal;}
+  .plan td.r{font-family:var(--mono); font-weight:700; white-space:nowrap;}
+  .plan td.d{white-space:nowrap;}
+  .plan td .w{display:block; font-size:11px; color:var(--muted); margin-top:2px;}
+  .plan tr.cur td{background:var(--fill-in);}
+  .plan tr.cur td.r{color:var(--pop);}
+  .plan tr.cur td.r::after{content:" ← 今回"; font-size:10.5px;}
+  /* plan:css-end */
 </style>
 </head>
 <body>
@@ -344,6 +357,32 @@
       <div><dt>提出</dt><dd>自分のメディアと、3銘柄の指標表</dd></div>
     </dl>
   </header>
+
+  <!-- plan:start -->
+  <div class="plan" id="plan" role="region" aria-label="後期の計画表">
+    <h2>後期の計画表</h2>
+    <div class="tw">
+      <table>
+        <thead><tr><th>回</th><th>日程</th><th>① 経済・株式用語</th><th>② 地政学</th><th>③ AIアプリ生成</th></tr></thead>
+        <tbody>
+          <tr class="cur"><td class="r"><a href="a01-3nen-1130.html">第1回</a></td><td class="d">11/30（月）</td><td>指標：ROE、PER、PBR、株の利回り（配当・益回り）<span class="w">田村</span></td><td><span class="w">廻</span></td><td>マッシュアップメディア<span class="w">秋山</span></td></tr>
+          <tr><td class="r"><a href="a02-1207.html">第2回</a></td><td class="d">12/7（月）</td><td>手法①テクニカル：うねり、移動平均、MACD<span class="w">廻</span></td><td>マスク帝国の統合と日本<span class="w">田村</span></td><td>株価ダッシュボード<span class="w">秋山</span></td></tr>
+          <tr><td class="r"><a href="a03-1214.html">第3回</a></td><td class="d">12/14（月）</td><td>手法②ファンダメンタル：MOAT、ネットキャッシュ比率、投資家の流派（バフェット、清原、シケモク）、AIによる銘柄選定<span class="w">田村</span></td><td>AnthropicとOpenAIの比較<span class="w">廻</span></td><td>割安株スクリーナー<span class="w">秋山</span></td></tr>
+          <tr><td class="r"><a href="a04-1221.html">第4回</a></td><td class="d">12/21（月）</td><td>手法③：カラ売り、オプション（コール・プット）<span class="w">田村</span></td><td>M&amp;Aの現状：特にロールアップ<span class="w">廻</span></td><td>損益シミュレーター<span class="w">秋山</span></td></tr>
+          <tr><td class="r">第5回</td><td class="d">12/26（土）</td><td>公開情報：決算期、財務諸表、適時開示、官報<span class="w">田村</span></td><td>未定<span class="w">廻</span></td><td>開示ウォッチャー<span class="w">秋山</span></td></tr>
+          <tr><td class="r">第6回</td><td class="d">1/18（月）</td><td>相場：業種、セクターローテーション、アノマリー（例：1月効果、節分天井・彼岸底、Sell in May）<span class="w">田村</span></td><td>未定<span class="w">廻</span></td><td>セクターダッシュボード＋アノマリー検証（例：月別・曜日別の平均騰落率）<span class="w">秋山</span></td></tr>
+          <tr><td class="r">第7回</td><td class="d">1/25（月）</td><td>まとめ：①〜⑥の総まとめ<span class="w">田村</span></td><td>未定<span class="w">廻</span></td><td>統合AIワークフロー<span class="w">秋山</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- plan:end -->
+
+  
+
+  
+
+  
 
   <!-- ============ 0 この授業 ============ -->
   <section>
