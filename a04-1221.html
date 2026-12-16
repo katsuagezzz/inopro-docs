@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="第4回（2026年12月21日）。経済・株式用語：カラ売り・オプション（コール・プット）。地政学：M&amp;Aの現状とロールアップ。AIアプリ生成：損益シミュレーター。提出と復習クイズの出題範囲。">
+<meta name="description" content="Day12（2026年12月21日）。経済・株式用語：カラ売り・オプション（コール・プット）。地政学：M&amp;Aの現状とロールアップ。AIアプリ生成：損益シミュレーター。提出と復習クイズの出題範囲。">
 <title>カラ売りとオプション、M&amp;Aのロールアップ、損益シミュレーター</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
@@ -467,7 +467,7 @@
   .wk .note{margin-bottom:12px;}
   @media (max-width:640px){ .work{padding:14px 12px 4px;} .wk{padding:10px 10px 2px;} }
 
-  /* ===== 第4回：損益の色・損益シミュレーター ===== */
+  /* ===== Day12：損益の色・損益シミュレーター ===== */
   td.pos{color:var(--s3); font-weight:700;} td.neg{color:var(--s2); font-weight:700;}
   .controls input[type=number], .controls select{font:inherit; font-family:var(--mono); font-size:13px; color:var(--ink); background:var(--surface); border:1px solid var(--ring); border-radius:8px; padding:4px 8px; min-height:32px;}
   .controls input[type=number]{width:96px;}
@@ -478,6 +478,8 @@
   #strat button[data-s="hedge"][aria-pressed="true"]{background:var(--s4); color:#141019;}
   #simTable td:first-child, #simTable th:first-child{text-align:left; font-family:var(--sans);}
   #simTable tr.now td{background:var(--fill-in);}
+  .emb{border:1px solid var(--ring); border-radius:14px; overflow:hidden; margin:0 0 6px; background:var(--surface);}
+  .emb iframe{display:block; width:100%; height:1200px; border:0;}
   .prompt{padding-top:26px;}
   @media (max-width:640px){ .seg{flex-wrap:wrap; border-radius:14px;} .controls input[type=range]{width:120px;} }
   /* plan:css */
@@ -501,11 +503,11 @@
 
   <!-- ============ header ============ -->
   <header>
-    <div class="eyebrow">第4回　2026年12月21日（月）　90分</div>
+    <div class="eyebrow">Day12　2026年12月21日（月）　90分</div>
     <h1>下がっても稼ぐ？ カラ売りとオプション、M&amp;Aのロールアップ、<em>損益シミュレーター</em></h1>
     <dl class="facts">
-      <div><dt>経済・株式用語（田村）</dt><dd>手法③　カラ売り・オプション（コール・プット）　「上がる」「下がる」のどちらにも賭けられる仕組みと、損の上限</dd></div>
-      <div><dt>地政学（廻）</dt><dd>M&amp;Aの現状　特にロールアップ（同業の小さな会社を次々に買ってまとめる戦略）</dd></div>
+      <div><dt>経済・株式用語（田村）</dt><dd>株の取引手法入門　現物・信用買い・空売り・オプション・先物・CFDを「方向・最大損失・期限」で比べる</dd></div>
+      <div><dt>地政学（廻）</dt><dd>そもそもM&amp;Aとは？ロールアップとは？　なぜ会社を買うのか、ロールアップでなぜもうかるのか、実例と落とし穴</dd></div>
       <div><dt>AIアプリ生成（秋山）</dt><dd>損益シミュレーター　株価が動いたとき、戦略ごとにいくら得・損するかを図にする</dd></div>
       <div><dt>使う数字</dt><dd>担当銘柄の株価。例は任天堂の12月8日の終値（8,401円）を丸めた8,400円。オプションの値段（プレミアム）は説明用の仮の数字</dd></div>
       <div><dt>提出</dt><dd>自分のシミュレーターと、担当銘柄で4つの戦略の損益を比べた表</dd></div>
@@ -517,15 +519,15 @@
     <h2>後期の計画表</h2>
     <div class="tw">
       <table>
-        <thead><tr><th>回</th><th>日程</th><th>① 経済・株式用語</th><th>② 地政学</th><th>③ AIアプリ生成</th></tr></thead>
+        <thead><tr><th>Day</th><th>日程</th><th>① 経済・株式用語</th><th>② 地政学</th><th>③ AIアプリ生成</th></tr></thead>
         <tbody>
-          <tr><td class="r"><a href="a01-3nen-1130.html">第1回</a></td><td class="d">11/30（月）</td><td>指標：ROE、PER、PBR、株の利回り（配当・益回り）<span class="w">田村</span></td><td><span class="w">廻</span></td><td>マッシュアップメディア<span class="w">秋山</span></td></tr>
-          <tr><td class="r"><a href="a02-1207.html">第2回</a></td><td class="d">12/7（月）</td><td>手法①テクニカル：うねり、移動平均、MACD<span class="w">廻</span></td><td>マスク帝国の統合と日本<span class="w">田村</span></td><td>株価ダッシュボード<span class="w">秋山</span></td></tr>
-          <tr><td class="r"><a href="a03-1214.html">第3回</a></td><td class="d">12/14（月）</td><td>手法②ファンダメンタル：MOAT、ネットキャッシュ比率、投資家の流派（バフェット、清原、シケモク）、AIによる銘柄選定<span class="w">田村</span></td><td>AnthropicとOpenAIの比較<span class="w">廻</span></td><td>割安株スクリーナー<span class="w">秋山</span></td></tr>
-          <tr class="cur"><td class="r"><a href="a04-1221.html">第4回</a></td><td class="d">12/21（月）</td><td>手法③：カラ売り、オプション（コール・プット）<span class="w">田村</span></td><td>M&amp;Aの現状：特にロールアップ<span class="w">廻</span></td><td>損益シミュレーター<span class="w">秋山</span></td></tr>
-          <tr><td class="r">第5回</td><td class="d">12/26（土）</td><td>公開情報：決算期、財務諸表、適時開示、官報<span class="w">田村</span></td><td>未定<span class="w">廻</span></td><td>開示ウォッチャー<span class="w">秋山</span></td></tr>
-          <tr><td class="r">第6回</td><td class="d">1/18（月）</td><td>相場：業種、セクターローテーション、アノマリー（例：1月効果、節分天井・彼岸底、Sell in May）<span class="w">田村</span></td><td>未定<span class="w">廻</span></td><td>セクターダッシュボード＋アノマリー検証（例：月別・曜日別の平均騰落率）<span class="w">秋山</span></td></tr>
-          <tr><td class="r">第7回</td><td class="d">1/25（月）</td><td>まとめ：①〜⑥の総まとめ<span class="w">田村</span></td><td>未定<span class="w">廻</span></td><td>統合AIワークフロー<span class="w">秋山</span></td></tr>
+          <tr><td class="r"><a href="a01-3nen-1130.html">Day8</a></td><td class="d">11/30（月）</td><td>指標：ROE、PER、PBR、株の利回り（配当・益回り）<span class="w">田村</span></td><td><span class="w">廻</span></td><td>マッシュアップメディア<span class="w">秋山</span></td></tr>
+          <tr><td class="r"><a href="a02-1207.html">Day10</a></td><td class="d">12/7（月）</td><td>手法①テクニカル：うねり、移動平均、MACD<span class="w">廻</span></td><td>マスク帝国の統合と日本<span class="w">田村</span></td><td>株価ダッシュボード<span class="w">秋山</span></td></tr>
+          <tr><td class="r"><a href="a03-1214.html">Day11</a></td><td class="d">12/14（月）</td><td>手法②ファンダメンタル：MOAT、ネットキャッシュ比率、投資家の流派（バフェット、清原、シケモク）、AIによる銘柄選定<span class="w">田村</span></td><td>AnthropicとOpenAIの比較<span class="w">廻</span></td><td>割安株スクリーナー<span class="w">秋山</span></td></tr>
+          <tr class="cur"><td class="r"><a href="a04-1221.html">Day12</a></td><td class="d">12/21（月）</td><td>手法③：カラ売り、オプション（コール・プット）<span class="w">田村</span></td><td>M&amp;Aの現状：特にロールアップ<span class="w">廻</span></td><td>損益シミュレーター<span class="w">秋山</span></td></tr>
+          <tr><td class="r">Day13</td><td class="d">12/26（土）</td><td>公開情報：決算期、財務諸表、適時開示、官報<span class="w">田村</span></td><td>未定<span class="w">廻</span></td><td>開示ウォッチャー<span class="w">秋山</span></td></tr>
+          <tr><td class="r">Day14</td><td class="d">1/18（月）</td><td>相場：業種、セクターローテーション、アノマリー（例：1月効果、節分天井・彼岸底、Sell in May）<span class="w">田村</span></td><td>未定<span class="w">廻</span></td><td>セクターダッシュボード＋アノマリー検証（例：月別・曜日別の平均騰落率）<span class="w">秋山</span></td></tr>
+          <tr><td class="r">Day15</td><td class="d">1/25（月）</td><td>まとめ：①〜⑥の総まとめ<span class="w">田村</span></td><td>未定<span class="w">廻</span></td><td>統合AIワークフロー<span class="w">秋山</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -538,96 +540,17 @@
 
   
 
+  
+
+  
+
   <!-- ============ 1 カラ売り・オプション ============ -->
   <section id="short">
     <div class="num">1</div>
     <div>
-      <h2>カラ売りとオプション<span class="h2s">　-　経済・株式用語（田村）</span></h2>
-      <p class="sub">これまでは「株を買って、上がったら得をする」だけを考えてきた。今回は、株価が<b>下がると得をする</b>カラ売りと、少ないお金で「買う権利」「売る権利」を持つオプションを学ぶ。大事なのは、どれだけ儲かるかより<b>損がどこで止まるか</b>。</p>
-
-      <dl class="tiles">
-        <div class="tile t1"><dt>① カラ売り</dt><dd>借りて売る<span class="u">下がると得</span></dd></div>
-        <div class="tile t2"><dt>② コール</dt><dd>買う権利<span class="u">上がると得</span></dd></div>
-        <div class="tile t3"><dt>③ プット</dt><dd>売る権利<span class="u">下がると得</span></dd></div>
-        <div class="tile"><dt>④ 損益図</dt><dd>損の上限<span class="u">を必ず見る</span></dd></div>
-      </dl>
-
-      <h3>4つの戦略を並べる</h3>
-      <div class="tw">
-        <table class="txt wrap">
-          <caption>「上がる」に賭ける・「下がる」に賭ける</caption>
-          <thead><tr><th>戦略</th><th>得をするとき</th><th>最大の利益</th><th>最大の損</th><th>最初に払うお金</th></tr></thead>
-          <tbody>
-            <tr><td>現物買い</td><td class="l">株価が上がる</td><td class="l">上限なし</td><td class="l">買った金額（株価が0円）</td><td class="l">株価 × 株数</td></tr>
-            <tr><td>カラ売り</td><td class="l">株価が下がる</td><td class="l">売った金額（株価が0円）</td><td class="l"><b>上限なし</b>（株価はどこまでも上がりうる）</td><td class="l">保証金（売る金額の30%以上）</td></tr>
-            <tr><td>コールを買う</td><td class="l">株価が<b>行使価格＋プレミアム</b>より上がる</td><td class="l">上限なし</td><td class="l">払ったプレミアムだけ</td><td class="l">プレミアム × 株数</td></tr>
-            <tr><td>プットを買う</td><td class="l">株価が<b>行使価格−プレミアム</b>より下がる</td><td class="l">行使価格−プレミアム（株価が0円）</td><td class="l">払ったプレミアムだけ</td><td class="l">プレミアム × 株数</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note"><b>Day10（2年）の続き</b>　PayPayポイント運用の「チャレンジ」で見たコール・プットと、10万円＋借金40万円のレバレッジの例（<a href="a02-1207.html#point">第2回 節1</a>）を思い出す。カラ売りはレバレッジと同じく<b>借りて</b>行うので、損が手持ちを超えることがある。オプションを<b>買う</b>側は、損が払ったお金で止まる。</p>
-
-      <h3>カラ売り　株を借りて売り、あとで買い戻して返す</h3>
-      <div class="bm">
-        <div class="col"><div class="hd">① 借りる</div><div class="bx in"><b>証券会社から株を借りる</b><small>信用取引の口座が必要。保証金を預ける</small></div></div>
-        <div class="ar">→</div>
-        <div class="col"><div class="hd">② 今売る</div><div class="bx me"><b>8,400円で100株売る</b><small>84万円が入る（まだ自分のお金ではない）</small></div></div>
-        <div class="ar">→</div>
-        <div class="col"><div class="hd">③ 買い戻して返す</div><div class="bx out"><b>下がっていたら得</b><small>7,500円で買い戻せば9万円の得</small></div></div>
-      </div>
-      <div class="tw">
-        <table>
-          <caption>任天堂を8,400円で100株カラ売りした場合（手数料・貸株料を除く）</caption>
-          <thead><tr><th>買い戻す株価</th><th>損益</th><th>手持ち（保証金30万円）に対して</th></tr></thead>
-          <tbody>
-            <tr><td>6,300円（−25%）</td><td class="pos">＋210,000円</td><td>＋70%</td></tr>
-            <tr><td>7,500円（−11%）</td><td class="pos">＋90,000円</td><td>＋30%</td></tr>
-            <tr><td>8,400円（±0）</td><td>0円</td><td>0%</td></tr>
-            <tr><td>10,500円（＋25%）</td><td class="neg">−210,000円</td><td>−70%</td></tr>
-            <tr><td>12,000円（＋43%）</td><td class="neg">−360,000円</td><td class="neg"><b>−120%（保証金を超える）</b></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <ul>
-        <li><b>損に上限がない</b>　買った株は0円より下がらないが、株価の上限はない。上がり続けると損も増え続ける</li>
-        <li><b>借りる費用がかかる</b>　借りている間、貸株料（年1%前後）を払う。借りたい人が多いと、さらに逆日歩（ぎゃくひぶ）という追加の費用がかかる</li>
-        <li><b>追証（おいしょう）とロスカット</b>　株価が上がって保証金が足りなくなると、追加のお金を求められる。入れられないと、証券会社が強制的に買い戻す</li>
-        <li><b>期限がある</b>　制度信用取引のカラ売りは、原則6か月以内に買い戻す</li>
-        <li><b>何のために使われるか</b>　割高な株を見つけて利益を狙う、持っている株の値下がりに備える（つなぎ売り）、粉飾や不正を調べて公表する「カラ売り屋」もいる</li>
-      </ul>
-
-      <h3>オプション　「決めた値段で売り買いする権利」を買う</h3>
-      <p>オプションは、満期の日に<b>決めた値段（行使価格）</b>で株を買う・売る<b>権利</b>。権利を買うために払うお金を<b>プレミアム</b>と呼ぶ。保険料のようなもので、得にならなければ権利を使わず、損はプレミアムだけで済む。</p>
-      <div class="cards">
-        <div class="cardx"><span class="tg" style="background:var(--s2)">コール</span><b>買う権利　上がると得</b>
-          <p>行使価格8,400円・プレミアム300円のコールを100株分買う（3万円）。満期に株価が9,500円なら、8,400円で買って9,500円で売れるので<br>（9,500 − 8,400 − 300）× 100 ＝ <b>＋80,000円</b>。<br>株価が8,000円なら権利を使わず、損は<b>−30,000円</b>で止まる。</p>
-          <p class="ground">損益分岐点：8,400 ＋ 300 ＝ <b>8,700円</b></p></div>
-        <div class="cardx"><span class="tg" style="background:var(--s3)">プット</span><b>売る権利　下がると得</b>
-          <p>行使価格8,400円・プレミアム300円のプットを100株分買う（3万円）。満期に株価が7,000円なら、7,000円で買って8,400円で売れるので<br>（8,400 − 7,000 − 300）× 100 ＝ <b>＋110,000円</b>。<br>株価が9,000円なら権利を使わず、損は<b>−30,000円</b>で止まる。</p>
-          <p class="ground">損益分岐点：8,400 − 300 ＝ <b>8,100円</b></p></div>
-      </div>
-      <div class="tw">
-        <table>
-          <caption>株価が8,400円 → 9,500円（＋13%）になったとき、使ったお金に対する損益</caption>
-          <thead><tr><th>戦略</th><th>使ったお金</th><th>損益</th><th>使ったお金に対して</th></tr></thead>
-          <tbody>
-            <tr><td class="l">現物を100株買う</td><td>840,000円</td><td class="pos">＋110,000円</td><td>＋13%</td></tr>
-            <tr><td class="l">コールを100株分買う</td><td>30,000円</td><td class="pos">＋80,000円</td><td class="pos"><b>＋267%</b></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>少ないお金で大きく動くのがオプションの<b>レバレッジ</b>。ただし株価が8,700円に届かなければ、コールは何もしなくても<b>3万円がまるごと</b>なくなる。現物なら株価が少し下がっても株は残る。</p>
-      <ul>
-        <li><b>保険としてのプット</b>　現物を持ったまま、プットを買っておく。株価が急に下がっても、行使価格より下の損はプットの利益で埋まる（節3の「現物＋プット」）</li>
-        <li><b>売る側は危ない</b>　オプションを<b>売る</b>人は、最初にプレミアムをもらうが、損に上限がないことがある。この授業では「買う」側だけを扱う</li>
-        <li><b>日本と米国</b>　日本では日経平均株価のオプション（日経225オプション）が中心で、個別株のオプションはあまり取引されていない。米国では個別株のオプションも盛んに取引される</li>
-      </ul>
-
-      <h3>確認クイズ（自習用）</h3>
-      <details><summary>Q1　カラ売りの最大の損に上限がないのはなぜ？</summary><p>株価は0円より下がらないが、上がる上限はない。カラ売りは株価が上がるほど買い戻す値段が高くなるので、損も限りなく大きくなりうる</p></details>
-      <details><summary>Q2　行使価格5,000円・プレミアム200円のコールの損益分岐点は？</summary><p>5,200円。5,000 ＋ 200。満期の株価がこれより上なら得、下なら損（最大でプレミアムの200円×株数）</p></details>
-      <details><summary>Q3　行使価格5,000円・プレミアム200円のプットを100株分買い、満期の株価が4,000円だった。損益は？</summary><p>＋80,000円。（5,000 − 4,000 − 200）× 100</p></details>
-      <details><summary>Q4　現物株を持っている人が、プットを買うのは何のため？</summary><p>値下がりへの保険。株価が行使価格より下がっても、プットの利益で損が埋まる。代わりにプレミアム（保険料）を払う</p></details>
+      <h2>株の取引手法入門<span class="h2s">　-　経済・株式用語（田村）</span></h2>
+      <div class="emb"><iframe src="a04-1221-s1.html" title="株の取引手法入門（田村）" loading="eager" scrolling="no"></iframe></div>
+      <p class="cap"><a href="a04-1221-s1.html" target="_blank" rel="noopener">このパートを別のページで開く</a></p>
 
       <div class="work" id="work">
         <div class="work-hd"><span class="work-tag">ワーク</span><h4>担当銘柄でクロス取引とオプションを考える</h4></div>
@@ -658,104 +581,9 @@
   <section id="ma">
     <div class="num">2</div>
     <div>
-      <h2>M&amp;Aの現状とロールアップ<span class="h2s">　-　地政学（廻）</span></h2>
-      <p class="sub">M&amp;A（エム・アンド・エー）は、会社を買うこと（Acquisition）と、会社どうしが一緒になること（Merger）。2026年は世界でも日本でも、M&amp;Aが過去最高に近い水準で続いている。その中で、<b>同業の小さな会社を次々に買ってまとめる「ロールアップ」</b>が広がっている。</p>
-
-      <dl class="tiles">
-        <div class="tile t1"><dt>世界の買収額 2026年（見込み）</dt><dd>5.6<span class="u">兆ドル（Bain、12/14）</span></dd></div>
-        <div class="tile t2"><dt>日本企業が関わるM&amp;A 1〜9月</dt><dd>3,883<span class="u">件　3年連続で最多</span></dd></div>
-        <div class="tile t3"><dt>日本 2025年（通年）</dt><dd>35.7<span class="u">兆円　過去最高</span></dd></div>
-        <div class="tile"><dt>1兆円超（100億ドル超）の大型案件 1〜8月</dt><dd>37<span class="u">件（2021年の32件を超えた）</span></dd></div>
-      </dl>
-
-      <h3>まず言葉をそろえる</h3>
-      <div class="tw">
-        <table class="txt wrap">
-          <caption>M&amp;Aの基本用語</caption>
-          <thead><tr><th>用語</th><th>意味</th></tr></thead>
-          <tbody>
-            <tr><td>TOB（株式公開買付け）</td><td class="l">「この値段で、この期間に買います」と公表して、市場の外で株主から株を買い集める方法。ふつうは今の株価より高い値段（プレミアム）をつける</td></tr>
-            <tr><td>友好的・同意なき買収</td><td class="l">買われる会社の経営陣が賛成していれば友好的。反対や未合意のまま進めるのが同意なき買収（敵対的買収）</td></tr>
-            <tr><td>PEファンド</td><td class="l">投資家から集めたお金で会社を買い、価値を上げてから売って利益を出すファンド（プライベート・エクイティ）</td></tr>
-            <tr><td>MBO・非公開化</td><td class="l">経営陣やファンドが株を買い集めて上場をやめること。株主の目を気にせず、思い切った改革ができる</td></tr>
-            <tr><td>PMI</td><td class="l">買った後の統合作業（システム・人事・取引先をまとめる）。M&amp;Aの成否はここで決まると言われる</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>2026年の日本のM&amp;A　何が起きているか</h3>
-      <ul>
-        <li><b>件数は増え続けている</b>　日本企業が関わるM&amp;Aは2026年1〜9月に3,883件で、前年同期より5%多く、3年連続で最多（レコフデータ）。後継者がいない中小企業の事業承継と、業界再編が件数を押し上げている</li>
-        <li><b>ルールが変わった</b>　2026年5月に施行された改正金融商品取引法で、株を30%超まで買う場合は原則TOBが必要になった（これまでは3分の1超）。市場で少しずつ買い集める方法にも適用される</li>
-        <li><b>同意なき買収が「ふつう」に</b>　2023年に経済産業省が企業買収の指針を出してから、上場企業による同意なきTOBが増えた。ニデックによる工作機械メーカーへのTOBのように、成立した例も撤回した例もある</li>
-        <li><b>12月も続く</b>　TISがインテリジェントウェイブを約465億円でTOB（12月16日〜2月2日）、インフロニア傘下の前田道路が東宝系のスバル興業を約477億円でTOB。親子上場の解消やグループ再編のTOBが多い</li>
-        <li><b>外国からの買収も増えた</b>　1〜9月の外国企業による日本企業の買収額は、すでに前年1年分を超えた（日本経済新聞）</li>
-      </ul>
-
-      <h3>ロールアップ　小さな会社を「まとめる」と価値が上がる</h3>
-      <p>ロールアップは、ばらばらの小さな会社が多い業界で、<b>同業の会社を次々に買って1つにまとめる</b>戦略。中心になる会社（プラットフォーム）を決め、仕入れ・システム・人材・営業をまとめて、規模の利益を出す。日本では、後継者がいない中小企業の受け皿として広がっている。</p>
-      <div class="bm">
-        <div class="col"><div class="hd">買う</div><div class="bx in"><b>小さな同業10社</b><small>後継者がいない・規模が小さい。安い値段で買える</small></div></div>
-        <div class="ar">→</div>
-        <div class="col"><div class="hd">まとめる</div><div class="bx me"><b>プラットフォーム会社</b><small>仕入れ・システム・人材を共通にし、利益率を上げる</small></div></div>
-        <div class="ar">→</div>
-        <div class="col"><div class="hd">評価が上がる</div><div class="bx out"><b>大きな1社として上場・売却</b><small>大きな会社ほど高い倍率で評価される</small></div></div>
-      </div>
-      <h4>なぜ儲かるのか　「倍率」の差（マルチプル・アービトラージ）</h4>
-      <div class="formula">買う：営業利益1億円の会社 × 10社 × 利益の5倍 ＝ 50億円
-まとめた会社：営業利益10億円 × 利益の10倍 ＝ 100億円
-差：100億円 − 50億円 ＝ 50億円</div>
-      <p>同じ利益でも、小さな会社は「つぶれやすい・買い手が少ない」ので安く、大きな会社は「安定している・買いたい人が多い」ので高く評価される。この<b>倍率の差</b>と、まとめたことによる利益率の改善（シナジー）が、ロールアップの利益の源。第1回で学んだPERも、こうした「倍率」の一つ。</p>
-
-      <h4>ロールアップの例</h4>
-      <div class="cards">
-        <div class="cardx"><span class="tg" style="background:var(--s1)">日本　調剤薬局</span><b>アインHD（9627）</b>
-          <p>調剤薬局は小さな会社が多い業界。アインHDは2025年に「さくら薬局」を運営するクラフトを1,000億円超で買収した（同業どうしで売上1,000億円超の調剤薬局の買収は初めてとみられる）。報道によると、2026年4月期は売上高が約4割増えた。業界2位の日本調剤はファンドの傘下に入り、非公開化に進んだ。</p>
-          <p class="ground">背景：薬の値段（報酬）の改定と、ドラッグストアとの競争</p></div>
-        <div class="cardx"><span class="tg" style="background:var(--s2)">海外　ソフトウェア</span><b>コンステレーション・ソフトウェア（カナダ）</b>
-          <p>病院・自治体・ゴルフ場など、特定の業界向けの小さなソフトウェア会社を何百社も買い続けてきた代表的な「連続買収企業」。買った会社は売らずに長く持ち、利益を次の買収に回す。</p>
-          <p class="ground">ポイント：小さな会社でも、乗り換えコスト（MOAT）が高いソフトなら利益が長続きする</p></div>
-        <div class="cardx"><span class="tg" style="background:var(--s3)">米国　医療</span><b>PEファンドによる医療のロールアップ</b>
-          <p>動物病院・歯科・麻酔科などで、ファンドが地域の医院を次々に買ってまとめた。米連邦取引委員会（FTC）は2023年、麻酔科医のグループを買い集めて価格を上げたとしてファンドと会社を訴え、2024年には司法省と一緒に「連続買収」について意見を集めた。</p>
-          <p class="ground">ポイント：まとめすぎると、患者や客が払う値段が上がるという批判がある</p></div>
-      </div>
-
-      <h3>ロールアップのリスク</h3>
-      <ul>
-        <li><b>借金で買う</b>　多くは借金で買収する。金利が上がる、業績が落ちると、返済が重くなる</li>
-        <li><b>まとめる（PMI）の失敗</b>　システムや給与制度、会社の文化をまとめられないと、人が辞め、利益率が上がらない</li>
-        <li><b>買う値段が上がる</b>　同じ戦略の買い手が増えると、小さな会社も高く売れるようになり、「倍率の差」が消える</li>
-        <li><b>倍率の逆回転</b>　成長が止まると、市場の評価（倍率）が下がり、まとめた会社の価値が一気に下がる</li>
-        <li><b>独占禁止法</b>　1つの地域や業界でシェアが大きくなりすぎると、当局に止められる</li>
-      </ul>
-
-      <h3>地政学とのつながり　国境をこえる買収</h3>
-      <ul>
-        <li><b>日本製鉄によるUSスチールの買収</b>　米政府の安全保障上の審査を経て2025年に完了。米政府が重要な決定に拒否権を持つ「黄金株」を条件にした</li>
-        <li><b>セブン&amp;アイへの買収提案</b>　カナダのコンビニ大手クシュタールが2024年に提案し、2025年に撤回。日本の小売の大手が外国に買われうることが話題になった</li>
-        <li><b>経済安全保障</b>　半導体・通信・インフラなど大事な技術を持つ会社を外国企業が買うときは、日本でも米国でも国の事前審査がある。M&amp;Aは「会社の売り買い」だけでなく、国どうしの技術と安全の問題でもある</li>
-      </ul>
-
-      <h3>確認クイズ（自習用）</h3>
-      <details><summary>Q1　ロールアップとは、どんな戦略？</summary><p>ばらばらの小さな会社が多い業界で、同業の会社を次々に買って1つにまとめ、規模の利益を出す戦略</p></details>
-      <details><summary>Q2　営業利益2億円の会社を利益の4倍で5社買い、まとめた会社が利益の8倍で評価された。差はいくら？</summary><p>40億円。買った値段 ＝ 2億 × 4倍 × 5社 ＝ 40億円。まとめた会社の価値 ＝ 10億 × 8倍 ＝ 80億円。80 − 40 ＝ 40億円</p></details>
-      <details><summary>Q3　2026年5月から、TOBが必要になる株の割合は何%超になった？</summary><p>30%超（これまでは3分の1超）</p></details>
-      <details><summary>Q4　ロールアップが失敗する理由を2つ挙げると？</summary><p>借金の返済が重くなる、まとめる（PMI）作業の失敗、買う値段が上がって倍率の差が消える、成長が止まって評価が下がる、独占禁止法、など</p></details>
-
-      <div class="work" id="work2">
-        <div class="work-hd"><span class="work-tag">ワーク</span><h4>担当銘柄の業界のM&amp;Aとロールアップを調べる</h4></div>
-        <p class="work-lead">＜担当銘柄＞を自分の銘柄名に置き換えて、AIに聞く。買収の金額と日付は、会社の適時開示やニュースで1つ確かめる。</p>
-        <div class="wk">
-          <div class="wk-hd"><span class="wk-no">A</span><b>担当銘柄のM&amp;A</b></div>
-          <div class="formula prompt">＜担当銘柄＞が過去5年に行った主なM&amp;A（買収・売却・資本提携）を、日付・相手・金額・目的の表にして。それぞれの発表の後、株価はどう動いたかも書いて</div>
-          <p class="note">見るところ：日付と金額に出典があるか。買収の目的（規模・技術・地域・人材）が、節1のMOATのどの型を強めるものか。</p>
-        </div>
-        <div class="wk">
-          <div class="wk-hd"><span class="wk-no">B</span><b>業界のロールアップ</b></div>
-          <div class="formula prompt">＜担当銘柄＞が属する業界で、ロールアップ（同業の小さな会社を次々に買ってまとめる戦略）をしている会社やファンドはどこか。なぜその業界でロールアップが起きやすいのか（または起きにくいのか）、事業承継・規制・規模の利益の観点で説明して</div>
-          <p class="note">見るところ：業界に小さな会社が多いか（分散しているか）。ロールアップする側が上場企業かファンドか。独占禁止法や外国からの買収の審査に触れているか。</p>
-        </div>
-      </div>
+      <h2>そもそもM&amp;Aとは？ロールアップとは？<span class="h2s">　-　地政学（廻）</span></h2>
+      <div class="emb"><iframe src="a04-1221-s2.html" title="そもそもM&amp;Aとは？ロールアップとは？（廻）" loading="eager" scrolling="no"></iframe></div>
+      <p class="cap"><a href="a04-1221-s2.html" target="_blank" rel="noopener">このパートを別のページで開く</a></p>
     </div>
   </section>
 
@@ -857,11 +685,11 @@
       <ul>
         <li><b>カラ売り</b>　借りて売り、買い戻して返す仕組み。損に上限がない理由、保証金（30%以上）、貸株料・逆日歩、追証・ロスカット、期限（6か月）</li>
         <li><b>クロス取引</b>　現物買い＋信用売りで株価の損益を0にし、優待をもらう仕組み。権利付最終日、現渡し、制度信用と一般信用（逆日歩）、優待の価値とコストの比べ方</li>
+        <li><b>信用買い・先物・CFD</b>　信用買いのレバレッジ（約3.3倍）と追証、先物の限月、CFD。手法ごとの「方向・最大損失・期限」</li>
         <li><b>オプション</b>　コール（買う権利）とプット（売る権利）、行使価格・プレミアム・満期、損益分岐点（行使価格 ± プレミアム）、損益の計算、保険としてのプット、オプションのレバレッジ</li>
         <li><b>4つの戦略の比較</b>　得をするとき、最大の利益と最大の損</li>
-        <li><b>M&amp;Aの現状</b>　TOB・同意なき買収・PEファンド・MBO・PMIの意味、2026年の件数の動き、30%ルール</li>
-        <li><b>ロールアップ</b>　仕組み、倍率の差（マルチプル・アービトラージ）の計算、例（調剤薬局・ソフトウェア・医療）、リスク</li>
-        <li><b>国境をこえる買収</b>　日本製鉄とUSスチール、経済安全保障の審査</li>
+        <li><b>M&amp;Aとは</b>　なぜ会社を買うのか（時間を買う）、事業会社とPEファンド、TOB・友好的／敵対的・30%ルール・MBO・PMIの意味</li>
+        <li><b>ロールアップ</b>　仕組み、もうかる3つの理由（倍率の差の計算・コスト削減・事業承継）、起きやすい業種の条件、実例（アインHD・日本調剤・コンステレーション・ソフトウェア・米国のPEファンド）、落とし穴</li>
       </ul>
     </div>
   </section>
@@ -872,7 +700,8 @@
     <div>
       <h2>出典・参考</h2>
       <ul class="src">
-        <li>節1・節3：株価の例は任天堂の2026年12月8日の終値（Yahoo Finance、8,401円）を丸めた8,400円。オプションのプレミアム（300円）は説明用の仮の数字で、実際の値段ではない。信用取引の保証金（30%以上・30万円以上）と制度信用の期限（6か月）は、日本取引所グループの信用取引のルール</li>
+        <li>節1：田村「株の取引手法入門」（信用取引の保証金・期限、手数料・金利は証券会社と時期で異なる）。節2：廻「そもそもM&amp;Aとは？ロールアップとは？」。以下の節2の出典は、廻のパートの実例・数字の出どころ</li>
+        <li>節3：株価の例は任天堂の2026年12月8日の終値（Yahoo Finance、8,401円）を丸めた8,400円。オプションのプレミアム（300円）は説明用の仮の数字で、実際の値段ではない。信用取引の保証金（30%以上・30万円以上）と制度信用の期限（6か月）は、日本取引所グループの信用取引のルール</li>
         <li><a href="https://www.jpx.co.jp/equities/trading/margin/outline/index.html">日本取引所グループ：信用取引制度の概要</a>、<a href="https://www.jpx.co.jp/derivatives/products/domestic/225options/index.html">日経225オプション</a></li>
         <li><a href="https://www.bain.com/about/media-center/press-releases/2026/global-ma-on-track-for-$5.6-trillion-in-2026-as-first-wave-of-ai-deals-arrives-bain-company">Bain &amp; Company：Global M&amp;A on track for $5.6 trillion in 2026（2026/12/14）</a></li>
         <li><a href="https://www.nikkei.com/article/DGXZQOUB040TQ0U6A001C2000000/">日本経済新聞：日本企業M&amp;A、1〜9月は過去最多　外資による買収額はや前年超え</a></li>
@@ -886,13 +715,13 @@
         <li>米国の医療のロールアップ：米連邦取引委員会（FTC）による U.S. Anesthesia Partners と Welsh Carson への提訴（2023年9月）、FTC・司法省による連続買収についての情報提供の呼びかけ（2024年5月）</li>
         <li>国境をこえる買収：日本製鉄によるUSスチールの買収完了（2025年6月、米政府の黄金株つき）、クシュタールによるセブン&amp;アイへの買収提案と撤回（2024〜2025年）。各社の発表と報道による</li>
         <li>節1 ワークA：<a href="https://katsuagezzz.github.io/summer_lecture/lectures/lecture_20260908.html#s2">前期第6回（9/8）§2 信用取引　Jトラスト（8508）のクロス取引、逆日歩、制度信用と一般信用</a></li>
-        <li>前回： <a href="a03-1214.html">第3回　株式投資の流派を知る、OpenAIとAnthropicの違い、割安株を見つけるAI</a>　｜　関連：<a href="a02-1207.html#point">第2回 節1 PayPayポイントとレバレッジ</a>、<a href="d12-1102.html">前期 PER・Anthropicの上場申請と空売り</a></li>
+        <li>前回： <a href="a03-1214.html">Day11　株式投資の流派を知る、OpenAIとAnthropicの違い、割安株を見つけるAI</a>　｜　関連：<a href="a02-1207.html#point">Day10 節1 PayPayポイントとレバレッジ</a>、<a href="d12-1102.html">前期 PER・Anthropicの上場申請と空売り</a></li>
       </ul>
     </div>
   </section>
 
   <nav class="nav">
-    <a href="a03-1214.html"><b>前の回</b>第3回　割安株スクリーナー</a>
+    <a href="a03-1214.html"><b>前の回</b>Day11　割安株スクリーナー</a>
     <a href="index.html"><b>一覧</b>資料一覧へ戻る</a>
   </nav>
 </div>
@@ -969,6 +798,24 @@ var rt; window.addEventListener("resize",function(){ clearTimeout(rt); rt=setTim
 var mq=window.matchMedia("(prefers-color-scheme: dark)"); if(mq.addEventListener) mq.addEventListener("change",draw);
 document.querySelectorAll(".prompt").forEach(function(el){ el.addEventListener("click",function(){
   try{ navigator.clipboard.writeText(el.innerText); el.classList.add("copied"); setTimeout(function(){el.classList.remove("copied");},1200);}catch(e){} }); });
+})();
+</script>
+<script>
+(function(){
+"use strict";
+function fit(f){ try{ var d=f.contentDocument; if(!d||!d.body) return; f.style.height=Math.ceil(d.documentElement.scrollHeight)+"px"; }catch(e){} }
+document.querySelectorAll(".emb iframe").forEach(function(f){
+  function setup(){
+    var d; try{ d=f.contentDocument; }catch(e){ return; } if(!d) return;
+    fit(f);
+    if(window.ResizeObserver){ new ResizeObserver(function(){ fit(f); }).observe(d.body); }
+    d.addEventListener("toggle",function(){ fit(f); },true);
+    d.addEventListener("click",function(e){ var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return; var el=d.querySelector(a.getAttribute("href")); if(!el) return;
+      e.preventDefault(); window.scrollTo({top:f.getBoundingClientRect().top+window.pageYOffset+el.getBoundingClientRect().top-8, behavior:"smooth"}); });
+  }
+  f.addEventListener("load",setup); if(f.contentDocument&&f.contentDocument.readyState==="complete") setup();
+});
+window.addEventListener("resize",function(){ document.querySelectorAll(".emb iframe").forEach(fit); });
 })();
 </script>
 </body>
