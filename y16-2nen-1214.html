@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="イノベーションプロジェクト 講義要点（2年・Day11・2026年12月14日）。MOAT・ネットキャッシュ比率・投資家の6つの流派（田村）、AnthropicとOpenAIの比較（廻）、割安株スクリーナーと内在価値（秋山）、堀をPLで説明する（志村）、質問集。">
+<title>堀と現金で会社を見る、AIのお金の流れ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+  /* ===== tokens ===== イノプロB共通のポップ配色。構造・タイポは全資料共通 ===== */
+  :root{
+    --plane:#fdfaf4;
+    --surface:#ffffff;
+    --ink:#141019;
+    --ink-2:#5b5468;
+    --muted:#8d869b;
+    --rule:#e9e2f2;
+    --axis:#cfc7de;
+    --ring:rgba(20,16,25,0.12);
+    --s1:#4361ee;
+    --s2:#f8550d;
+    --s3:#0fb87f;
+    --s4:#ffb300;
+    --pop:#ff3d81;
+    --fill-in:#eef1ff;
+    --chip-o:#0fb87f;
+    --chip-x:#8d869b;
+    --sans:"Noto Sans JP","Hiragino Sans",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --plane:#120f18; --surface:#1d1926;
+      --ink:#ffffff; --ink-2:#c7c0d6; --muted:#918aa1;
+      --rule:#2e2840; --axis:#3d3653; --ring:rgba(255,255,255,0.14);
+      --s1:#6b83ff; --s2:#ff7a3d; --s3:#1fd396; --s4:#ffc233;
+      --pop:#ff5f97;
+      --fill-in:#242041;
+      --chip-o:#1fd396; --chip-x:#918aa1;
+    }
+  }
+  :root[data-theme="dark"]{
+    --plane:#120f18; --surface:#1d1926;
+    --ink:#ffffff; --ink-2:#c7c0d6; --muted:#918aa1;
+    --rule:#2e2840; --axis:#3d3653; --ring:rgba(255,255,255,0.14);
+    --s1:#6b83ff; --s2:#ff7a3d; --s3:#1fd396; --s4:#ffc233;
+    --pop:#ff5f97;
+    --fill-in:#242041;
+    --chip-o:#1fd396; --chip-x:#918aa1;
+  }
+  html{color-scheme:light dark;}
+  *{box-sizing:border-box;}
+  img{max-width:100%;}
+  [hidden]{display:none!important;}
+
+  body{
+    margin:0; background:var(--plane); color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px; margin:0 auto; padding-block:40px 88px; padding-left:24px; padding-right:24px;}
+  @media (max-width:640px){ .wrap{padding-left:16px; padding-right:16px; padding-block:28px 64px;} }
+
+  /* ---------- header ---------- */
+  .eyebrow{
+    display:inline-block; font-family:var(--mono); font-size:11.5px; letter-spacing:.08em;
+    color:#fff; background:var(--pop); padding:5px 11px; border-radius:999px;
+  }
+  h1{font-size:clamp(28px,5vw,42px); font-weight:900; letter-spacing:-.02em; margin:12px 0 18px; line-height:1.15;}
+  h1 em{font-style:normal; background:linear-gradient(transparent 62%, var(--s4) 62%);}
+  .facts{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;}
+  .facts div{flex:1 1 170px; padding:10px 14px; min-width:0; background:var(--surface); border:1px solid var(--ring); border-radius:12px;}
+  .facts dt{font-family:var(--mono); font-size:10.5px; color:var(--muted); letter-spacing:.06em;}
+  .facts dd{margin:2px 0 0; font-size:13.5px; font-weight:700;}
+
+  /* ---------- section ---------- */
+  section{
+    display:grid; grid-template-columns:44px minmax(0,1fr); gap:0 16px;
+    padding-top:36px; margin-top:34px; border-top:3px solid var(--ink);
+  }
+  section:first-of-type{margin-top:36px;}
+  @media (max-width:640px){ section{grid-template-columns:minmax(0,1fr); gap:0;} .num{margin-bottom:8px;} }
+  .num{
+    font-family:var(--mono); font-size:16px; font-weight:700; color:#fff; background:var(--ink);
+    width:32px; height:32px; border-radius:999px; display:flex; align-items:center; justify-content:center; line-height:1;
+  }
+  section:nth-of-type(1) .num{background:var(--s1);}
+  section:nth-of-type(2) .num{background:var(--s2);}
+  section:nth-of-type(3) .num{background:var(--s3);}
+  section:nth-of-type(4) .num{background:var(--s4);}
+  section:nth-of-type(5) .num{background:var(--pop);}
+  section:nth-of-type(6) .num{background:var(--s1);}
+  section:nth-of-type(7) .num{background:var(--s2);}
+  section:nth-of-type(8) .num{background:var(--s3);}
+  section:nth-of-type(9) .num{background:var(--s4);}
+  section:nth-of-type(10) .num{background:var(--ink);}
+  .h2s{font-size:15px; font-weight:500; color:var(--ink-2);}
+  h2{font-size:23px; font-weight:900; margin:0 0 4px; line-height:1.3; letter-spacing:-.01em;}
+  .sub{font-family:var(--mono); font-size:12px; color:var(--ink-2); margin:0 0 20px;}
+  h3{
+    font-size:13px; font-weight:700; margin:28px 0 10px; letter-spacing:.02em; color:var(--ink);
+    display:inline-block; border-bottom:3px solid var(--s4); padding-bottom:2px;
+  }
+  h3:first-child{margin-top:0;}
+  h4{font-size:12px; font-weight:700; margin:20px 0 8px; letter-spacing:.02em; color:var(--ink-2);}
+  p{margin:0 0 14px; font-size:14px;}
+  .ans{margin-top:12px;}
+  .ans > :last-child{margin-bottom:0;}
+
+  /* ---------- formula ---------- */
+  .formula{
+    font-family:var(--mono); font-size:14px; font-weight:500;
+    background:var(--surface); border:1px solid var(--ring); border-left:5px solid var(--s1); border-radius:12px;
+    padding:12px 14px; margin:0 0 20px; overflow-x:auto; white-space:pre; line-height:1.85;
+  }
+
+  /* ---------- list ---------- */
+  ul{margin:0 0 18px; padding-left:0; list-style:none;}
+  li{padding:7px 0 7px 20px; border-bottom:1px solid var(--rule); font-size:14px; position:relative;}
+  li::before{content:""; position:absolute; left:2px; top:15px; width:8px; height:8px; border-radius:999px; background:var(--s4);}
+  li b{font-weight:700;}
+
+  /* ---------- number tiles ---------- */
+  .tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin:0 0 22px;}
+  .tile{background:var(--surface); border:1px solid var(--ring); border-radius:14px; padding:12px 14px;}
+  .tile dt{font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; color:var(--muted);}
+  .tile dd{margin:4px 0 0; font-family:var(--mono); font-size:24px; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.15;}
+  .tile .u{font-size:12px; font-weight:500; color:var(--ink-2); margin-left:2px;}
+  .tile.t1 dd{color:var(--s1);} .tile.t2 dd{color:var(--s2);} .tile.t3 dd{color:var(--s3);}
+
+  /* ---------- table ---------- */
+  .tw{overflow-x:auto; margin:0 0 22px; border:1px solid var(--ring); border-radius:14px; background:var(--surface);}
+  table{border-collapse:collapse; width:100%; font-size:13.5px; min-width:440px;}
+  caption{caption-side:top; text-align:left; font-family:var(--mono); font-size:11px; letter-spacing:.05em; color:var(--muted); padding:10px 12px 8px;}
+  th,td{padding:8px 12px; text-align:right; border-bottom:1px solid var(--rule); white-space:nowrap;}
+  th:first-child,td:first-child{text-align:left;}
+  thead th{font-size:11.5px; font-weight:700; color:var(--ink-2); background:var(--plane); border-bottom:2px solid var(--axis);}
+  tbody td{font-family:var(--mono); font-variant-numeric:tabular-nums;}
+  tbody td:first-child{font-family:var(--sans); font-weight:500; white-space:normal; min-width:150px;}
+  tbody tr:last-child td{border-bottom:none;}
+  tr.accent td{background:var(--fill-in);}
+  td.blank{background:var(--fill-in); min-width:92px;}
+  td.u{color:var(--muted);}
+  table.words th, table.words td{text-align:left;}
+  table.words tbody td{font-family:var(--sans);}
+  table.mix th:last-child, table.mix td:last-child{text-align:left; font-family:var(--sans);}
+
+  /* ---------- chips ---------- */
+  .chip{
+    display:inline-block; font-family:var(--mono); font-size:11px; font-weight:700; line-height:1;
+    padding:4px 9px; border-radius:999px; color:#fff; background:var(--chip-x);
+  }
+  .chip.o{background:var(--chip-o);}
+  .chip.up{background:var(--s1);}
+  .chip.dn{background:var(--s2);}
+
+  /* ---------- schematic diagram ---------- */
+  .dgwrap{overflow-x:auto;}
+  .stk{overflow-x:auto;}
+  .stk svg{min-width:600px;}
+  .dg{min-width:620px; font-family:var(--mono);}
+  .dg .pane{fill:var(--surface);}
+  .dg .hl{fill:var(--fill-in);}
+  .dg .bs{fill:none; stroke:var(--s1); stroke-width:2.5;}
+  .dg .pl{fill:none; stroke:var(--s2); stroke-width:2.5;}
+  .dg .sp{stroke:var(--axis); stroke-width:1; stroke-dasharray:4 3;}
+  .dg .cash{stroke:var(--s3); stroke-width:3.5; fill:none; stroke-linecap:round;}
+  .dg .cashh{fill:var(--s3);}
+  .dg .keep{stroke:var(--s4); stroke-width:2; fill:none; stroke-dasharray:5 4;}
+  .dg .keeph{fill:var(--s4);}
+  .dg .t{fill:var(--ink); font-size:13px; font-weight:700;}
+  .dg .s{fill:var(--ink-2); font-size:11px;}
+  .dg .lbl{fill:var(--muted); font-size:10.5px; letter-spacing:.05em;}
+  .dg .hd{fill:var(--ink-2); font-size:11.5px; font-weight:700; letter-spacing:.04em;}
+  .dg .cl{fill:var(--s3); font-size:11.5px; font-weight:700;}
+  .dg .kl{fill:var(--s4); font-size:11px; font-weight:700;}
+  .dg .out{stroke:var(--s2); stroke-width:3.5; fill:none; stroke-linecap:round; stroke-linejoin:round;}
+  .dg .outh{fill:var(--s2);}
+  .dg .ol{fill:var(--s2); font-size:11.5px; font-weight:700;}
+  .dg .swap{stroke:var(--s1); stroke-width:2.5; fill:none; stroke-dasharray:5 4;}
+  .dg .swaph{fill:var(--s1);}
+  .dg .sl{fill:var(--s1); font-size:11px; font-weight:700;}
+  .pl5 .r-rev{fill:var(--s3);}
+  .pl5 .r-pf{fill:var(--s1);}
+  .pl5 .r-pf2{fill:var(--pop);}
+  .pl5 .r-cost{fill:var(--surface); stroke:var(--axis); stroke-width:1.5; stroke-dasharray:5 3;}
+  .pl5 .rt{fill:#fff; font-size:13.5px; font-weight:700;}
+  .pl5 .rt.c{fill:var(--ink-2); font-weight:500;}
+  .pl5 .rn{fill:var(--s1); font-size:13px; font-weight:700;}
+  .pl5 .rn.p2{fill:var(--pop);}
+  .pl5 .ar{stroke:var(--s2); stroke-width:2; fill:none;}
+  .pl5 .arh{fill:var(--s2);}
+  .pl5 .at{fill:var(--ink-2); font-size:12px;}
+  .pl5 .ar.hi{stroke:var(--pop); stroke-width:3;}
+  .pl5 .arh.hi{fill:var(--pop);}
+  .pl5 .at.hi{fill:var(--pop); font-size:12.5px; font-weight:700;}
+
+  /* ---------- quadrant ---------- */
+  .quadwrap{overflow-x:auto;}
+  .quad{display:grid; grid-template-columns:76px 1fr 1fr; gap:6px; min-width:440px;}
+  .qh{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--ink-2); text-align:center; padding:4px 0;}
+  .qs{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--ink-2); display:flex; align-items:center;}
+  .qc{border-radius:14px; padding:10px 12px; background:var(--surface); border:2px solid var(--ring); font-size:12.5px;}
+  .qc b{display:block; font-family:var(--mono); font-size:11px; margin-bottom:5px;}
+  .qc.c1{border-color:var(--s1);} .qc.c1 b{color:var(--s1);}
+  .qc.c2{border-color:var(--s2);} .qc.c2 b{color:var(--s2);}
+  .qc.c3{border-color:var(--s3);} .qc.c3 b{color:var(--s3);}
+  .qc.c4{border-color:var(--axis);} .qc.c4 b{color:var(--muted);}
+  .qc ul{margin:0;} .qc li{border:none; padding:3px 0 3px 14px; font-size:12.5px;}
+  .qc li::before{top:12px; width:5px; height:5px;}
+
+  /* ---------- chart ---------- */
+  figure{margin:0 0 22px; background:var(--surface); border:1px solid var(--ring); border-radius:16px; padding:14px 12px 12px;}
+  .ctitle{display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-family:var(--mono); font-size:11px; letter-spacing:.05em; color:var(--muted); padding:0 2px 10px; flex-wrap:wrap;}
+  .legend{display:flex; gap:14px; flex-wrap:wrap; padding:10px 2px 0;}
+  .lg{display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:11.5px; color:var(--ink-2);}
+  .lg i{width:14px; height:3px; display:inline-block; border-radius:2px;}
+  .lg i.sq{height:10px; width:10px; border-radius:3px;}
+  svg{display:block; width:100%; height:auto; overflow:visible; margin-inline:auto;}
+  .gl{stroke:var(--rule); stroke-width:1;}
+  .ax{stroke:var(--axis); stroke-width:1.5;}
+  .tk{fill:var(--muted); font-family:var(--mono); font-size:10.5px;}
+  .vl{fill:var(--ink); font-family:var(--mono); font-size:11.5px; font-weight:700;}
+  .el{font-family:var(--mono); font-size:11px; font-weight:700; fill:var(--ink-2);}
+  .ln{fill:none; stroke-width:2.5; stroke-linejoin:round; stroke-linecap:round;}
+  .tip{position:fixed; z-index:50; pointer-events:none; opacity:0; background:var(--ink); color:var(--plane); font-family:var(--mono); font-size:11.5px; padding:6px 9px; border-radius:8px; white-space:pre; transition:opacity .1s;}
+
+  /* ---------- exercise / exam ---------- */
+  details{border:1px solid var(--ring); border-radius:12px; background:var(--surface); padding:10px 14px; margin:0 0 12px;}
+  summary{cursor:pointer; font-size:14px; font-weight:700;}
+  details p{margin:10px 0 0; font-family:var(--mono); font-size:13px; white-space:pre-line;}
+  .q{background:var(--surface); border:1px solid var(--ring); border-left:5px solid var(--pop); border-radius:12px; padding:12px 14px; margin:0 0 12px; font-size:14px;}
+  .q .qn{font-family:var(--mono); font-size:11px; color:var(--pop); font-weight:700; display:block; margin-bottom:4px;}
+
+  /* ---------- note / sources ---------- */
+  .note{padding:12px 14px; background:var(--fill-in); border:1px solid var(--ring); border-radius:12px; font-size:13px; color:var(--ink-2); margin:0 0 20px;}
+  .note b{color:var(--ink);}
+  a{color:var(--s1); text-decoration-thickness:1px; text-underline-offset:2px;}
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--pop); outline-offset:2px;}
+  .src{font-size:12.5px; color:var(--ink-2);}
+  .src li{padding-left:20px; font-family:var(--sans);}
+  .src code{font-family:var(--mono); font-size:11.5px;}
+
+  /* ---------- nav ---------- */
+  .nav{display:flex; flex-wrap:wrap; gap:8px; margin-top:34px; padding-top:22px; border-top:3px solid var(--ink);}
+  .nav a{flex:1 1 220px; background:var(--surface); border:1px solid var(--ring); border-radius:12px; padding:12px 14px; text-decoration:none; color:var(--ink); font-size:14px; font-weight:700;}
+  .nav a:hover{border-color:var(--s1);}
+  .nav a b{display:block; font-family:var(--mono); font-size:10.5px; color:var(--muted); font-weight:500; letter-spacing:.06em; margin-bottom:3px;}
+
+
+  /* ---------- three viewpoints ---------- */
+  .eyes{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin:0 0 22px;}
+  .eye{background:var(--surface); border:1px solid var(--ring); border-top:6px solid var(--s1); border-radius:14px; padding:12px 14px;}
+  .eye.e2{border-top-color:var(--s2);} .eye.e3{border-top-color:var(--s3);}
+  .eye .who{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--s1);}
+  .eye.e2 .who{color:var(--s2);} .eye.e3 .who{color:var(--s3);}
+  .eye .q2{font-size:15px; font-weight:900; margin:4px 0 8px; line-height:1.4;}
+  .eye .m{font-family:var(--mono); font-size:12px; color:var(--ink-2); line-height:1.7;}
+  .eye .m b{color:var(--ink);}
+  .chip.e1{background:var(--s1);} .chip.e2{background:var(--s2);} .chip.e3{background:var(--s3);}
+  .chip.warn{background:var(--pop);}
+  .steps{counter-reset:st;}
+  .steps li{padding-left:34px;}
+  .steps li::before{
+    counter-increment:st; content:counter(st); background:var(--ink); color:#fff;
+    width:20px; height:20px; top:8px; left:0; font-family:var(--mono); font-size:11px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  @media print{
+    body{background:#fff;}
+    section{break-inside:avoid;}
+    figure,.tw{break-inside:avoid;}
+  }
+  /* 文章主体の表：全列左寄せ */
+  table.txt th, table.txt td{text-align:left; white-space:normal;}
+  table.txt tbody td{font-family:var(--sans);}
+
+  /* ---------- 一覧へ戻る（ページ上部） ---------- */
+  .backtop{padding-block:14px 0;}
+  .backtop a{display:inline-block; font-family:var(--mono,inherit); font-size:11.5px; font-weight:500; letter-spacing:.06em; color:inherit; opacity:.62; text-decoration:none;}
+  .backtop a:hover{opacity:1; text-decoration:underline;}
+  .backtop a:focus-visible{opacity:1;}
+  @media print{ .backtop{display:none;} }
+</style>
+
+</head>
+<body>
+<div class="wrap backtop"><a href="index.html">← 資料一覧</a></div>
+<div class="wrap">
+
+  <!-- ============ header ============ -->
+  <header>
+    <div class="eyebrow">2年イノプロB　Day11　2026年12月14日　講義要点</div>
+    <h1>堀と現金で会社を見る、<em>AIのお金の流れ</em></h1>
+    <dl class="facts">
+      <div><dt>①</dt><dd>MOAT・ネットキャッシュ比率・投資家の6つの流派（田村）</dd></div>
+      <div><dt>②</dt><dd>AnthropicとOpenAIの比較（廻）</dd></div>
+      <div><dt>③</dt><dd>割安株（シケモク）スクリーナーと内在価値（秋山）</dd></div>
+      <div><dt>まとめ</dt><dd>堀をPLで説明する・PLの順番は試験に出る（志村）</dd></div>
+    </dl>
+  </header>
+
+  <!-- ============ 1 ============ -->
+  <section>
+    <div class="num">1</div>
+    <div>
+      <h2>要点</h2>
+      <p class="sub">資料 <a href="a03-1214.html">株式投資の流派を知る、OpenAIとAnthropicの違い、割安株を見つけるAI</a>。録音は田村さんの説明の途中から。MUSE のサーバーが落ちていて、授業中のワークは宿題に。</p>
+      <ul>
+        <li><b>テクニカルからファンダメンタルへ</b>　株価の動きではなく、会社そのものを見る。覚えるのは「モート（堀）」と「ネットキャッシュ比率」の2つ</li>
+        <li><b>任天堂のネットキャッシュ比率は0.25</b>　現金の多い任天堂でも時価総額の4分の1。残りの4分の3は、キャラクターが生む「堀」＝将来の稼ぐ力への評価</li>
+        <li><b>AnthropicとOpenAIは客が違う</b>　Anthropicは法人、OpenAIは個人の有料プランが中心。お金はAIモデル → クラウド → データセンター → チップ → 製造装置と下へ流れる</li>
+        <li><b>中古車のたとえ</b>　現金100万円を積んだ中古車が50万円で売られていることがある。時価総額（会社の値段）と、会社の中のお金（内在価値）がずれた会社を探す</li>
+        <li><b>堀はPLに効く</b>　通信4社とラーメン屋の違いは規制。堀があると仕入れで強く、販促費もいらず、営業利益が残る</li>
+        <li><b>PLの順番は試験に出る</b>　計算問題として出すので、暗記しておく</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 2 ============ -->
+  <section>
+    <div class="num">2</div>
+    <div>
+      <h2>MOAT・ネットキャッシュ比率・6つの流派<span class="h2s">　-　経済・株式用語（田村）</span></h2>
+      <p class="sub">資料 節1。約10分（録音分）。モートは会社の「質」、ネットキャッシュ比率は「安さ」を測る物差し。</p>
+      <h3>モート（MOAT）＝競合が簡単にまねできない強み</h3>
+      <ul class="steps">
+        <li>モートは英語で城の周りの「堀」。ウォーレン・バフェットが、ライバルが簡単にまねできない強みを「経済の堀」と呼んだのが始まり</li>
+        <li>ROE とのつながり：ROE が高い会社にはライバルが寄ってくる。それでも高い利益率を何年も守れるのは、堀がある会社だけ</li>
+        <li>堀が「埋まる」こともある。スマホが出て従来の携帯が一気に消えたように、技術の変化や新しいライバルで強みそのものがなくなる</li>
+      </ul>
+      <div class="tw">
+        <table class="txt wrap">
+          <caption>モートの5つの型（授業で出た例）</caption>
+          <thead><tr><th>型</th><th>どういうことか</th><th>例</th></tr></thead>
+          <tbody>
+            <tr><td>ブランド・特許</td><td class="l">名前や権利そのものに価値があり、自分たちしか作れない。値上げしても客が離れにくい</td><td class="l">任天堂（マリオ・ポケモン）、中外製薬（新薬の特許）</td></tr>
+            <tr><td>ネットワーク効果</td><td class="l">使う人が増えるほど便利になり、さらに人が集まる</td><td class="l">Indeed、Visa</td></tr>
+            <tr><td>乗り換えコスト</td><td class="l">一度入れると、別のものに変えるのに手間とお金がかかる</td><td class="l">Microsoft Office、キーエンス（工場のセンサー）</td></tr>
+            <tr><td>コスト優位</td><td class="l">他社より安く作れる仕組み</td><td class="l">トヨタの生産方式</td></tr>
+            <tr><td>規模の優位</td><td class="l">市場が小さく、後から入っても採算が合わない</td><td class="l">半導体製造装置、NVIDIA の GPU、日本の個人向け銀行</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>ネットキャッシュ比率＝借金を全部返した後に残るお金 ÷ 会社の値段</h3>
+      <ul class="steps">
+        <li>「伝説の個人投資家」清原達郎さんが使っていた指標。式は（流動資産 ＋ 投資有価証券 × 70% − 負債合計）÷ 時価総額</li>
+        <li>厳しめに数える：投資有価証券は売ると値下がりするので7割だけ。負債は借入金だけでなく、買掛金や退職金の準備まで全部引く</li>
+        <li>1を超える＝時価総額より手元のお金が多い。理屈の上では、会社ごと買うと事業がタダで手に入る</li>
+        <li>任天堂は 0.25。担当銘柄はすべて資料で計算済みで、1を超える会社は1社もない。大型株は人気があり株価が高くなりやすいので、清原さんは小型株を中心に取引した</li>
+      </ul>
+      <h3>投資家の6つの流派</h3>
+      <div class="tw">
+        <table class="txt wrap">
+          <thead><tr><th>投資家</th><th>考え方</th></tr></thead>
+          <tbody>
+            <tr><td>ベンジャミン・グレアム</td><td class="l">バリュー投資の父、バフェットの師匠。大恐慌を経験し「損をしない」が最優先。会社を解散したときに残るお金より株価が安いときだけ買う「シケモク投資」。安いまま上がらないこともある</td></tr>
+            <tr><td>フィリップ・フィッシャー</td><td class="l">数字より経営と成長力を見る。顧客・競合・元社員に話を聞いて回り、いい会社は10年以上持つ</td></tr>
+            <tr><td>ウォーレン・バフェット</td><td class="l">若い頃はシケモク投資。相棒のチャーリー・マンガーの影響で「質の高い会社をそこそこの値段で長く持つ」へ。質の指標がモートと ROE</td></tr>
+            <tr><td>ピーター・リンチ</td><td class="l">日常で見つけた良い商品・店から調べ始める。PEGレシオ（PER ÷ 利益の成長率）が1以下なら成長の割に安い</td></tr>
+            <tr><td>ジョエル・グリーンブラット</td><td class="l">「いい会社」と「安い会社」の順位を足し、上位20〜30社を機械的に買って1年ごとに入れ替える「魔法の公式」</td></tr>
+            <tr class="accent"><td>清原達郎</td><td class="l">機関投資家が買いにくい日本の小型株から、現金が多く PER も低い「下がりにくい株」を探す。キャッシュニュートラルPER（余分な現金を除いた PER）では、任天堂は 23倍 → 約17倍</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><b>ワーク</b>　担当銘柄のモートとネットキャッシュ比率を AI で調べる。MUSE が使えなかったので、資料のプロンプトをコピーして時間のあるときに</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 3 ============ -->
+  <section>
+    <div class="num">3</div>
+    <div>
+      <h2>AnthropicとOpenAIの比較<span class="h2s">　-　廻</span></h2>
+      <p class="sub">資料 節2。約12分。売上・株主・AIのサプライチェーンの3つで、同じところと違うところを分ける。数字は授業での発言。</p>
+      <ul class="steps">
+        <li><b>売上</b>　2025年は OpenAI のほうが上（131億と46億）。今年の年換算の売上（ランレート）では Anthropic 810億ドル、OpenAI 500億ドルで、Anthropic が追い抜いた</li>
+        <li><b>客の違い</b>　Anthropic は年10万ドル以上払う企業が1万1,000社以上で、法人が中心。OpenAI は個人の有料プランが中心。客の違いが売上の差の理由の一つ</li>
+        <li><b>株主</b>　Anthropic は Amazon 14.6%・Google 13.4%。OpenAI は Microsoft 27% で、Amazon と NVIDIA もお金を出している。廻さんの感想は「結局AIの時代も勝つのは GAFA」</li>
+        <li><b>サプライチェーン</b>　AIモデル（Claude・GPT）→ クラウド → データセンター → チップ設計 → 製造装置・材料。今は目立つAIモデルにお金が集まるが、お金は上から下へ流れる。次はデータセンターや電力、その次にチップ、最後に製造。先回りして銘柄を選ぶ</li>
+        <li><b>これから</b>　12月15日に Anthropic の上場前からの株主の一部が売れるようになる（最大約3億株）。たくさん売られると株価は下がる。OpenAI は来年前半にも上場の見込みで、大株主のソフトバンクGにも注目</li>
+      </ul>
+      <div class="tw">
+        <table class="txt wrap">
+          <caption>ワークと学生の答え</caption>
+          <thead><tr><th>ワーク</th><th>学生の答え</th><th>廻さんの補足</th></tr></thead>
+          <tbody>
+            <tr><td class="l">東京エレクトロンは2社と直接の取引がない。2社のAIが増えたら、プラスか関係ないか</td><td class="l">プラス</td><td class="l">商流の大元を握っているので、どのAIが伸びても最後は儲かる</td></tr>
+            <tr><td class="l">Claude・ChatGPT の堀は深いか浅いか</td><td class="l">浅い。性能差がすぐ縮まり、API なので乗り換えコストが低い（「深い」は0人）</td><td class="l">性能差は小さく、最後は値下げ競争。他社が値下げすれば乗り換えが起こりうる</td></tr>
+            <tr><td class="l">2社の顧客と支払い先をサプライチェーンで示す</td><td class="l">個人・企業・開発者 → AIモデル → AWS・Google Cloud（計算資源の利用料）→ 設備・電力 → TSMC・東京エレクトロン</td><td class="l">株主の Google・Amazon は、サプライチェーンでもクラウド（AWS・Google Cloud・Azure）として出てくる。利用者が増えるほどクラウドの売上も伸びる</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 ============ -->
+  <section>
+    <div class="num">4</div>
+    <div>
+      <h2>割安株（シケモク）スクリーナー<span class="h2s">　-　AIアプリ生成（秋山）</span></h2>
+      <p class="sub">資料 節3。約28分。MUSE が使えなかったので、①作り方 → ②どんなツールか → ③ロジック、の順に説明。途中でプロジェクターが熱で止まった。</p>
+      <h3>作り方とツール</h3>
+      <ul class="steps">
+        <li>配布した2つのファイル（「一気に作るシケモクスクリーナー」のプロンプトと、事前セットアップ用のデータ）を、まるごと MUSE か他のAIに渡すだけ</li>
+        <li>定期的に更新したい人は EDINET（有価証券報告書を見られる金融庁のサイト）の API キーを取る。手順は Notion の「EDINET API 関連資料」（公式PDFの18ページあたり）</li>
+        <li>API キーはチャットに直接貼らない。MUSE で「登録したい」と言い、コネクタの「連携する」ボタンから設定する</li>
+        <li>ツールは「今が買い時では」という銘柄を10個ほど出す。気になる銘柄の詳細（割安さ・チャート）を見て、最後はAIに相談して決める</li>
+      </ul>
+      <h3>ロジック：現金100万円を積んだ中古車を50万円で買う</h3>
+      <ul class="steps">
+        <li><b>値段の側</b>　会社の値段は時価総額（株価 × 株数）＝会社をまるごと買う値段。株価は需給と投資家の期待で決まるので、中身が100万円の車に50万円の値がつくことも、1,000万円の値がつくこともある</li>
+        <li><b>中身の側</b>　BS で見る。資産から、返さなければならない負債を引く。大学生なら、預金30万円とパソコン15万円があっても、奨学金20万円があればその分を引く</li>
+        <li><b>内在価値</b>　現金及び預金 ＋ 有価証券 ＋ 投資有価証券 − 有利子負債 − 非支配株主持分 − その他有価証券評価差額金。ツールは「内在価値 ÷ 時価総額」が1.5倍、2倍、3倍…の会社を探す</li>
+        <li><b>TBSの例</b>　時価総額 9,800億円に対して内在価値は約9,500億円（授業で紹介した本の例）。BS に載らない含み益（持っている株・土地）まで見ると、もっと価値がある。古い会社は土地を安く買っていて、簿価のままなので含み益が大きいことがある（大井競馬場の例）</li>
+      </ul>
+      <h3>バリュートラップを避ける「3つの力」</h3>
+      <ul class="steps">
+        <li>内在価値だけで買うと、赤字で資産を食いつぶす会社をつかむ（バリュートラップ）。割安でも株価が戻らず下がり続ける</li>
+        <li><b>① 内在価値の力</b>　時価総額より中身のお金が多い</li>
+        <li><b>② 平均回帰の力</b>　前回の「うねり」と同じ考え方。リンチチャート（PBR で描いた上・真ん中・下の3本線）で、人気がいちばん低い下の線あたりで買う</li>
+        <li><b>③ 業績成長の力</b>　会社や業界が伸びているか。斜陽産業なら、割安でも食いつぶすだけ</li>
+        <li>ツールが①と②で10銘柄ほどに絞るので、③だけ自分で確かめる。ただし、このままで実践に使えるかは未知数。本を読む、ロジックをAIと詰めるなどが必要</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 5 ============ -->
+  <section>
+    <div class="num">5</div>
+    <div>
+      <h2>堀をPLで説明する<span class="h2s">　-　まとめ（志村）</span></h2>
+      <p class="sub">約10分。学生が「堀」の意味は答えられたが、ビジネスでの意味は答えられなかったので、補足した。</p>
+      <ul class="steps">
+        <li><b>アプリの作り方</b>　資料 節3の「依頼文を送る」。配った2つのファイルをチャットに貼れば作れる。家でも、MUSE 以外のAIでもよい</li>
+        <li><b>ビジネスの堀</b>　競合が入ってこられない仕組み。特許や、国の規制・免許</li>
+        <li><b>通信4社とラーメン屋</b>　通信会社は免許が要るので4社しかなく、大きな市場を4社で分けられる。ラーメン屋は誰でも開けるので、売れている店の隣にチェーン店ができ、値下げ競争で売上が減る</li>
+        <li><b>PLのどこに効くか</b>　買い手が少ないと、仕入れ先はそこに売るしかないので安く買える（バイイングパワー）→ 原価が下がり売上総利益が増える → 値下げ競争がないので販促費が要らず販管費が低い → 営業利益が残る → 配当が増えそう</li>
+        <li><b>戦略をお金の流れで</b>　「強み・参入できない」は経営戦略の言葉。それを PL で説明できるようにする。利益と配当が大きくなる会社に投資したのが、バフェットやフィッシャー</li>
+      </ul>
+      <ul>
+        <li><b>①のまとめ</b>　ファンダメンタル＝会社の価値を計算すること。計算のしかたは ROE や PL の順番。<b>PLの順番は試験で計算問題として出すので暗記</b></li>
+        <li><b>②のまとめ</b>　OpenAI が上場し、日本で大株主になっているのはソフトバンクG。ユーザーとしてではなく投資家として、AIのサプライチェーンのどこが儲かっているかを調べる。AI産業は働き口も多い</li>
+        <li><b>③のまとめ</b>　BS の現金は「1円は1円」。株価は第三者の評価。会社の中のお金と、市場がつけた時価総額がずれている会社がある。どの会社かは AI が調べてくれるので、アプリを動かしてみる</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 6 ============ -->
+  <section>
+    <div class="num">6</div>
+    <div>
+      <h2>質問集</h2>
+      <p class="sub">授業で投げかけられた問い。答えが出なかった問いも含む。着地点は閉じてある。</p>
+
+      <div class="q"><span class="qn">廻さんの問い</span>Anthropic のおもな客は誰か。</div>
+      <details><summary>着地点</summary><p>会社（法人）。年10万ドル以上払う企業が1万1,000社以上。OpenAI は個人の有料プランが中心で、この客の違いが売上の差につながっている（<a href="a03-1214.html#ai2">資料 節2</a>）。</p></details>
+
+      <div class="q"><span class="qn">廻さんの問い</span>Claude や ChatGPT の堀は深いか、浅いか。</div>
+      <details><summary>着地点</summary><p>浅い。モデルの性能差はすぐ縮まり、API なので別のモデルに乗り換えやすい。最後は値下げ競争になりやすい。</p></details>
+
+      <div class="q"><span class="qn">秋山さんの問い</span>「現金100万円を積んだ中古車を50万円で買う」とはどういうことか。</div>
+      <details><summary>着地点</summary><p>会社の中のお金（内在価値）より、市場がつけた会社の値段（時価総額）のほうが安い状態。株価は人気で決まるので、こうしたずれが起きる。ただし赤字で資産を減らしている会社はバリュートラップなので、平均回帰と業績成長も確かめる。</p></details>
+
+      <div class="q"><span class="qn">秋山さんの問い</span>会社の値段とは何か。</div>
+      <details><summary>着地点</summary><p>時価総額＝株価 × 発行済み株数。すべての株を買う値段で、会社をまるごと買う値段。</p></details>
+
+      <div class="q"><span class="qn">先生の問い</span>ビジネスでいう「堀」とは何か。</div>
+      <details><summary>着地点</summary><p>競合が入ってこられない仕組み。特許、ブランド、乗り換えコスト、国の規制・免許など。通信会社は免許が要るので4社しかなく、ラーメン屋は誰でも開けるので値下げ競争になる。</p></details>
+
+      <div class="q"><span class="qn">先生の問い</span>堀があると、PL のどこがよくなるか。</div>
+      <details><summary>着地点</summary><p>仕入れで強く交渉でき（バイイングパワー）原価が下がるので売上総利益が増える。値下げ競争がないので販促費が要らず販管費が低い。その結果、営業利益が残り、配当も増えやすい。PL の順番（売上高 → 売上総利益 → 営業利益 → 経常利益 → 当期純利益）は試験に出る。</p></details>
+
+      <div class="q"><span class="qn">先生の問い</span>バフェットを知っているか。</div>
+      <details><summary>着地点</summary><p>米国の投資家。若い頃はグレアム流のシケモク投資だったが、のちに「質の高い会社をそこそこの値段で長く持つ」投資に移った。質を見る物差しがモートと ROE（<a href="a03-1214.html">資料 節1</a>）。</p></details>
+    </div>
+  </section>
+
+  <!-- ============ 7 ============ -->
+  <section>
+    <div class="num">7</div>
+    <div>
+      <h2>出典</h2>
+      <ul class="src">
+        <li>本資料　2026年12月14日の講義（田村・廻・秋山・志村）の文字起こしから要約。録音は田村さんの説明の途中から始まっていて、授業の冒頭は含まない</li>
+        <li>売上・株主・上場日程などの数字は授業での発言で、本資料では確かめていない。確かめた数字は <a href="a03-1214.html">12月14日の資料</a> の出典を参照</li>
+        <li>TBS と大井競馬場の例は、秋山さんが授業で紹介した本の例</li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="nav">
+    <a href="y14-2nen-1207.html"><b>← 前の資料</b>うねりを読み、マスク帝国を分解する</a>
+    <a href="a03-1214.html"><b>関連</b>株式投資の流派を知る、OpenAIとAnthropicの違い、割安株を見つけるAI（12月14日の資料）</a>
+    <a href="s02-yougo.html"><b>経済用語</b>経済用語辞典</a>
+    <a href="index.html#memo"><b>一覧</b>イノベーションプロジェクト 授業資料</a>
+  </nav>
+
+</div>
+</body>
+</html>
