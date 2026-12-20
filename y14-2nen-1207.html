@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="イノベーションプロジェクト 講義要点（2年・Day10・2026年12月7日）。授業のねらいとPayPayポイント（志村）、うねり・移動平均・MACD（廻）、マスク帝国の統合と日本（田村）、うねり投資の週次ダッシュボード（秋山）、質問集。">
+<title>うねりを読み、マスク帝国を分解する</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+  /* ===== tokens ===== イノプロB共通のポップ配色。構造・タイポは全資料共通 ===== */
+  :root{
+    --plane:#fdfaf4;
+    --surface:#ffffff;
+    --ink:#141019;
+    --ink-2:#5b5468;
+    --muted:#8d869b;
+    --rule:#e9e2f2;
+    --axis:#cfc7de;
+    --ring:rgba(20,16,25,0.12);
+    --s1:#4361ee;
+    --s2:#f8550d;
+    --s3:#0fb87f;
+    --s4:#ffb300;
+    --pop:#ff3d81;
+    --fill-in:#eef1ff;
+    --chip-o:#0fb87f;
+    --chip-x:#8d869b;
+    --sans:"Noto Sans JP","Hiragino Sans",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --plane:#120f18; --surface:#1d1926;
+      --ink:#ffffff; --ink-2:#c7c0d6; --muted:#918aa1;
+      --rule:#2e2840; --axis:#3d3653; --ring:rgba(255,255,255,0.14);
+      --s1:#6b83ff; --s2:#ff7a3d; --s3:#1fd396; --s4:#ffc233;
+      --pop:#ff5f97;
+      --fill-in:#242041;
+      --chip-o:#1fd396; --chip-x:#918aa1;
+    }
+  }
+  :root[data-theme="dark"]{
+    --plane:#120f18; --surface:#1d1926;
+    --ink:#ffffff; --ink-2:#c7c0d6; --muted:#918aa1;
+    --rule:#2e2840; --axis:#3d3653; --ring:rgba(255,255,255,0.14);
+    --s1:#6b83ff; --s2:#ff7a3d; --s3:#1fd396; --s4:#ffc233;
+    --pop:#ff5f97;
+    --fill-in:#242041;
+    --chip-o:#1fd396; --chip-x:#918aa1;
+  }
+  html{color-scheme:light dark;}
+  *{box-sizing:border-box;}
+  img{max-width:100%;}
+  [hidden]{display:none!important;}
+
+  body{
+    margin:0; background:var(--plane); color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px; margin:0 auto; padding-block:40px 88px; padding-left:24px; padding-right:24px;}
+  @media (max-width:640px){ .wrap{padding-left:16px; padding-right:16px; padding-block:28px 64px;} }
+
+  /* ---------- header ---------- */
+  .eyebrow{
+    display:inline-block; font-family:var(--mono); font-size:11.5px; letter-spacing:.08em;
+    color:#fff; background:var(--pop); padding:5px 11px; border-radius:999px;
+  }
+  h1{font-size:clamp(28px,5vw,42px); font-weight:900; letter-spacing:-.02em; margin:12px 0 18px; line-height:1.15;}
+  h1 em{font-style:normal; background:linear-gradient(transparent 62%, var(--s4) 62%);}
+  .facts{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;}
+  .facts div{flex:1 1 170px; padding:10px 14px; min-width:0; background:var(--surface); border:1px solid var(--ring); border-radius:12px;}
+  .facts dt{font-family:var(--mono); font-size:10.5px; color:var(--muted); letter-spacing:.06em;}
+  .facts dd{margin:2px 0 0; font-size:13.5px; font-weight:700;}
+
+  /* ---------- section ---------- */
+  section{
+    display:grid; grid-template-columns:44px minmax(0,1fr); gap:0 16px;
+    padding-top:36px; margin-top:34px; border-top:3px solid var(--ink);
+  }
+  section:first-of-type{margin-top:36px;}
+  @media (max-width:640px){ section{grid-template-columns:minmax(0,1fr); gap:0;} .num{margin-bottom:8px;} }
+  .num{
+    font-family:var(--mono); font-size:16px; font-weight:700; color:#fff; background:var(--ink);
+    width:32px; height:32px; border-radius:999px; display:flex; align-items:center; justify-content:center; line-height:1;
+  }
+  section:nth-of-type(1) .num{background:var(--s1);}
+  section:nth-of-type(2) .num{background:var(--s2);}
+  section:nth-of-type(3) .num{background:var(--s3);}
+  section:nth-of-type(4) .num{background:var(--s4);}
+  section:nth-of-type(5) .num{background:var(--pop);}
+  section:nth-of-type(6) .num{background:var(--s1);}
+  section:nth-of-type(7) .num{background:var(--s2);}
+  section:nth-of-type(8) .num{background:var(--s3);}
+  section:nth-of-type(9) .num{background:var(--s4);}
+  section:nth-of-type(10) .num{background:var(--ink);}
+  .h2s{font-size:15px; font-weight:500; color:var(--ink-2);}
+  h2{font-size:23px; font-weight:900; margin:0 0 4px; line-height:1.3; letter-spacing:-.01em;}
+  .sub{font-family:var(--mono); font-size:12px; color:var(--ink-2); margin:0 0 20px;}
+  h3{
+    font-size:13px; font-weight:700; margin:28px 0 10px; letter-spacing:.02em; color:var(--ink);
+    display:inline-block; border-bottom:3px solid var(--s4); padding-bottom:2px;
+  }
+  h3:first-child{margin-top:0;}
+  h4{font-size:12px; font-weight:700; margin:20px 0 8px; letter-spacing:.02em; color:var(--ink-2);}
+  p{margin:0 0 14px; font-size:14px;}
+  .ans{margin-top:12px;}
+  .ans > :last-child{margin-bottom:0;}
+
+  /* ---------- formula ---------- */
+  .formula{
+    font-family:var(--mono); font-size:14px; font-weight:500;
+    background:var(--surface); border:1px solid var(--ring); border-left:5px solid var(--s1); border-radius:12px;
+    padding:12px 14px; margin:0 0 20px; overflow-x:auto; white-space:pre; line-height:1.85;
+  }
+
+  /* ---------- list ---------- */
+  ul{margin:0 0 18px; padding-left:0; list-style:none;}
+  li{padding:7px 0 7px 20px; border-bottom:1px solid var(--rule); font-size:14px; position:relative;}
+  li::before{content:""; position:absolute; left:2px; top:15px; width:8px; height:8px; border-radius:999px; background:var(--s4);}
+  li b{font-weight:700;}
+
+  /* ---------- number tiles ---------- */
+  .tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin:0 0 22px;}
+  .tile{background:var(--surface); border:1px solid var(--ring); border-radius:14px; padding:12px 14px;}
+  .tile dt{font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; color:var(--muted);}
+  .tile dd{margin:4px 0 0; font-family:var(--mono); font-size:24px; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.15;}
+  .tile .u{font-size:12px; font-weight:500; color:var(--ink-2); margin-left:2px;}
+  .tile.t1 dd{color:var(--s1);} .tile.t2 dd{color:var(--s2);} .tile.t3 dd{color:var(--s3);}
+
+  /* ---------- table ---------- */
+  .tw{overflow-x:auto; margin:0 0 22px; border:1px solid var(--ring); border-radius:14px; background:var(--surface);}
+  table{border-collapse:collapse; width:100%; font-size:13.5px; min-width:440px;}
+  caption{caption-side:top; text-align:left; font-family:var(--mono); font-size:11px; letter-spacing:.05em; color:var(--muted); padding:10px 12px 8px;}
+  th,td{padding:8px 12px; text-align:right; border-bottom:1px solid var(--rule); white-space:nowrap;}
+  th:first-child,td:first-child{text-align:left;}
+  thead th{font-size:11.5px; font-weight:700; color:var(--ink-2); background:var(--plane); border-bottom:2px solid var(--axis);}
+  tbody td{font-family:var(--mono); font-variant-numeric:tabular-nums;}
+  tbody td:first-child{font-family:var(--sans); font-weight:500; white-space:normal; min-width:150px;}
+  tbody tr:last-child td{border-bottom:none;}
+  tr.accent td{background:var(--fill-in);}
+  td.blank{background:var(--fill-in); min-width:92px;}
+  td.u{color:var(--muted);}
+  table.words th, table.words td{text-align:left;}
+  table.words tbody td{font-family:var(--sans);}
+  table.mix th:last-child, table.mix td:last-child{text-align:left; font-family:var(--sans);}
+
+  /* ---------- chips ---------- */
+  .chip{
+    display:inline-block; font-family:var(--mono); font-size:11px; font-weight:700; line-height:1;
+    padding:4px 9px; border-radius:999px; color:#fff; background:var(--chip-x);
+  }
+  .chip.o{background:var(--chip-o);}
+  .chip.up{background:var(--s1);}
+  .chip.dn{background:var(--s2);}
+
+  /* ---------- schematic diagram ---------- */
+  .dgwrap{overflow-x:auto;}
+  .stk{overflow-x:auto;}
+  .stk svg{min-width:600px;}
+  .dg{min-width:620px; font-family:var(--mono);}
+  .dg .pane{fill:var(--surface);}
+  .dg .hl{fill:var(--fill-in);}
+  .dg .bs{fill:none; stroke:var(--s1); stroke-width:2.5;}
+  .dg .pl{fill:none; stroke:var(--s2); stroke-width:2.5;}
+  .dg .sp{stroke:var(--axis); stroke-width:1; stroke-dasharray:4 3;}
+  .dg .cash{stroke:var(--s3); stroke-width:3.5; fill:none; stroke-linecap:round;}
+  .dg .cashh{fill:var(--s3);}
+  .dg .keep{stroke:var(--s4); stroke-width:2; fill:none; stroke-dasharray:5 4;}
+  .dg .keeph{fill:var(--s4);}
+  .dg .t{fill:var(--ink); font-size:13px; font-weight:700;}
+  .dg .s{fill:var(--ink-2); font-size:11px;}
+  .dg .lbl{fill:var(--muted); font-size:10.5px; letter-spacing:.05em;}
+  .dg .hd{fill:var(--ink-2); font-size:11.5px; font-weight:700; letter-spacing:.04em;}
+  .dg .cl{fill:var(--s3); font-size:11.5px; font-weight:700;}
+  .dg .kl{fill:var(--s4); font-size:11px; font-weight:700;}
+  .dg .out{stroke:var(--s2); stroke-width:3.5; fill:none; stroke-linecap:round; stroke-linejoin:round;}
+  .dg .outh{fill:var(--s2);}
+  .dg .ol{fill:var(--s2); font-size:11.5px; font-weight:700;}
+  .dg .swap{stroke:var(--s1); stroke-width:2.5; fill:none; stroke-dasharray:5 4;}
+  .dg .swaph{fill:var(--s1);}
+  .dg .sl{fill:var(--s1); font-size:11px; font-weight:700;}
+  .pl5 .r-rev{fill:var(--s3);}
+  .pl5 .r-pf{fill:var(--s1);}
+  .pl5 .r-pf2{fill:var(--pop);}
+  .pl5 .r-cost{fill:var(--surface); stroke:var(--axis); stroke-width:1.5; stroke-dasharray:5 3;}
+  .pl5 .rt{fill:#fff; font-size:13.5px; font-weight:700;}
+  .pl5 .rt.c{fill:var(--ink-2); font-weight:500;}
+  .pl5 .rn{fill:var(--s1); font-size:13px; font-weight:700;}
+  .pl5 .rn.p2{fill:var(--pop);}
+  .pl5 .ar{stroke:var(--s2); stroke-width:2; fill:none;}
+  .pl5 .arh{fill:var(--s2);}
+  .pl5 .at{fill:var(--ink-2); font-size:12px;}
+  .pl5 .ar.hi{stroke:var(--pop); stroke-width:3;}
+  .pl5 .arh.hi{fill:var(--pop);}
+  .pl5 .at.hi{fill:var(--pop); font-size:12.5px; font-weight:700;}
+
+  /* ---------- quadrant ---------- */
+  .quadwrap{overflow-x:auto;}
+  .quad{display:grid; grid-template-columns:76px 1fr 1fr; gap:6px; min-width:440px;}
+  .qh{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--ink-2); text-align:center; padding:4px 0;}
+  .qs{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--ink-2); display:flex; align-items:center;}
+  .qc{border-radius:14px; padding:10px 12px; background:var(--surface); border:2px solid var(--ring); font-size:12.5px;}
+  .qc b{display:block; font-family:var(--mono); font-size:11px; margin-bottom:5px;}
+  .qc.c1{border-color:var(--s1);} .qc.c1 b{color:var(--s1);}
+  .qc.c2{border-color:var(--s2);} .qc.c2 b{color:var(--s2);}
+  .qc.c3{border-color:var(--s3);} .qc.c3 b{color:var(--s3);}
+  .qc.c4{border-color:var(--axis);} .qc.c4 b{color:var(--muted);}
+  .qc ul{margin:0;} .qc li{border:none; padding:3px 0 3px 14px; font-size:12.5px;}
+  .qc li::before{top:12px; width:5px; height:5px;}
+
+  /* ---------- chart ---------- */
+  figure{margin:0 0 22px; background:var(--surface); border:1px solid var(--ring); border-radius:16px; padding:14px 12px 12px;}
+  .ctitle{display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-family:var(--mono); font-size:11px; letter-spacing:.05em; color:var(--muted); padding:0 2px 10px; flex-wrap:wrap;}
+  .legend{display:flex; gap:14px; flex-wrap:wrap; padding:10px 2px 0;}
+  .lg{display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:11.5px; color:var(--ink-2);}
+  .lg i{width:14px; height:3px; display:inline-block; border-radius:2px;}
+  .lg i.sq{height:10px; width:10px; border-radius:3px;}
+  svg{display:block; width:100%; height:auto; overflow:visible; margin-inline:auto;}
+  .gl{stroke:var(--rule); stroke-width:1;}
+  .ax{stroke:var(--axis); stroke-width:1.5;}
+  .tk{fill:var(--muted); font-family:var(--mono); font-size:10.5px;}
+  .vl{fill:var(--ink); font-family:var(--mono); font-size:11.5px; font-weight:700;}
+  .el{font-family:var(--mono); font-size:11px; font-weight:700; fill:var(--ink-2);}
+  .ln{fill:none; stroke-width:2.5; stroke-linejoin:round; stroke-linecap:round;}
+  .tip{position:fixed; z-index:50; pointer-events:none; opacity:0; background:var(--ink); color:var(--plane); font-family:var(--mono); font-size:11.5px; padding:6px 9px; border-radius:8px; white-space:pre; transition:opacity .1s;}
+
+  /* ---------- exercise / exam ---------- */
+  details{border:1px solid var(--ring); border-radius:12px; background:var(--surface); padding:10px 14px; margin:0 0 12px;}
+  summary{cursor:pointer; font-size:14px; font-weight:700;}
+  details p{margin:10px 0 0; font-family:var(--mono); font-size:13px; white-space:pre-line;}
+  .q{background:var(--surface); border:1px solid var(--ring); border-left:5px solid var(--pop); border-radius:12px; padding:12px 14px; margin:0 0 12px; font-size:14px;}
+  .q .qn{font-family:var(--mono); font-size:11px; color:var(--pop); font-weight:700; display:block; margin-bottom:4px;}
+
+  /* ---------- note / sources ---------- */
+  .note{padding:12px 14px; background:var(--fill-in); border:1px solid var(--ring); border-radius:12px; font-size:13px; color:var(--ink-2); margin:0 0 20px;}
+  .note b{color:var(--ink);}
+  a{color:var(--s1); text-decoration-thickness:1px; text-underline-offset:2px;}
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--pop); outline-offset:2px;}
+  .src{font-size:12.5px; color:var(--ink-2);}
+  .src li{padding-left:20px; font-family:var(--sans);}
+  .src code{font-family:var(--mono); font-size:11.5px;}
+
+  /* ---------- nav ---------- */
+  .nav{display:flex; flex-wrap:wrap; gap:8px; margin-top:34px; padding-top:22px; border-top:3px solid var(--ink);}
+  .nav a{flex:1 1 220px; background:var(--surface); border:1px solid var(--ring); border-radius:12px; padding:12px 14px; text-decoration:none; color:var(--ink); font-size:14px; font-weight:700;}
+  .nav a:hover{border-color:var(--s1);}
+  .nav a b{display:block; font-family:var(--mono); font-size:10.5px; color:var(--muted); font-weight:500; letter-spacing:.06em; margin-bottom:3px;}
+
+
+  /* ---------- three viewpoints ---------- */
+  .eyes{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin:0 0 22px;}
+  .eye{background:var(--surface); border:1px solid var(--ring); border-top:6px solid var(--s1); border-radius:14px; padding:12px 14px;}
+  .eye.e2{border-top-color:var(--s2);} .eye.e3{border-top-color:var(--s3);}
+  .eye .who{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--s1);}
+  .eye.e2 .who{color:var(--s2);} .eye.e3 .who{color:var(--s3);}
+  .eye .q2{font-size:15px; font-weight:900; margin:4px 0 8px; line-height:1.4;}
+  .eye .m{font-family:var(--mono); font-size:12px; color:var(--ink-2); line-height:1.7;}
+  .eye .m b{color:var(--ink);}
+  .chip.e1{background:var(--s1);} .chip.e2{background:var(--s2);} .chip.e3{background:var(--s3);}
+  .chip.warn{background:var(--pop);}
+  .steps{counter-reset:st;}
+  .steps li{padding-left:34px;}
+  .steps li::before{
+    counter-increment:st; content:counter(st); background:var(--ink); color:#fff;
+    width:20px; height:20px; top:8px; left:0; font-family:var(--mono); font-size:11px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  @media print{
+    body{background:#fff;}
+    section{break-inside:avoid;}
+    figure,.tw{break-inside:avoid;}
+  }
+  /* 文章主体の表：全列左寄せ */
+  table.txt th, table.txt td{text-align:left; white-space:normal;}
+  table.txt tbody td{font-family:var(--sans);}
+
+  /* ---------- 一覧へ戻る（ページ上部） ---------- */
+  .backtop{padding-block:14px 0;}
+  .backtop a{display:inline-block; font-family:var(--mono,inherit); font-size:11.5px; font-weight:500; letter-spacing:.06em; color:inherit; opacity:.62; text-decoration:none;}
+  .backtop a:hover{opacity:1; text-decoration:underline;}
+  .backtop a:focus-visible{opacity:1;}
+  @media print{ .backtop{display:none;} }
+</style>
+
+</head>
+<body>
+<div class="wrap backtop"><a href="index.html">← 資料一覧</a></div>
+<div class="wrap">
+
+  <!-- ============ header ============ -->
+  <header>
+    <div class="eyebrow">2年イノプロB　Day10　2026年12月7日　講義要点</div>
+    <h1>うねりを読み、<em>マスク帝国を分解する</em></h1>
+    <dl class="facts">
+      <div><dt>導入</dt><dd>3部構成のねらい・PayPayポイントとレバレッジ（志村）</dd></div>
+      <div><dt>①</dt><dd>うねり・移動平均・MACD（廻）</dd></div>
+      <div><dt>②</dt><dd>マスク帝国の統合と日本（田村）</dd></div>
+      <div><dt>③</dt><dd>うねり投資の週次ダッシュボード（秋山）</dd></div>
+    </dl>
+  </header>
+
+  <!-- ============ 1 ============ -->
+  <section>
+    <div class="num">1</div>
+    <div>
+      <h2>要点</h2>
+      <p class="sub">資料 <a href="a02-1207.html">うねりを読む</a>。今回から先輩が3人になり、①用語・②地政学・③アプリの3部構成に。録音は先生の導入の途中から。</p>
+      <ul>
+        <li><b>世の中を金融で切る</b>　ニュースを集め、アプリに落とし、投資の行動まで。政治の出来事が自分の資産にどう響くかを体感する</li>
+        <li><b>PayPayポイントもファイナンス</b>　払う → ポイント → 運用で増やす → そのまま支払いに使う。3倍・5倍のコースは、損も3倍・5倍</li>
+        <li><b>うねりを測る道具</b>　移動平均で値動きをならし、短期線と長期線のクロスと MACD で勢いを見る。テクニカルだけで決めず、ニュースと組み合わせる</li>
+        <li><b>マスク帝国の統合</b>　テスラとスペースXの合併は、発表が年末〜来年初め、成立は来年後半の見込み。最大のハードルはテスラ株主の過半数の賛成</li>
+        <li><b>手法はAIですぐ試せる</b>　本やネットで見つけた手法のルールを箇条書きにしてAIに渡せば、ダッシュボードになる。買い候補は下げた理由を必ず調べる</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 2 ============ -->
+  <section>
+    <div class="num">2</div>
+    <div>
+      <h2>授業のねらいとPayPayポイント<span class="h2s">　-　導入（志村）</span></h2>
+      <p class="sub">約14分（冒頭は録音外）。資料 節1。</p>
+      <ul class="steps">
+        <li><b>3部構成</b>　①金融の言葉とコンセプト（定期試験のように覚える）、②地政学（政治が経済・株価にどう響くか）、③秋山さんのアプリづくり（毎回機能を1つずつ足して精度を上げる）</li>
+        <li><b>評論家で終わらない</b>　ニュースを知るだけなら評論家。自分の資産と人生にどう影響するかまでを、アプリで体感する</li>
+        <li><b>投資家の目でAIを見る</b>　文字を入れるだけでアプリができる時代。どこで働くかだけでなく、どこに投資すれば自分の得になるかを考える。無料で手に入るデータをAIで加工すれば、資産と暮らしをよくできる</li>
+        <li><b>PayPayポイント</b>　お金は「仕組み」の中に入れないと増えない。PayPay で払う → ポイントがつく → 運用に回すと増える（減ることもある）→ そのまま支払いに使える。やり方が分からなければ、AIに画面を見せて聞けばよい</li>
+        <li><b>レバレッジ</b>　3倍・5倍のコースは「5倍儲かるが、損するときも5倍」。利回りを学んだ人は、リスクと儲け方を分かったうえで選ぶ。値下がりで儲かる商品（オプションのコール・プット）もある</li>
+        <li><b>理論は少し知っておく</b>　MACD を完璧に説明できなくてよい。「5倍はレバレッジだな」「MACD で買いのサインが出たんだな」と分かる程度に</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 3 ============ -->
+  <section>
+    <div class="num">3</div>
+    <div>
+      <h2>うねり・移動平均・MACD<span class="h2s">　-　経済・株式用語（廻）</span></h2>
+      <p class="sub">約5.5分。資料 節2。やることは3つ：うねりを観察する → 移動平均で見えるようにする → MACD で勢いを測る。</p>
+      <ul class="steps">
+        <li><b>株はうねる</b>　上がったり下がったりを繰り返す。そのうねりを読むのが移動平均</li>
+        <li><b>移動平均</b>　直近5日の終値を足して5で割れば5日移動平均。単純に平均する SMA と、直近の値を重く見る EMA がある</li>
+        <li><b>期間の長さ</b>　25日線はなめらか、5日線は激しく動く。長くすると細かい動きに振り回されにくいが、反応は遅くなる（授業では「リスクが低くなる」と説明）</li>
+        <li><b>ゴールデンクロスとデッドクロス</b>　短期線が長期線を上に抜けると上昇のサイン、下に抜けると下降のサイン</li>
+        <li><b>MACD</b>　短期と長期の移動平均の「間」を見る。間が広がれば勢いが強く、狭まれば勢いが落ちている。資料の図の三角は、下降から上昇に転じるサイン</li>
+        <li><b>まとめ</b>　これはテクニカルな手法。株価は地政学などのニュースで大きく動くので、ニュースを日頃から追い、組み合わせて使う</li>
+      </ul>
+      <p>先生の補足：今日は「うねり・移動平均・MACD」という言葉と、こういう仕組みで売買されて株価が動いている、を押さえれば十分。</p>
+    </div>
+  </section>
+
+  <!-- ============ 4 ============ -->
+  <section>
+    <div class="num">4</div>
+    <div>
+      <h2>マスク帝国の統合と日本<span class="h2s">　-　地政学（田村）</span></h2>
+      <p class="sub">約10.5分。資料 節3。廻さんのテクニカルに対して、こちらはファンダメンタル。これから起こることを予測して、どこに張るかを考える。</p>
+      <ul class="steps">
+        <li><b>結論</b>　合併の発表は早ければ今年末〜来年初め、成立は来年後半。最大のハードルはテスラ株主の過半数が賛成するか</li>
+        <li><b>規模</b>　2社の時価総額は合わせて3.2〜3.5兆ドル（約550兆円）で、歴史上最大規模。マスク氏のテスラの持ち株は約20%で決める力が比較的弱く、スペースXは議決権の多い株で強く支配している</li>
+        <li><b>スペースXの勢い</b>　7〜9月期の売上は前年比161%増の146億ドル。設備投資は481億ドルで売上を大きく上回り、上場で得たお金でまかなっている</li>
+        <li><b>垂直統合</b>　ロボット、電気自動車、太陽光、スターリンク。バラバラに見えて1本の線でつながる。ボトルネックを自社に取り込み、サプライチェーンの上から下まで自社でやる</li>
+        <li><b>なぜ合併するか</b>　①テスラ側の支配権も取れる。②テスラ（ロボット）・テラファブ（チップ）・スペースX（打ち上げと通信）・xAI（AI）が1つの循環になり、稼いだお金を一番伸びる分野へ回せる。形は株式交換が有力</li>
+        <li><b>遅れる可能性</b>　12月3日のテスラ株主総会で、取締役会議長は「前進しているが、まだ合意していない」と話した</li>
+        <li><b>オースティンの今</b>　テスラ本社のある街では、昼でも中心部に人が少なく、人が運転する車より無人タクシーのほうが多い。オフィスの22%が空いている</li>
+      </ul>
+      <div class="tw">
+        <table class="txt wrap">
+          <caption>日本への5つの影響</caption>
+          <thead><tr><th>分野</th><th>何が起こりそうか</th></tr></thead>
+          <tbody>
+            <tr><td>自動車</td><td class="l">テスラの自動運転支援が日本でも始まりそう。合併で資金力が増せば、トヨタ・ホンダとの競争が前倒しで激しくなる</td></tr>
+            <tr><td>都市・仕事</td><td class="l">オフィスの減少や運転手の仕事が減る可能性。ただ日本は人手不足なので、無人化は仕事を奪うより不足を補う面が大きい</td></tr>
+            <tr><td>通信インフラ</td><td class="l">KDDI・ドコモ・ソフトバンクはすでにスターリンクを使う。便利な一方、災害時に通信を米国の1社に頼るリスクがある。楽天は別の衛星会社と組む</td></tr>
+            <tr><td>半導体・データセンター</td><td class="l">テラファブが実現すれば、半導体製造装置をつくる日本企業に注文が増える</td></tr>
+            <tr><td>投資</td><td class="l">テスラ株は日本の証券会社でも買え、合併後は統合会社の株に切り替わる</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><b>分析の型</b>　市場全体 → 業界 → 会社 → 取引先 → 競合・指標と、外側から順に見る。この型をそのままAIに渡せば、株の評価に使える</li>
+        <li><b>これからの注目点</b>　①年末〜来年初めに合併が発表されるか　②テスラの自動運転が日本で使えるか　③規制当局の審査とテスラ株主の投票を通るか</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 5 ============ -->
+  <section>
+    <div class="num">5</div>
+    <div>
+      <h2>うねり投資の週次ダッシュボード<span class="h2s">　-　AIアプリ生成（秋山）</span></h2>
+      <p class="sub">約18分。資料 節4。大事なのはアプリを作ることではなく、見つけた手法を手軽に試すこと。今回は「もし今日買ったら」を登録して値動きを見る機能を足した。</p>
+      <h3>うねり投資とは</h3>
+      <ul class="steps">
+        <li>上がり下がりを繰り返す銘柄を探し、下がり切ったところで買い、上がり切る手前で売る。秋山さんが本で知った手法</li>
+        <li>ネットや本の手法も、ルールを箇条書きにして「これを試すにはどんなツールが必要か」とAIに相談すれば、すぐ実践できる</li>
+        <li>過去10年での秋山さんの検証：−5%で損切りするとかなり負け越し、損切りしないほうが成績がよかった。同じ値幅を行き来する期間（ボックス）が長いほどよく、1年（52週）以上がよさそう。今回のプロンプトにも入れた</li>
+      </ul>
+      <h3>作り方と使い方</h3>
+      <ul class="steps">
+        <li>Notion の「うねり投資週次ダッシュボードを一気に作ろう」のテキストを、MUSE か普段使っているAIに貼るだけ。東証プライムとナスダックの約1,600銘柄を、毎週土曜日に判定する</li>
+        <li>画面は上から、市場全体のサマリー → 自分の保有銘柄 → 新しく買いのサインが出た候補（この日は3つ）</li>
+        <li>銘柄の詳細では、直近3年のチャート、ボックスの長さ、下の線（サポート）と上の線、何回タッチしたか、買い・売りの目安が見られる</li>
+        <li><b>下げた理由を調べる</b>　買い候補は値下がりしている銘柄なので、資料のプロンプトで「直近1〜3か月下がっている理由」を調べ、市場全体の下げか、業界の下げか、その会社だけの悪材料かを切り分ける</li>
+        <li><b>例：キッツ（6498）</b>　AIの答えは、1か月で−4%、2か月で−17%。大きく下げた日は、米国のデータセンター規制への不安でAI・半導体株がまとめて売られた日と重なり、日経平均も大きく下げていた。会社だけの問題とは限らない</li>
+        <li><b>ペーパートレード</b>　チャットで「6498 を100株買ったことにして」と頼むとダッシュボードに出る。来週上がったか下がったかを見る</li>
+        <li><b>ウォッチリスト</b>　今は高いが、下がったら買いたい銘柄を登録しておく（例：日立製作所、この日は5,682円）</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 6 ============ -->
+  <section>
+    <div class="num">6</div>
+    <div>
+      <h2>まとめと連絡<span class="h2s">　-　志村</span></h2>
+      <ul class="steps">
+        <li>配ったプロンプト（約4万字）をAIに入れて、ダッシュボードを作る。時間がかかるので、家に帰ってからでもよい。毎週ここに機能を足していく</li>
+        <li>とにかくAIを動かしてみる。普通のニュースのダッシュボードも作る</li>
+        <li>出欠は Classroom の Google フォームで、期限までに答える（この授業だけ）</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 7 ============ -->
+  <section>
+    <div class="num">7</div>
+    <div>
+      <h2>質問集</h2>
+      <p class="sub">授業で投げかけられた問い。ほとんどの問いに声の答えはなかった。着地点は閉じてある。</p>
+
+      <div class="q"><span class="qn">先生の問い</span>PayPay ポイントの運用をしている人はいるか。儲かっているか。</div>
+      <details><summary>着地点</summary><p>ポイントを運用に回すと、値上がりすれば増え、そのまま支払いに使える。3倍・5倍のコースは損も3倍・5倍。お金を借りて運用するレバレッジでは、手持ちを失ったうえに借金が残ることもある（<a href="a02-1207.html#point">資料 節1</a>）。</p></details>
+
+      <div class="q"><span class="qn">田村さんの問い</span>スペースXとテスラは、それぞれ何をしている会社か。</div>
+      <details><summary>着地点</summary><p>スペースXはロケットの打ち上げと衛星通信（スターリンク）、テスラは電気自動車・蓄電池・太陽光、ロボット（Optimus）。マスク氏はこれに AI（xAI）とチップ（テラファブ）を加えて、1つの循環にしようとしている。</p></details>
+
+      <div class="q"><span class="qn">授業の論点</span>移動平均の期間を長くすると、何が変わるか。</div>
+      <details><summary>着地点</summary><p>線がなめらかになり、細かい上げ下げに振り回されにくくなる。その代わり、反応が遅くなる。長くすればリスクがなくなるわけではない。</p></details>
+
+      <div class="q"><span class="qn">授業の論点</span>買い候補が大きく下げていたら、まず何を調べるか。</div>
+      <details><summary>着地点</summary><p>下げたのが市場全体か、業界か、その会社だけかを切り分ける。会社だけの悪材料（業績悪化・不祥事）なら、うねりは戻らないかもしれない。決算発表が近いかも確かめる。</p></details>
+
+      <div class="q"><span class="qn">授業後の質問</span>このダッシュボードは何のために作るのか。</div>
+      <details><summary>着地点</summary><p>録音では「後で答える」で、答えは残っていない。授業の流れからは、人の目では追えない約1,600銘柄から、決めたルールに合う銘柄をAIに毎週探させ、自分は最後の判断（下げた理由・業績）だけに集中するため。</p></details>
+    </div>
+  </section>
+
+  <!-- ============ 8 ============ -->
+  <section>
+    <div class="num">8</div>
+    <div>
+      <h2>出典</h2>
+      <ul class="src">
+        <li>本資料　2026年12月7日の講義（志村・廻・田村・秋山）の文字起こしから要約。録音は先生の導入の途中から始まっていて、授業の後の雑談は含めない</li>
+        <li>合併・売上・オースティンの数字は授業での発言。確かめた数字は <a href="a02-1207.html">12月7日の資料</a> の出典を参照</li>
+        <li>買い候補の「6498」は、文字起こしでは「KIDS」と聞こえるが、証券コードからキッツと判断した。下落率は授業中のAIの答え</li>
+        <li>うねり投資の過去10年の検証は、秋山さんの手元での検証で、本資料では確かめていない</li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="nav">
+    <a href="y13-2nen-1123.html"><b>← 前の資料</b>好決算でも下がる株と、質問を資産にする</a>
+    <a href="y16-2nen-1214.html"><b>次の資料 →</b>堀と現金で会社を見る、AIのお金の流れ</a>
+    <a href="a02-1207.html"><b>関連</b>うねりを読む（12月7日の資料）</a>
+    <a href="index.html#memo"><b>一覧</b>イノベーションプロジェクト 授業資料</a>
+  </nav>
+
+</div>
+</body>
+</html>
