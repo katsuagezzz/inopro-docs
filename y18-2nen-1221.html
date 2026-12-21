@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="2年イノプロB Day12（2026年12月21日）の講義要点。取引手法の4つの枠、M&amp;Aとロールアップ、オプションを保険で考えるホイール戦略。">
+<title>下がっても、動かなくても稼ぐ？取引手法・M&amp;A・ホイール戦略</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+  /* ===== tokens ===== イノプロB共通のポップ配色。構造・タイポは全資料共通 ===== */
+  :root{
+    --plane:#fdfaf4;
+    --surface:#ffffff;
+    --ink:#141019;
+    --ink-2:#5b5468;
+    --muted:#8d869b;
+    --rule:#e9e2f2;
+    --axis:#cfc7de;
+    --ring:rgba(20,16,25,0.12);
+    --s1:#4361ee;
+    --s2:#f8550d;
+    --s3:#0fb87f;
+    --s4:#ffb300;
+    --pop:#ff3d81;
+    --fill-in:#eef1ff;
+    --chip-o:#0fb87f;
+    --chip-x:#8d869b;
+    --sans:"Noto Sans JP","Hiragino Sans",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --plane:#120f18; --surface:#1d1926;
+      --ink:#ffffff; --ink-2:#c7c0d6; --muted:#918aa1;
+      --rule:#2e2840; --axis:#3d3653; --ring:rgba(255,255,255,0.14);
+      --s1:#6b83ff; --s2:#ff7a3d; --s3:#1fd396; --s4:#ffc233;
+      --pop:#ff5f97;
+      --fill-in:#242041;
+      --chip-o:#1fd396; --chip-x:#918aa1;
+    }
+  }
+  :root[data-theme="dark"]{
+    --plane:#120f18; --surface:#1d1926;
+    --ink:#ffffff; --ink-2:#c7c0d6; --muted:#918aa1;
+    --rule:#2e2840; --axis:#3d3653; --ring:rgba(255,255,255,0.14);
+    --s1:#6b83ff; --s2:#ff7a3d; --s3:#1fd396; --s4:#ffc233;
+    --pop:#ff5f97;
+    --fill-in:#242041;
+    --chip-o:#1fd396; --chip-x:#918aa1;
+  }
+  html{color-scheme:light dark;}
+  *{box-sizing:border-box;}
+  img{max-width:100%;}
+  [hidden]{display:none!important;}
+
+  body{
+    margin:0; background:var(--plane); color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px; margin:0 auto; padding-block:40px 88px; padding-left:24px; padding-right:24px;}
+  @media (max-width:640px){ .wrap{padding-left:16px; padding-right:16px; padding-block:28px 64px;} }
+
+  /* ---------- header ---------- */
+  .eyebrow{
+    display:inline-block; font-family:var(--mono); font-size:11.5px; letter-spacing:.08em;
+    color:#fff; background:var(--pop); padding:5px 11px; border-radius:999px;
+  }
+  h1{font-size:clamp(28px,5vw,42px); font-weight:900; letter-spacing:-.02em; margin:12px 0 18px; line-height:1.15;}
+  h1 em{font-style:normal; background:linear-gradient(transparent 62%, var(--s4) 62%);}
+  .facts{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;}
+  .facts div{flex:1 1 170px; padding:10px 14px; min-width:0; background:var(--surface); border:1px solid var(--ring); border-radius:12px;}
+  .facts dt{font-family:var(--mono); font-size:10.5px; color:var(--muted); letter-spacing:.06em;}
+  .facts dd{margin:2px 0 0; font-size:13.5px; font-weight:700;}
+
+  /* ---------- section ---------- */
+  section{
+    display:grid; grid-template-columns:44px minmax(0,1fr); gap:0 16px;
+    padding-top:36px; margin-top:34px; border-top:3px solid var(--ink);
+  }
+  section:first-of-type{margin-top:36px;}
+  @media (max-width:640px){ section{grid-template-columns:minmax(0,1fr); gap:0;} .num{margin-bottom:8px;} }
+  .num{
+    font-family:var(--mono); font-size:16px; font-weight:700; color:#fff; background:var(--ink);
+    width:32px; height:32px; border-radius:999px; display:flex; align-items:center; justify-content:center; line-height:1;
+  }
+  section:nth-of-type(1) .num{background:var(--s1);}
+  section:nth-of-type(2) .num{background:var(--s2);}
+  section:nth-of-type(3) .num{background:var(--s3);}
+  section:nth-of-type(4) .num{background:var(--s4);}
+  section:nth-of-type(5) .num{background:var(--pop);}
+  section:nth-of-type(6) .num{background:var(--s1);}
+  section:nth-of-type(7) .num{background:var(--s2);}
+  section:nth-of-type(8) .num{background:var(--s3);}
+  section:nth-of-type(9) .num{background:var(--s4);}
+  section:nth-of-type(10) .num{background:var(--ink);}
+  .h2s{font-size:15px; font-weight:500; color:var(--ink-2);}
+  h2{font-size:23px; font-weight:900; margin:0 0 4px; line-height:1.3; letter-spacing:-.01em;}
+  .sub{font-family:var(--mono); font-size:12px; color:var(--ink-2); margin:0 0 20px;}
+  h3{
+    font-size:13px; font-weight:700; margin:28px 0 10px; letter-spacing:.02em; color:var(--ink);
+    display:inline-block; border-bottom:3px solid var(--s4); padding-bottom:2px;
+  }
+  h3:first-child{margin-top:0;}
+  h4{font-size:12px; font-weight:700; margin:20px 0 8px; letter-spacing:.02em; color:var(--ink-2);}
+  p{margin:0 0 14px; font-size:14px;}
+  .ans{margin-top:12px;}
+  .ans > :last-child{margin-bottom:0;}
+
+  /* ---------- formula ---------- */
+  .formula{
+    font-family:var(--mono); font-size:14px; font-weight:500;
+    background:var(--surface); border:1px solid var(--ring); border-left:5px solid var(--s1); border-radius:12px;
+    padding:12px 14px; margin:0 0 20px; overflow-x:auto; white-space:pre; line-height:1.85;
+  }
+
+  /* ---------- list ---------- */
+  ul{margin:0 0 18px; padding-left:0; list-style:none;}
+  li{padding:7px 0 7px 20px; border-bottom:1px solid var(--rule); font-size:14px; position:relative;}
+  li::before{content:""; position:absolute; left:2px; top:15px; width:8px; height:8px; border-radius:999px; background:var(--s4);}
+  li b{font-weight:700;}
+
+  /* ---------- number tiles ---------- */
+  .tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin:0 0 22px;}
+  .tile{background:var(--surface); border:1px solid var(--ring); border-radius:14px; padding:12px 14px;}
+  .tile dt{font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; color:var(--muted);}
+  .tile dd{margin:4px 0 0; font-family:var(--mono); font-size:24px; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.15;}
+  .tile .u{font-size:12px; font-weight:500; color:var(--ink-2); margin-left:2px;}
+  .tile.t1 dd{color:var(--s1);} .tile.t2 dd{color:var(--s2);} .tile.t3 dd{color:var(--s3);}
+
+  /* ---------- table ---------- */
+  .tw{overflow-x:auto; margin:0 0 22px; border:1px solid var(--ring); border-radius:14px; background:var(--surface);}
+  table{border-collapse:collapse; width:100%; font-size:13.5px; min-width:440px;}
+  caption{caption-side:top; text-align:left; font-family:var(--mono); font-size:11px; letter-spacing:.05em; color:var(--muted); padding:10px 12px 8px;}
+  th,td{padding:8px 12px; text-align:right; border-bottom:1px solid var(--rule); white-space:nowrap;}
+  th:first-child,td:first-child{text-align:left;}
+  thead th{font-size:11.5px; font-weight:700; color:var(--ink-2); background:var(--plane); border-bottom:2px solid var(--axis);}
+  tbody td{font-family:var(--mono); font-variant-numeric:tabular-nums;}
+  tbody td:first-child{font-family:var(--sans); font-weight:500; white-space:normal; min-width:150px;}
+  tbody tr:last-child td{border-bottom:none;}
+  tr.accent td{background:var(--fill-in);}
+  td.blank{background:var(--fill-in); min-width:92px;}
+  td.u{color:var(--muted);}
+  table.words th, table.words td{text-align:left;}
+  table.words tbody td{font-family:var(--sans);}
+  table.mix th:last-child, table.mix td:last-child{text-align:left; font-family:var(--sans);}
+
+  /* ---------- chips ---------- */
+  .chip{
+    display:inline-block; font-family:var(--mono); font-size:11px; font-weight:700; line-height:1;
+    padding:4px 9px; border-radius:999px; color:#fff; background:var(--chip-x);
+  }
+  .chip.o{background:var(--chip-o);}
+  .chip.up{background:var(--s1);}
+  .chip.dn{background:var(--s2);}
+
+  /* ---------- schematic diagram ---------- */
+  .dgwrap{overflow-x:auto;}
+  .stk{overflow-x:auto;}
+  .stk svg{min-width:600px;}
+  .dg{min-width:620px; font-family:var(--mono);}
+  .dg .pane{fill:var(--surface);}
+  .dg .hl{fill:var(--fill-in);}
+  .dg .bs{fill:none; stroke:var(--s1); stroke-width:2.5;}
+  .dg .pl{fill:none; stroke:var(--s2); stroke-width:2.5;}
+  .dg .sp{stroke:var(--axis); stroke-width:1; stroke-dasharray:4 3;}
+  .dg .cash{stroke:var(--s3); stroke-width:3.5; fill:none; stroke-linecap:round;}
+  .dg .cashh{fill:var(--s3);}
+  .dg .keep{stroke:var(--s4); stroke-width:2; fill:none; stroke-dasharray:5 4;}
+  .dg .keeph{fill:var(--s4);}
+  .dg .t{fill:var(--ink); font-size:13px; font-weight:700;}
+  .dg .s{fill:var(--ink-2); font-size:11px;}
+  .dg .lbl{fill:var(--muted); font-size:10.5px; letter-spacing:.05em;}
+  .dg .hd{fill:var(--ink-2); font-size:11.5px; font-weight:700; letter-spacing:.04em;}
+  .dg .cl{fill:var(--s3); font-size:11.5px; font-weight:700;}
+  .dg .kl{fill:var(--s4); font-size:11px; font-weight:700;}
+  .dg .out{stroke:var(--s2); stroke-width:3.5; fill:none; stroke-linecap:round; stroke-linejoin:round;}
+  .dg .outh{fill:var(--s2);}
+  .dg .ol{fill:var(--s2); font-size:11.5px; font-weight:700;}
+  .dg .swap{stroke:var(--s1); stroke-width:2.5; fill:none; stroke-dasharray:5 4;}
+  .dg .swaph{fill:var(--s1);}
+  .dg .sl{fill:var(--s1); font-size:11px; font-weight:700;}
+  .pl5 .r-rev{fill:var(--s3);}
+  .pl5 .r-pf{fill:var(--s1);}
+  .pl5 .r-pf2{fill:var(--pop);}
+  .pl5 .r-cost{fill:var(--surface); stroke:var(--axis); stroke-width:1.5; stroke-dasharray:5 3;}
+  .pl5 .rt{fill:#fff; font-size:13.5px; font-weight:700;}
+  .pl5 .rt.c{fill:var(--ink-2); font-weight:500;}
+  .pl5 .rn{fill:var(--s1); font-size:13px; font-weight:700;}
+  .pl5 .rn.p2{fill:var(--pop);}
+  .pl5 .ar{stroke:var(--s2); stroke-width:2; fill:none;}
+  .pl5 .arh{fill:var(--s2);}
+  .pl5 .at{fill:var(--ink-2); font-size:12px;}
+  .pl5 .ar.hi{stroke:var(--pop); stroke-width:3;}
+  .pl5 .arh.hi{fill:var(--pop);}
+  .pl5 .at.hi{fill:var(--pop); font-size:12.5px; font-weight:700;}
+
+  /* ---------- quadrant ---------- */
+  .quadwrap{overflow-x:auto;}
+  .quad{display:grid; grid-template-columns:76px 1fr 1fr; gap:6px; min-width:440px;}
+  .qh{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--ink-2); text-align:center; padding:4px 0;}
+  .qs{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--ink-2); display:flex; align-items:center;}
+  .qc{border-radius:14px; padding:10px 12px; background:var(--surface); border:2px solid var(--ring); font-size:12.5px;}
+  .qc b{display:block; font-family:var(--mono); font-size:11px; margin-bottom:5px;}
+  .qc.c1{border-color:var(--s1);} .qc.c1 b{color:var(--s1);}
+  .qc.c2{border-color:var(--s2);} .qc.c2 b{color:var(--s2);}
+  .qc.c3{border-color:var(--s3);} .qc.c3 b{color:var(--s3);}
+  .qc.c4{border-color:var(--axis);} .qc.c4 b{color:var(--muted);}
+  .qc ul{margin:0;} .qc li{border:none; padding:3px 0 3px 14px; font-size:12.5px;}
+  .qc li::before{top:12px; width:5px; height:5px;}
+
+  /* ---------- chart ---------- */
+  figure{margin:0 0 22px; background:var(--surface); border:1px solid var(--ring); border-radius:16px; padding:14px 12px 12px;}
+  .ctitle{display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-family:var(--mono); font-size:11px; letter-spacing:.05em; color:var(--muted); padding:0 2px 10px; flex-wrap:wrap;}
+  .legend{display:flex; gap:14px; flex-wrap:wrap; padding:10px 2px 0;}
+  .lg{display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:11.5px; color:var(--ink-2);}
+  .lg i{width:14px; height:3px; display:inline-block; border-radius:2px;}
+  .lg i.sq{height:10px; width:10px; border-radius:3px;}
+  svg{display:block; width:100%; height:auto; overflow:visible; margin-inline:auto;}
+  .gl{stroke:var(--rule); stroke-width:1;}
+  .ax{stroke:var(--axis); stroke-width:1.5;}
+  .tk{fill:var(--muted); font-family:var(--mono); font-size:10.5px;}
+  .vl{fill:var(--ink); font-family:var(--mono); font-size:11.5px; font-weight:700;}
+  .el{font-family:var(--mono); font-size:11px; font-weight:700; fill:var(--ink-2);}
+  .ln{fill:none; stroke-width:2.5; stroke-linejoin:round; stroke-linecap:round;}
+  .tip{position:fixed; z-index:50; pointer-events:none; opacity:0; background:var(--ink); color:var(--plane); font-family:var(--mono); font-size:11.5px; padding:6px 9px; border-radius:8px; white-space:pre; transition:opacity .1s;}
+
+  /* ---------- exercise / exam ---------- */
+  details{border:1px solid var(--ring); border-radius:12px; background:var(--surface); padding:10px 14px; margin:0 0 12px;}
+  summary{cursor:pointer; font-size:14px; font-weight:700;}
+  details p{margin:10px 0 0; font-family:var(--mono); font-size:13px; white-space:pre-line;}
+  .q{background:var(--surface); border:1px solid var(--ring); border-left:5px solid var(--pop); border-radius:12px; padding:12px 14px; margin:0 0 12px; font-size:14px;}
+  .q .qn{font-family:var(--mono); font-size:11px; color:var(--pop); font-weight:700; display:block; margin-bottom:4px;}
+
+  /* ---------- note / sources ---------- */
+  .note{padding:12px 14px; background:var(--fill-in); border:1px solid var(--ring); border-radius:12px; font-size:13px; color:var(--ink-2); margin:0 0 20px;}
+  .note b{color:var(--ink);}
+  a{color:var(--s1); text-decoration-thickness:1px; text-underline-offset:2px;}
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--pop); outline-offset:2px;}
+  .src{font-size:12.5px; color:var(--ink-2);}
+  .src li{padding-left:20px; font-family:var(--sans);}
+  .src code{font-family:var(--mono); font-size:11.5px;}
+
+  /* ---------- nav ---------- */
+  .nav{display:flex; flex-wrap:wrap; gap:8px; margin-top:34px; padding-top:22px; border-top:3px solid var(--ink);}
+  .nav a{flex:1 1 220px; background:var(--surface); border:1px solid var(--ring); border-radius:12px; padding:12px 14px; text-decoration:none; color:var(--ink); font-size:14px; font-weight:700;}
+  .nav a:hover{border-color:var(--s1);}
+  .nav a b{display:block; font-family:var(--mono); font-size:10.5px; color:var(--muted); font-weight:500; letter-spacing:.06em; margin-bottom:3px;}
+
+
+  /* ---------- three viewpoints ---------- */
+  .eyes{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin:0 0 22px;}
+  .eye{background:var(--surface); border:1px solid var(--ring); border-top:6px solid var(--s1); border-radius:14px; padding:12px 14px;}
+  .eye.e2{border-top-color:var(--s2);} .eye.e3{border-top-color:var(--s3);}
+  .eye .who{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--s1);}
+  .eye.e2 .who{color:var(--s2);} .eye.e3 .who{color:var(--s3);}
+  .eye .q2{font-size:15px; font-weight:900; margin:4px 0 8px; line-height:1.4;}
+  .eye .m{font-family:var(--mono); font-size:12px; color:var(--ink-2); line-height:1.7;}
+  .eye .m b{color:var(--ink);}
+  .chip.e1{background:var(--s1);} .chip.e2{background:var(--s2);} .chip.e3{background:var(--s3);}
+  .chip.warn{background:var(--pop);}
+  .steps{counter-reset:st;}
+  .steps li{padding-left:34px;}
+  .steps li::before{
+    counter-increment:st; content:counter(st); background:var(--ink); color:#fff;
+    width:20px; height:20px; top:8px; left:0; font-family:var(--mono); font-size:11px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  @media print{
+    body{background:#fff;}
+    section{break-inside:avoid;}
+    figure,.tw{break-inside:avoid;}
+  }
+  /* 文章主体の表：全列左寄せ */
+  table.txt th, table.txt td{text-align:left; white-space:normal;}
+  table.txt tbody td{font-family:var(--sans);}
+
+  /* ---------- 一覧へ戻る（ページ上部） ---------- */
+  .backtop{padding-block:14px 0;}
+  .backtop a{display:inline-block; font-family:var(--mono,inherit); font-size:11.5px; font-weight:500; letter-spacing:.06em; color:inherit; opacity:.62; text-decoration:none;}
+  .backtop a:hover{opacity:1; text-decoration:underline;}
+  .backtop a:focus-visible{opacity:1;}
+  @media print{ .backtop{display:none;} }
+</style>
+
+</head>
+<body>
+<div class="wrap backtop"><a href="index.html">← 資料一覧</a></div>
+<div class="wrap">
+
+  <!-- ============ header ============ -->
+  <header>
+    <div class="eyebrow">2年イノプロB　Day12　2026年12月21日　講義要点</div>
+    <h1>下がっても、動かなくても稼ぐ？<em>取引手法・M&amp;A・ホイール戦略</em></h1>
+    <dl class="facts">
+      <div><dt>①</dt><dd>株の取引手法入門（田村）</dd></div>
+      <div><dt>②</dt><dd>そもそもM&amp;Aとは？ロールアップとは？（廻）</dd></div>
+      <div><dt>③</dt><dd>オプションを保険で考える・ホイール戦略の判定ツール（秋山）</dd></div>
+      <div><dt>まとめ</dt><dd>理論は難しくても、AIに入れれば使える（志村）</dd></div>
+    </dl>
+  </header>
+
+  <!-- ============ 1 ============ -->
+  <section>
+    <div class="num">1</div>
+    <div>
+      <h2>要点</h2>
+      <p class="sub">資料 <a href="a04-1221.html">カラ売りとオプション、M&amp;Aのロールアップ、損益シミュレーター</a>。今日を含めて残りは4回（12/26の土曜日と来年1月）。</p>
+      <ul>
+        <li><b>取引手法は「方向」と「損の上限」で分ける</b>　上がって儲かるか下がって儲かるか、損に上限があるかないか。現物・信用買い・空売り・オプション・先物・CFD をこの4つの枠に置く</li>
+        <li><b>レバレッジは損も大きくする</b>　信用買いは手元の約3.3倍まで買えるが、10%の下げで手元の3分の1が消える</li>
+        <li><b>M&amp;Aは「時間を買う」</b>　ロールアップは、細かく分かれた業界の小さな会社を次々に買ってまとめる戦略。小さな会社は安い倍率で買え、まとまると高い倍率で評価される</li>
+        <li><b>オプションは保険</b>　プット＝値下がりへの保険、コール＝値上がりへの保険。買い手は保険料（プレミアム）を払い、売り手は保険料をもらう代わりに「事故」のときに払う</li>
+        <li><b>ホイール戦略</b>　買いたい値段のプットを売って保険料をもらい、買えたら売りたい値段のコールを売る。これをくり返す</li>
+        <li><b>先生のまとめ</b>　かつては投資会社やプライベートバンカーが高い報酬で教えていた情報とツールが、今はただで手に入る。理論が難しくても、まずプロンプトを入れて動かしてみる</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 2 ============ -->
+  <section>
+    <div class="num">2</div>
+    <div>
+      <h2>株の取引手法入門<span class="h2s">　-　経済・株式用語（田村）</span></h2>
+      <p class="sub">資料 節1。約15分。最初は「方向 × 損の上限」の4つの枠で全体像を見せ、最後に比較表でまとめた。</p>
+      <div class="tw">
+        <table class="txt wrap">
+          <caption>4つの枠（資料の図）</caption>
+          <thead><tr><th></th><th>上がると利益</th><th>下がると利益</th></tr></thead>
+          <tbody>
+            <tr><td>損に上限がある</td><td class="l">現物買い、コール買い</td><td class="l">プット買い</td></tr>
+            <tr><td>損が膨らみうる</td><td class="l">信用買い、先物・CFD買い、プット売り</td><td class="l">空売り、先物・CFD売り、コール売り</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="steps">
+        <li><b>現物</b>　自分のお金で買う。最悪でも株価0円＝投資した額まで。期限がなく、配当や株主優待ももらえる</li>
+        <li><b>信用買い</b>　証券会社に保証金を預け、その約3.3倍まで買える。手元30万円で現物を買って10%下がれば3万円の損。信用で100万円分買えば10万円の損で、手元の3分の1が消える。借りたお金には金利がかかり、制度信用は6か月以内に返す。保証金が足りなくなれば追加の入金（追証）</li>
+        <li><b>空売り</b>　先生が前に使った例：友達のスイッチを借りて3万円で売り、1万5,000円で買い戻して返せば差額が利益。株価に上限はないので、<b>損にも上限がない</b>。株を借りる料金（貸株料）や、株が足りないときの逆日歩もかかる</li>
+        <li><b>オプション</b>　決まった値段で買う（コール）・売る（プット）「権利」の売り買い。例：100円で買える権利を持っていて株価が150円になれば、100円で買って150円の価値がある。<b>買い手の損は、払ったプレミアムまで</b>。売り手はプレミアムをもらう代わりに大きな損を負いうる（コールの売りは上限なし）</li>
+        <li><b>先物</b>　決まった日に決まった値段で売買する「約束（義務）」。権利であるオプションとはここが違う。毎日の値動きで損益を清算し（値洗い）、足りなければ追加の証拠金。ラージ・ミニ・マイクロと大きさを選べる</li>
+        <li><b>CFD</b>　株そのものは受け渡さず、値動きの差額だけをやり取りする。ほぼ期限がなく、持っている間は金利の調整がある</li>
+        <li><b>3つの落とし穴</b>　①レバレッジは損も大きくする（信用・先物・CFD・空売りは、預けたお金以上に損をしうる）　②期限があるものは、方向が当たっても期限までに利益が出ないことがある　③持っているだけでかかるコストがある</li>
+      </ul>
+      <ul>
+        <li><b>ワーク1</b>　ケースごとに合う手法を選ぶ。4問目でつまずく人が多い（3年のクラスも満点はいなかった）</li>
+        <li><b>ワーク2</b>　電卓を使わずに損益を計算する「算数の問題」。期末試験にも、こうした計算が出る</li>
+        <li><b>AIとのつき合い方</b>　無理に全部暗記しなくてよい。分かった気にならず、AIと相談しながらケースに合う手法を選ぶ</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 3 ============ -->
+  <section>
+    <div class="num">3</div>
+    <div>
+      <h2>そもそもM&amp;Aとは？ロールアップとは？<span class="h2s">　-　廻</span></h2>
+      <p class="sub">資料 節2。約15分。</p>
+      <ul class="steps">
+        <li><b>M&amp;A</b>　Merger（合併）と Acquisition（買収）。会社は株主のものなので、株を買えば会社を買える。株の過半数を持てば経営を支配でき、子会社になる。身近な例は、Facebook による Instagram の買収（2012年、約10億ドル）、Google による YouTube の買収（2006年、約16.5億ドル）</li>
+        <li><b>なぜ買うのか</b>　いちばん大きな理由は「時間を買う」。ゼロから育てるより早く、人・技術・お客さんが手に入る</li>
+        <li><b>買い手は2種類</b>　同じ仕事をしていて、買った会社をずっと持つ事業会社。投資家のお金で会社を買い、良くして数年後に売る PE ファンド（例：キオクシアは、2018年に東芝がメモリ事業をベインキャピタル中心の連合に売り、2024年12月に上場した）</li>
+        <li><b>ロールアップ</b>　同じ業界の小さな会社を次々に買ってまとめる戦略。昔はばらばらの名前だった薬局が、アインやさくら薬局の名前にそろってきた。動物病院や歯科医院のように、小さな会社が多い業界で起きやすい</li>
+      </ul>
+      <h3>なぜロールアップするのか</h3>
+      <ul class="steps">
+        <li><b>安く買える（倍率の差）</b>　利益1億円の小さな会社は利益の5倍、利益10億円の大きな会社は10倍の値段がつくとする。50億円で小さな会社を10社買うと利益は合計10億円になり、大きな会社として100億円の値段がつく。差の50億円がロールアップのうまみ</li>
+        <li><b>コストが下がる</b>　まとめて仕入れる、採用を本社が一括で行う、大きな会社の名前で広告や採用が効く</li>
+        <li><b>失敗する例</b>　「この店長だから働いている」「このオーナーだから通っている」人とお客さんが離れ、買収前より売上が落ちる。買った後の統合（PMI）がうまくいかないと失敗する。借金で買っていると、金利が上がったときに返済に追われる</li>
+      </ul>
+      <div class="tw">
+        <table class="txt wrap">
+          <caption>問いと学生の答え</caption>
+          <thead><tr><th>問い</th><th>学生の答え</th><th>補足</th></tr></thead>
+          <tbody>
+            <tr><td class="l">なぜロールアップすると思うか</td><td class="l">新規事業に参入するため／単純に安く買収できる</td><td class="l">ロールアップは同業の会社を買う。2つ目の「安く買える」が核心（倍率の差）</td></tr>
+            <tr><td class="l">大きな会社が1社の業界と、小さな会社が何千社もある業界、ロールアップが起きやすいのは？</td><td class="l">小さな会社が何千社もある業界</td><td class="l">安い倍率で買え、まとめると伸びしろが大きい</td></tr>
+            <tr><td class="l">担当銘柄が過去5年に行った M&amp;A を AI で調べ、ロールアップにあたるものはあるか</td><td class="l">Meta（VR のゲームスタジオの買収）、リクルート（グループ内の事業統合）、テスラ（AI のハードウェア企業の買収）</td><td class="l">どれも技術や人材を取る買収やグループ内の再編で、細かい業界をまとめるロールアップとは言いにくい。IT 企業はロールアップが少ない。AI が出した金額や日付は、会社の発表で確かめる</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>まとめ：飲食や薬局など、小さな会社が多い業界に興味があれば、ロールアップの視点で投資先を見るとよい。</p>
+    </div>
+  </section>
+
+  <!-- ============ 4 ============ -->
+  <section>
+    <div class="num">4</div>
+    <div>
+      <h2>オプションを保険で考える・ホイール戦略<span class="h2s">　-　AIアプリ生成（秋山）</span></h2>
+      <p class="sub">資料 節3。田村さんの4つの枠につなげて、オプションを「保険」で説明し直し、それを使う「ホイール戦略」を判定するツールを紹介した。</p>
+      <h3>オプションは保険</h3>
+      <div class="tw">
+        <table class="txt wrap">
+          <thead><tr><th></th><th>買い手（保険のお客さん）</th><th>売り手（保険屋さん）</th></tr></thead>
+          <tbody>
+            <tr><td>プット（値下がりへの保険）</td><td class="l">保険料を払い、決めた値段で<b>売る</b>権利を持つ。値下がりしても損を止められる</td><td class="l">保険料をもらう。値下がりしたら、決めた値段で<b>買わなければならない</b></td></tr>
+            <tr><td>コール（値上がりへの保険）</td><td class="l">保険料を払い、決めた値段で<b>買う</b>権利を持つ。買い損ねを防げる</td><td class="l">保険料をもらう。値上がりしたら、決めた値段で<b>売らなければならない</b></td></tr>
+            <tr class="accent"><td>損の上限</td><td class="l">払った保険料まで</td><td class="l">大きい。「事故」が起きなければ保険料が丸ごと利益だが、起きれば補う</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="steps">
+        <li><b>3つのメリット</b>　値下がりへの備え（ヘッジ）、保険料という現金収入、少ないお金で大きく動かせる（レバレッジ）</li>
+        <li><b>言葉</b>　満期日（日本の株式オプションは、原則その月の第2金曜日に最終決済＝SQ）、権利行使価格（決めた値段）、プレミアム（保険料）</li>
+        <li><b>保険料の決まり方</b>　起こりやすい「事故」ほど保険料は高い。今の株価から遠い行使価格ほど起こりにくいので安い（1,000円の株のコールなら、1,100円・1,200円・1,300円と遠くなるほど安い）。他の条件が同じなら、満期が近づくほど時間の価値が減り、保険料は下がっていく</li>
+      </ul>
+      <h3>ホイール戦略（トヨタの例）</h3>
+      <ul class="steps">
+        <li><b>① 買いたい値段のプットを売る</b>　株価2,850円のとき、2,700円のプットを売って保険料をもらう（例：60円 × 100株 ＝ 6,000円）。2,700円まで下がらなければ保険料が利益。下がれば2,700円で買うことになるが、もともと買いたかった値段なので「計画どおり」</li>
+        <li><b>② 買えたら、売りたい値段のコールを売る</b>　2,700円で買った株に、3,000円のコールを売って保険料をもらう（カバード・コール）。3,000円を超えれば3,000円で売ることになり、値上がり益300円と保険料が入る。手放すのは3,000円より上の値上がり分</li>
+        <li><b>③ 売れたら①に戻る</b>　これを車輪（ホイール）のように回す。前の回の「買う値段と売る値段を先に決めておく」うねり投資と同じ考え方</li>
+        <li><b>リスク</b>　株価が大きく下がれば、2,700円で買ったあとも下がり続ける（例：2,000円まで下がれば、保険料を引いても1株あたり約640円の損）。「リスクがなくなる」わけではない。買ってもよい会社だけで行い、オプションの売りには証拠金とデリバティブ口座が必要</li>
+      </ul>
+      <h3>判定ツール</h3>
+      <ul class="steps">
+        <li>資料6番のプロンプトを Muse に入れると作れる。秋山さんは、オプション入門の YouTube 動画を NotebookLM に入れて戦略を抜き出し、Muse でツールにした</li>
+        <li>予算（例：70万円）を入れると、マーケットメイカーがいる銘柄（約51銘柄）から、様子見・条件付き・回転向き（Near）・長期保有向き（Far）を判定する。指標A は値動きの幅、指標B は直近200営業日の傾き</li>
+        <li><b>Near と Far</b>　行使価格を今の株価の近くに置く（Near）と保険料は高いが、行使されやすく売り買いが回る。遠くに置く（Far）と保険料は安いが、株を長く持ちやすい。右肩上がりの銘柄は、コールの行使価格を高め（Far）に置くと値上がりを取り逃しにくい</li>
+        <li><b>例</b>　TOPIX連動型ETF（1306）、2027年1月限、行使価格400円、保険料6.38円なら、損益の分かれ目は 400 − 6.38 ≒ 393.6円</li>
+        <li><b>注意</b>　しきい値や「年率」は秋山さんが仮に決めたもので、そのまま信じない。必要な資金や1枚あたりの株数は、売買の前に証券会社で確かめる</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 5 ============ -->
+  <section>
+    <div class="num">5</div>
+    <div>
+      <h2>まとめ<span class="h2s">　-　志村</span></h2>
+      <ul class="steps">
+        <li>オプションの理論は難しい。でも Muse に入れれば、何をすればよいかはすぐ出てくるので、そこは飛ばしてよい。体感してほしい</li>
+        <li>こうした解説や指南は、かつては投資会社やプライベートバンカーの高収入の仕事だった。今は情報とツールがただで手に入り、みんなも同じ土俵にいる</li>
+        <li>先生も授業中にツールを作った。とりあえずプロンプトを入れてみる</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 6 ============ -->
+  <section>
+    <div class="num">6</div>
+    <div>
+      <h2>質問集</h2>
+      <p class="sub">授業の問いと、授業で答えが出なかった論点。着地点は閉じてある。</p>
+
+      <div class="q"><span class="qn">田村さんのワーク</span>手元30万円で、信用で100万円分買い、株価が10%下がった。損はいくらで、手元の何%か。</div>
+      <details><summary>着地点</summary><p>100万円 × 10% ＝ 10万円の損。手元30万円の約33%。現物なら3万円（10%）で済む。レバレッジは損も大きくする。</p></details>
+
+      <div class="q"><span class="qn">授業の論点</span>損に上限がないのは、どの取引か。</div>
+      <details><summary>着地点</summary><p>空売りとコールの売り（株価に上限がないため）。信用買い・先物・CFD も、預けたお金以上に損をしうる。オプションの買い手は、払ったプレミアムまで。</p></details>
+
+      <div class="q"><span class="qn">廻さんの問い</span>なぜロールアップするのか。</div>
+      <details><summary>着地点</summary><p>小さな会社は安い倍率で買え、まとめて大きくなると高い倍率で評価される（倍率の差）。仕入れ・採用・広告もまとめて安くなる。ただし人とお客さんが離れると失敗する。</p></details>
+
+      <div class="q"><span class="qn">廻さんのワーク</span>Meta の VR ゲームスタジオの買収は、ロールアップか。</div>
+      <details><summary>着地点</summary><p>ロールアップとは言いにくい。メタバース（Meta Quest）に必要な技術と人を取りに行く買収で、細かく分かれた業界の会社をまとめて倍率の差を取る戦略ではない。</p></details>
+
+      <div class="q"><span class="qn">授業の論点</span>2,700円のプットを売って60円もらった。株価が2,000円まで下がったらどうなるか。</div>
+      <details><summary>着地点</summary><p>2,700円で買わなければならない。もらった60円を引くと実質2,640円で買ったことになり、1株あたり約640円の含み損。プットの売りは「事故」のときに大きく払う保険屋さんの立場。</p></details>
+
+      <div class="q"><span class="qn">授業の論点</span>満期が近づくと、オプションの保険料はどうなるか。</div>
+      <details><summary>着地点</summary><p>他の条件が同じなら下がる。残り時間が短いほど、大きく動く可能性（時間の価値）が減るため。特に今の株価から遠い行使価格の保険料は、満期に向けて0に近づく。</p></details>
+    </div>
+  </section>
+
+  <!-- ============ 7 ============ -->
+  <section>
+    <div class="num">7</div>
+    <div>
+      <h2>出典</h2>
+      <ul class="src">
+        <li>本資料　2026年12月21日の2年の講義（田村・廻・秋山・志村）の文字起こしから要約</li>
+        <li>オプションの満期（SQ）・時間の価値、空売り・オプションの売りの損の上限は、一般的な仕組みとして本資料で補った。授業中の言い間違いは正しい形で書いている</li>
+        <li>M&amp;A の事例の年と金額は、各社の発表による（Instagram 2012年、YouTube 2006年、キオクシアの売却 2018年・上場 2024年12月）。学生のワークで AI が出した金額は確かめていないので載せていない</li>
+        <li>ツールの数字（51銘柄、ETF の価格・保険料）は授業時点のツールの表示</li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="nav">
+    <a href="y16-2nen-1214.html"><b>← 前の資料</b>堀と現金で会社を見る、AIのお金の流れ</a>
+    <a href="a04-1221.html"><b>関連</b>カラ売りとオプション、M&amp;Aのロールアップ（12月21日の資料）</a>
+    <a href="s02-yougo.html"><b>経済用語</b>経済用語辞典</a>
+    <a href="index.html#memo"><b>一覧</b>イノベーションプロジェクト 授業資料</a>
+  </nav>
+
+</div>
+</body>
+</html>
