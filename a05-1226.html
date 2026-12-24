@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Day13（2026年12月26日）。経済・株式用語：日銀の利上げ（1.50％）の影響。地政学：純資産に上乗せされる価値、のれん。AIアプリ生成：開示ウォッチャー。2年・3年共通。">
+<title>日銀の利上げ、のれん、開示ウォッチャー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+  /* ===== tokens ===== イノプロB共通のポップ配色。構造・タイポは全資料共通 ===== */
+  :root{
+    --plane:#fdfaf4;
+    --surface:#ffffff;
+    --ink:#141019;
+    --ink-2:#5b5468;
+    --muted:#8d869b;
+    --rule:#e9e2f2;
+    --axis:#cfc7de;
+    --ring:rgba(20,16,25,0.12);
+    --s1:#4361ee;
+    --s2:#f8550d;
+    --s3:#0fb87f;
+    --s4:#ffb300;
+    --pop:#ff3d81;
+    --fill-in:#eef1ff;
+    --chip-o:#0fb87f;
+    --chip-x:#8d869b;
+    --sans:"Noto Sans JP","Hiragino Sans",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --plane:#120f18; --surface:#1d1926;
+      --ink:#ffffff; --ink-2:#c7c0d6; --muted:#918aa1;
+      --rule:#2e2840; --axis:#3d3653; --ring:rgba(255,255,255,0.14);
+      --s1:#6b83ff; --s2:#ff7a3d; --s3:#1fd396; --s4:#ffc233;
+      --pop:#ff5f97;
+      --fill-in:#242041;
+      --chip-o:#1fd396; --chip-x:#918aa1;
+    }
+  }
+  :root[data-theme="dark"]{
+    --plane:#120f18; --surface:#1d1926;
+    --ink:#ffffff; --ink-2:#c7c0d6; --muted:#918aa1;
+    --rule:#2e2840; --axis:#3d3653; --ring:rgba(255,255,255,0.14);
+    --s1:#6b83ff; --s2:#ff7a3d; --s3:#1fd396; --s4:#ffc233;
+    --pop:#ff5f97;
+    --fill-in:#242041;
+    --chip-o:#1fd396; --chip-x:#918aa1;
+  }
+  html{color-scheme:light dark;}
+  *{box-sizing:border-box;}
+  img{max-width:100%;}
+  [hidden]{display:none!important;}
+
+  body{
+    margin:0; background:var(--plane); color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px; margin:0 auto; padding-block:40px 88px; padding-left:24px; padding-right:24px;}
+  @media (max-width:640px){ .wrap{padding-left:16px; padding-right:16px; padding-block:28px 64px;} }
+
+  /* ---------- header ---------- */
+  .eyebrow{
+    display:inline-block; font-family:var(--mono); font-size:11.5px; letter-spacing:.08em;
+    color:#fff; background:var(--pop); padding:5px 11px; border-radius:999px;
+  }
+  h1{font-size:clamp(28px,5vw,42px); font-weight:900; letter-spacing:-.02em; margin:12px 0 18px; line-height:1.15;}
+  h1 em{font-style:normal; background:linear-gradient(transparent 62%, var(--s4) 62%);}
+  .facts{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;}
+  .facts div{flex:1 1 170px; padding:10px 14px; min-width:0; background:var(--surface); border:1px solid var(--ring); border-radius:12px;}
+  .facts dt{font-family:var(--mono); font-size:10.5px; color:var(--muted); letter-spacing:.06em;}
+  .facts dd{margin:2px 0 0; font-size:13.5px; font-weight:700;}
+
+  /* ---------- section ---------- */
+  section{
+    display:grid; grid-template-columns:44px minmax(0,1fr); gap:0 16px;
+    padding-top:36px; margin-top:34px; border-top:3px solid var(--ink);
+  }
+  section:first-of-type{margin-top:36px;}
+  @media (max-width:640px){ section{grid-template-columns:minmax(0,1fr); gap:0;} .num{margin-bottom:8px;} }
+  .num{
+    font-family:var(--mono); font-size:16px; font-weight:700; color:#fff; background:var(--ink);
+    width:32px; height:32px; border-radius:999px; display:flex; align-items:center; justify-content:center; line-height:1;
+  }
+  section:nth-of-type(1) .num{background:var(--s1);}
+  section:nth-of-type(2) .num{background:var(--s2);}
+  section:nth-of-type(3) .num{background:var(--s3);}
+  section:nth-of-type(4) .num{background:var(--s4);}
+  section:nth-of-type(5) .num{background:var(--pop);}
+  section:nth-of-type(6) .num{background:var(--s1);}
+  section:nth-of-type(7) .num{background:var(--ink);}
+  h2{font-size:23px; font-weight:900; margin:0 0 4px; line-height:1.3; letter-spacing:-.01em;}
+  .sub{font-family:var(--mono); font-size:12px; color:var(--ink-2); margin:0 0 20px;}
+  h3{
+    font-size:13px; font-weight:700; margin:28px 0 10px; letter-spacing:.02em; color:var(--ink);
+    display:inline-block; border-bottom:3px solid var(--s4); padding-bottom:2px;
+  }
+  h3:first-child{margin-top:0;}
+  h4{font-size:12px; font-weight:700; margin:20px 0 8px; letter-spacing:.02em; color:var(--ink-2);}
+  p{margin:0 0 14px; font-size:14px;}
+  .ans{margin-top:12px;}
+  .ans > :last-child{margin-bottom:0;}
+
+  /* ---------- formula ---------- */
+  .formula{
+    font-family:var(--mono); font-size:14px; font-weight:500;
+    background:var(--surface); border:1px solid var(--ring); border-left:5px solid var(--s1); border-radius:12px;
+    padding:12px 14px; margin:0 0 20px; overflow-x:auto; white-space:pre; line-height:1.85;
+  }
+
+  /* ---------- list ---------- */
+  ul{margin:0 0 18px; padding-left:0; list-style:none;}
+  li{padding:7px 0 7px 20px; border-bottom:1px solid var(--rule); font-size:14px; position:relative;}
+  li::before{content:""; position:absolute; left:2px; top:15px; width:8px; height:8px; border-radius:999px; background:var(--s4);}
+  li b{font-weight:700;}
+
+  /* ---------- number tiles ---------- */
+  .tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin:0 0 22px;}
+  .tile{background:var(--surface); border:1px solid var(--ring); border-radius:14px; padding:12px 14px;}
+  .tile dt{font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; color:var(--muted);}
+  .tile dd{margin:4px 0 0; font-family:var(--mono); font-size:24px; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.15;}
+  .tile .u{font-size:12px; font-weight:500; color:var(--ink-2); margin-left:2px;}
+  .tile.t1 dd{color:var(--s1);} .tile.t2 dd{color:var(--s2);} .tile.t3 dd{color:var(--s3);}
+
+  /* ---------- table ---------- */
+  .tw{overflow-x:auto; margin:0 0 22px; border:1px solid var(--ring); border-radius:14px; background:var(--surface);}
+  table{border-collapse:collapse; width:100%; font-size:13.5px; min-width:440px;}
+  caption{caption-side:top; text-align:left; font-family:var(--mono); font-size:11px; letter-spacing:.05em; color:var(--muted); padding:10px 12px 8px;}
+  th,td{padding:8px 12px; text-align:right; border-bottom:1px solid var(--rule); white-space:nowrap;}
+  th:first-child,td:first-child{text-align:left;}
+  thead th{font-size:11.5px; font-weight:700; color:var(--ink-2); background:var(--plane); border-bottom:2px solid var(--axis);}
+  tbody td{font-family:var(--mono); font-variant-numeric:tabular-nums;}
+  tbody td:first-child{font-family:var(--sans); font-weight:500; white-space:normal; min-width:150px;}
+  tbody tr:last-child td{border-bottom:none;}
+  tr.accent td{background:var(--fill-in);}
+  td.blank{background:var(--fill-in); min-width:92px;}
+  td.u{color:var(--muted);}
+  table.words th, table.words td{text-align:left;}
+  table.words tbody td{font-family:var(--sans);}
+  table.mix th:last-child, table.mix td:last-child{text-align:left; font-family:var(--sans);}
+
+  /* ---------- chips ---------- */
+  .chip{
+    display:inline-block; font-family:var(--mono); font-size:11px; font-weight:700; line-height:1;
+    padding:4px 9px; border-radius:999px; color:#fff; background:var(--chip-x);
+  }
+  .chip.o{background:var(--chip-o);}
+  .chip.up{background:var(--s1);}
+  .chip.dn{background:var(--s2);}
+
+  /* ---------- schematic diagram ---------- */
+  .dgwrap{overflow-x:auto;}
+  .stk{overflow-x:auto;}
+  .stk svg{min-width:600px;}
+  .dg{min-width:620px; font-family:var(--mono);}
+  .dg .pane{fill:var(--surface);}
+  .dg .hl{fill:var(--fill-in);}
+  .dg .bs{fill:none; stroke:var(--s1); stroke-width:2.5;}
+  .dg .pl{fill:none; stroke:var(--s2); stroke-width:2.5;}
+  .dg .sp{stroke:var(--axis); stroke-width:1; stroke-dasharray:4 3;}
+  .dg .cash{stroke:var(--s3); stroke-width:3.5; fill:none; stroke-linecap:round;}
+  .dg .cashh{fill:var(--s3);}
+  .dg .keep{stroke:var(--s4); stroke-width:2; fill:none; stroke-dasharray:5 4;}
+  .dg .keeph{fill:var(--s4);}
+  .dg .t{fill:var(--ink); font-size:13px; font-weight:700;}
+  .dg .s{fill:var(--ink-2); font-size:11px;}
+  .dg .lbl{fill:var(--muted); font-size:10.5px; letter-spacing:.05em;}
+  .dg .hd{fill:var(--ink-2); font-size:11.5px; font-weight:700; letter-spacing:.04em;}
+  .dg .cl{fill:var(--s3); font-size:11.5px; font-weight:700;}
+  .dg .kl{fill:var(--s4); font-size:11px; font-weight:700;}
+  .dg .out{stroke:var(--s2); stroke-width:3.5; fill:none; stroke-linecap:round; stroke-linejoin:round;}
+  .dg .outh{fill:var(--s2);}
+  .dg .ol{fill:var(--s2); font-size:11.5px; font-weight:700;}
+  .dg .swap{stroke:var(--s1); stroke-width:2.5; fill:none; stroke-dasharray:5 4;}
+  .dg .swaph{fill:var(--s1);}
+  .dg .sl{fill:var(--s1); font-size:11px; font-weight:700;}
+  .pl5 .r-rev{fill:var(--s3);}
+  .pl5 .r-pf{fill:var(--s1);}
+  .pl5 .r-pf2{fill:var(--pop);}
+  .pl5 .r-cost{fill:var(--surface); stroke:var(--axis); stroke-width:1.5; stroke-dasharray:5 3;}
+  .pl5 .rt{fill:#fff; font-size:13.5px; font-weight:700;}
+  .pl5 .rt.c{fill:var(--ink-2); font-weight:500;}
+  .pl5 .rn{fill:var(--s1); font-size:13px; font-weight:700;}
+  .pl5 .rn.p2{fill:var(--pop);}
+  .pl5 .ar{stroke:var(--s2); stroke-width:2; fill:none;}
+  .pl5 .arh{fill:var(--s2);}
+  .pl5 .at{fill:var(--ink-2); font-size:12px;}
+  .pl5 .ar.hi{stroke:var(--pop); stroke-width:3;}
+  .pl5 .arh.hi{fill:var(--pop);}
+  .pl5 .at.hi{fill:var(--pop); font-size:12.5px; font-weight:700;}
+
+  /* ---------- quadrant ---------- */
+  .quadwrap{overflow-x:auto;}
+  .quad{display:grid; grid-template-columns:76px 1fr 1fr; gap:6px; min-width:440px;}
+  .qh{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--ink-2); text-align:center; padding:4px 0;}
+  .qs{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--ink-2); display:flex; align-items:center;}
+  .qc{border-radius:14px; padding:10px 12px; background:var(--surface); border:2px solid var(--ring); font-size:12.5px;}
+  .qc b{display:block; font-family:var(--mono); font-size:11px; margin-bottom:5px;}
+  .qc.c1{border-color:var(--s1);} .qc.c1 b{color:var(--s1);}
+  .qc.c2{border-color:var(--s2);} .qc.c2 b{color:var(--s2);}
+  .qc.c3{border-color:var(--s3);} .qc.c3 b{color:var(--s3);}
+  .qc.c4{border-color:var(--axis);} .qc.c4 b{color:var(--muted);}
+  .qc ul{margin:0;} .qc li{border:none; padding:3px 0 3px 14px; font-size:12.5px;}
+  .qc li::before{top:12px; width:5px; height:5px;}
+
+  /* ---------- chart ---------- */
+  figure{margin:0 0 22px; background:var(--surface); border:1px solid var(--ring); border-radius:16px; padding:14px 12px 12px;}
+  .ctitle{display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-family:var(--mono); font-size:11px; letter-spacing:.05em; color:var(--muted); padding:0 2px 10px; flex-wrap:wrap;}
+  .legend{display:flex; gap:14px; flex-wrap:wrap; padding:10px 2px 0;}
+  .lg{display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:11.5px; color:var(--ink-2);}
+  .lg i{width:14px; height:3px; display:inline-block; border-radius:2px;}
+  .lg i.sq{height:10px; width:10px; border-radius:3px;}
+  svg{display:block; width:100%; height:auto; overflow:visible; margin-inline:auto;}
+  .gl{stroke:var(--rule); stroke-width:1;}
+  .ax{stroke:var(--axis); stroke-width:1.5;}
+  .tk{fill:var(--muted); font-family:var(--mono); font-size:10.5px;}
+  .vl{fill:var(--ink); font-family:var(--mono); font-size:11.5px; font-weight:700;}
+  .el{font-family:var(--mono); font-size:11px; font-weight:700; fill:var(--ink-2);}
+  .ln{fill:none; stroke-width:2.5; stroke-linejoin:round; stroke-linecap:round;}
+  .tip{position:fixed; z-index:50; pointer-events:none; opacity:0; background:var(--ink); color:var(--plane); font-family:var(--mono); font-size:11.5px; padding:6px 9px; border-radius:8px; white-space:pre; transition:opacity .1s;}
+
+  /* ---------- exercise / exam ---------- */
+  details{border:1px solid var(--ring); border-radius:12px; background:var(--surface); padding:10px 14px; margin:0 0 12px;}
+  summary{cursor:pointer; font-size:14px; font-weight:700;}
+  details p{margin:10px 0 0; font-family:var(--mono); font-size:13px; white-space:pre-line;}
+  .q{background:var(--surface); border:1px solid var(--ring); border-left:5px solid var(--pop); border-radius:12px; padding:12px 14px; margin:0 0 12px; font-size:14px;}
+  .q .qn{font-family:var(--mono); font-size:11px; color:var(--pop); font-weight:700; display:block; margin-bottom:4px;}
+
+  /* ---------- note / sources ---------- */
+  .note{padding:12px 14px; background:var(--fill-in); border:1px solid var(--ring); border-radius:12px; font-size:13px; color:var(--ink-2); margin:0 0 20px;}
+  .note b{color:var(--ink);}
+  a{color:var(--s1); text-decoration-thickness:1px; text-underline-offset:2px;}
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--pop); outline-offset:2px;}
+  .src{font-size:12.5px; color:var(--ink-2);}
+  .src li{padding-left:20px; font-family:var(--sans);}
+  .src code{font-family:var(--mono); font-size:11.5px;}
+
+  /* ---------- nav ---------- */
+  .nav{display:flex; flex-wrap:wrap; gap:8px; margin-top:34px; padding-top:22px; border-top:3px solid var(--ink);}
+  .nav a{flex:1 1 220px; background:var(--surface); border:1px solid var(--ring); border-radius:12px; padding:12px 14px; text-decoration:none; color:var(--ink); font-size:14px; font-weight:700;}
+  .nav a:hover{border-color:var(--s1);}
+  .nav a b{display:block; font-family:var(--mono); font-size:10.5px; color:var(--muted); font-weight:500; letter-spacing:.06em; margin-bottom:3px;}
+
+  /* ---------- three viewpoints ---------- */
+  .eyes{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin:0 0 22px;}
+  .eye{background:var(--surface); border:1px solid var(--ring); border-top:6px solid var(--s1); border-radius:14px; padding:12px 14px;}
+  .eye.e2{border-top-color:var(--s2);} .eye.e3{border-top-color:var(--s3);}
+  .eye .who{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--s1);}
+  .eye.e2 .who{color:var(--s2);} .eye.e3 .who{color:var(--s3);}
+  .eye .q2{font-size:15px; font-weight:900; margin:4px 0 8px; line-height:1.4;}
+  .eye .m{font-family:var(--mono); font-size:12px; color:var(--ink-2); line-height:1.7;}
+  .eye .m b{color:var(--ink);}
+  .chip.e1{background:var(--s1);} .chip.e2{background:var(--s2);} .chip.e3{background:var(--s3);}
+  .chip.warn{background:var(--pop);}
+  .steps{counter-reset:st;}
+  .steps li{padding-left:34px;}
+  .steps li::before{
+    counter-increment:st; content:counter(st); background:var(--ink); color:#fff;
+    width:20px; height:20px; top:8px; left:0; font-family:var(--mono); font-size:11px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  @media print{
+    body{background:#fff;}
+    section{break-inside:avoid;}
+    figure,.tw{break-inside:avoid;}
+  }
+  td.l{text-align:left; font-family:var(--sans);}
+  .form-link{display:inline-block; margin:0 0 22px; padding:11px 18px; background:var(--pop); color:#fff; font-weight:700; font-size:14px; text-decoration:none; border-radius:999px;}
+  .form-link:hover{filter:brightness(1.08);}
+  .form-link:focus-visible{outline:2px solid var(--s1); outline-offset:2px;}
+  table.txt th{text-align:left;}
+  table.wrap td.l{white-space:normal; min-width:120px;}
+  .h2s{font-size:15px; font-weight:500; color:var(--ink-2);}
+  table.form{font-size:12.5px;}
+  table.form th,table.form td{padding:8px 7px;}
+  table.form tbody td:first-child{min-width:0;}
+  details{margin:0 0 20px;}
+
+  /* ---------- 一覧へ戻る（ページ上部） ---------- */
+  .backtop{padding-block:14px 0;}
+  .backtop a{display:inline-block; font-family:var(--mono,inherit); font-size:11.5px; font-weight:500; letter-spacing:.06em; color:inherit; opacity:.62; text-decoration:none;}
+  .backtop a:hover{opacity:1; text-decoration:underline;}
+  .backtop a:focus-visible{opacity:1;}
+  @media print{ .backtop{display:none;} }
+
+  /* ===== 中間選挙の議席図・地図（Cook Political Report の評価色。両モード共通） ===== */
+  figure.elx .sx{overflow-x:auto;}
+  figure.elx .sx svg{min-width:600px;}
+  .elx .st{stroke:var(--surface); stroke-width:1;}
+  .elx .r-SR{fill:#b2182b;} .elx .r-LiR{fill:#d6604d;} .elx .r-LeR{fill:#f4a582;} .elx .r-T{fill:#f2c94c;}
+  .elx .r-LeD{fill:#92c5de;} .elx .r-LiD{fill:#4393c3;} .elx .r-SD{fill:#2166ac;}
+  .elx .p-D{fill:#2166ac;} .elx .p-R{fill:#b2182b;} .elx .p-V{fill:var(--rule);} .elx .p-I{fill:#8a94a6;}
+  .elx .n-RR{fill:#f2dede;} .elx .n-DD{fill:#dde7f3;} .elx .n-RD{fill:#e9e4ef;}
+  .elx .sl{font-size:11px; font-weight:800; fill:#1d2330;} .elx .sl.w{fill:#fff;} .elx .sl.tu{font-size:12.5px;}
+  .elx .sl.nl,.elx .sl.cl{fill:var(--ink-2);} .elx .pd{font-size:8.5px; font-weight:700;}
+  .elx .lead{stroke:var(--muted); stroke-width:.8; fill:none;}
+  .elx .bl{font-size:11.5px; font-weight:800; fill:#1d2330;} .elx .bl.w{fill:#fff;} .elx .bl.nn{fill:var(--ink-2);}
+  .elx .lab{font-size:12.5px; font-weight:700; fill:var(--ink);}
+  .elx .tc{font-size:11.5px; fill:var(--muted);}
+  .elx .mj{stroke:var(--ink); stroke-width:1.5; stroke-dasharray:5 4; fill:none;}
+  .clg{display:flex; flex-wrap:wrap; gap:6px 14px; padding:10px 2px 0; font-size:12px; color:var(--ink-2);}
+  .clg span{display:inline-flex; align-items:center; gap:5px;}
+  .clg i{display:inline-block; width:13px; height:13px; border-radius:3px; border:1px solid var(--ring);}
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .elx .n-RR{fill:#4a3036;} :root:not([data-theme="light"]) .elx .n-DD{fill:#2a3850;} :root:not([data-theme="light"]) .elx .n-RD{fill:#3a3346;} }
+  :root[data-theme="dark"] .elx .n-RR{fill:#4a3036;} :root[data-theme="dark"] .elx .n-DD{fill:#2a3850;} :root[data-theme="dark"] .elx .n-RD{fill:#3a3346;}
+
+  /* ===== ビジネスモデルの流れ図 ===== */
+  .bm{display:grid; grid-template-columns:1fr 28px 1.15fr 28px 1fr; gap:6px; align-items:stretch; margin:0 0 10px;}
+  .bm .col{display:flex; flex-direction:column; gap:6px;}
+  .bm .hd{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--muted); letter-spacing:.04em; text-align:center;}
+  .bm .bx{background:var(--surface); border:2px solid var(--ring); border-radius:12px; padding:9px 11px; font-size:12.5px; line-height:1.5;}
+  .bm .bx b{display:block; font-size:13px;}
+  .bm .bx small{color:var(--ink-2);}
+  .bm .in{border-color:var(--s1);} .bm .in b{color:var(--s1);}
+  .bm .me{border-color:var(--pop); background:var(--fill-in);} .bm .me b{color:var(--pop);}
+  .bm .out{border-color:var(--s2);} .bm .out b{color:var(--s2);}
+  .bm .ar{display:flex; align-items:center; justify-content:center; font-size:20px; color:var(--muted);}
+  @media (max-width:640px){ .bm{grid-template-columns:1fr;} .bm .ar{transform:rotate(90deg); height:22px;} }
+
+  /* ===== プロンプト（クリックでコピー） ===== */
+  .prompt{white-space:pre-wrap; cursor:copy; border-left-color:var(--pop); font-size:13px; position:relative;}
+  .prompt::after{content:"クリックでコピー"; position:absolute; top:8px; right:10px; font-size:10px; color:var(--muted);}
+  .prompt.copied::after{content:"コピーしました"; color:var(--s3);}
+  ol.steps{list-style:none; padding:0; margin:0 0 18px;}
+
+  /* ===== ポイント運用（節1） ===== */
+  .shots{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:0 0 22px;}
+  .shots figure{margin:0; padding:8px; display:flex; flex-direction:column; gap:6px;}
+  .shots img{display:block; width:100%; height:auto; border-radius:10px; border:1px solid var(--ring);}
+  .shots figcaption{font-size:12px; line-height:1.5; color:var(--ink-2);}
+  @media (max-width:640px){ .shots{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  svg.payoff{display:block; width:100%; height:auto;}
+  svg.payoff .g{stroke:var(--rule); stroke-width:1;}
+  svg.payoff .z{stroke:var(--axis); stroke-width:1.4;}
+  svg.payoff text{font-family:var(--mono); font-size:11px; fill:var(--muted);}
+  svg.payoff .axt{font-family:var(--sans); font-size:12px; fill:var(--ink-2);}
+  .tlegend .lg{display:inline-flex; align-items:center; gap:6px; margin:6px 14px 0 0; font-size:12.5px; color:var(--ink-2);}
+  .tlegend .lg i{display:inline-block; width:16px; height:4px; border:0; border-radius:2px; margin-right:0;}
+  /* ===== テクニカルのチャート（節3） ===== */
+  :root{--price:#9a9a9a; --grid:var(--rule); --text:var(--ink); --text2:var(--ink-2); --pos:#84b9f3; --neg:#f19a9a; --zero:var(--axis);}
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){--price:#7a7a7a; --pos:#1b64be; --neg:#a33c3c;} }
+  :root[data-theme="dark"]{--price:#7a7a7a; --pos:#1b64be; --neg:#a33c3c;}
+  .controls{display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; margin:0 0 10px; font-size:13px; color:var(--ink-2);}
+  .controls label{display:flex; align-items:center; gap:8px;}
+  .controls input[type=range]{width:140px; accent-color:var(--s1);}
+  .controls output{font-family:var(--mono); font-weight:700; min-width:3.2em; color:var(--ink);}
+  .seg{display:inline-flex; border:1px solid var(--ring); border-radius:999px; overflow:hidden;}
+  .seg button{border:0; background:var(--surface); color:var(--ink); padding:6px 14px; font:inherit; font-size:12.5px; cursor:pointer; min-height:32px;}
+  .seg button[aria-pressed="true"]{background:var(--ink); color:var(--plane);}
+  .seg button:focus-visible{outline:2px solid var(--pop); outline-offset:-2px;}
+  .tlegend{display:flex; flex-wrap:wrap; gap:6px 16px; font-family:var(--mono); font-size:11.5px; color:var(--ink-2); margin:2px 0 4px;}
+  .tlegend i{display:inline-block; width:18px; height:0; border-top:2px solid; vertical-align:middle; margin-right:6px;}
+  .tlegend i.bar{height:10px; width:10px; border:0; border-radius:2px;}
+  .chart{position:relative; width:100%;}
+  .chart svg{display:block; width:100%; overflow:visible;}
+  .chart text{font-family:var(--mono);}
+  .ctip{position:absolute; pointer-events:none; background:var(--surface); border:1px solid var(--ring); border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,.12); padding:7px 10px; font-family:var(--mono); font-size:11.5px; line-height:1.55; white-space:nowrap; opacity:0; transition:opacity .08s; z-index:5;}
+  .ctip .h{font-weight:700; margin-bottom:2px;}
+  .ctip .r{display:flex; align-items:center; gap:6px;}
+  .ctip .r i{width:12px; border-top:2px solid; display:inline-block;}
+  .ctip .r span.v{margin-left:auto; padding-left:14px; font-weight:700;}
+  .stat{font-size:13px; color:var(--ink-2); margin:6px 0 0;}
+  .stat b{color:var(--ink); font-family:var(--mono);}
+  .cap{font-size:12px; color:var(--muted); margin:6px 0 0;}
+
+  /* ===== ルートマップ（節4） ===== */
+  .route{list-style:none; margin:8px 0 6px; padding:0; display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); position:relative; counter-reset:none;}
+  .route::before{content:""; position:absolute; left:5%; right:5%; top:13px; height:5px; border-radius:3px; background:linear-gradient(90deg,var(--s1) 0 58%,var(--s4) 58% 78%,var(--pop) 78%);}
+  .route li{position:relative; padding:36px 4px 0; text-align:center; font-size:12px; line-height:1.45; color:var(--ink-2); border:0;}
+  .route li::before{content:""; position:absolute; top:4px; left:50%; transform:translateX(-50%); width:22px; height:22px; border-radius:50%; background:var(--surface); border:5px solid var(--s1);}
+  .route li.r::before{border-color:var(--s4);}
+  .route li.e::before{border-color:var(--pop); border-style:dashed;}
+  .route li.now::before{background:var(--pop); border-color:var(--surface); box-shadow:0 0 0 4px var(--pop);}
+  .route b{display:block; color:var(--ink); font-family:var(--mono); font-size:12px;}
+  .rkey{display:flex; flex-wrap:wrap; gap:14px; margin:6px 0 22px; font-size:12px; color:var(--ink-2);}
+  .rkey span::before{content:""; display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:6px; vertical-align:-1px;}
+  .rkey .k1::before{background:var(--s1);} .rkey .k2::before{background:var(--s4);} .rkey .k3::before{border:2px dashed var(--pop);}
+  @media (max-width:760px){
+    .route{grid-template-columns:1fr;}
+    .route::before{left:13px; right:auto; top:8px; bottom:8px; width:5px; height:auto; background:linear-gradient(var(--s1) 0 58%,var(--s4) 58% 78%,var(--pop) 78%);}
+    .route li{text-align:left; padding:2px 0 12px 42px;}
+    .route li::before{left:16px; top:4px;}
+    .route b{display:inline; margin-right:8px;}
+  }
+
+  /* ===== カード（節4） ===== */
+  .photos{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:10px; margin:0 0 20px;}
+  .photos figure.photo{margin:0; padding:0; overflow:hidden; display:flex; flex-direction:column;}
+  .photos img{display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; background:var(--ring);}
+  .photos figcaption{padding:10px 12px 12px; font-size:13px; line-height:1.6;}
+  .photos figcaption b{display:block; font-size:14.5px; margin-bottom:4px;}
+  .photos .credit{display:block; margin-top:6px; font-size:11.5px; color:var(--ink-2);}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:8px; margin:0 0 18px;}
+  .cardx{background:var(--surface); border:1px solid var(--ring); border-radius:14px; padding:12px 14px; font-size:13.5px;}
+  .cardx > b{display:block; font-size:14.5px; margin:4px 0 6px;}
+  .cardx p{font-size:13px; margin:0;}
+  .cardx .ground{margin-top:8px; padding-top:8px; border-top:1px dashed var(--axis); color:var(--ink-2); font-size:12.5px;}
+  .tg{display:inline-block; font-family:var(--mono); font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:999px; color:#fff;}
+  .tg.f{background:var(--s3);} .tg.i{background:var(--pop);}
+  #scTable tbody tr.off td{opacity:.38;}
+  #scTable th{cursor:pointer;}
+  #scTable th[aria-sort]::after{content:" ▾"; color:var(--muted);}
+  /* ---------- 6流派 ---------- */
+  .pmap{position:relative; height:300px; border:1px solid var(--ring); border-radius:14px; background:linear-gradient(var(--rule),var(--rule)) center/1px 100% no-repeat, linear-gradient(var(--rule),var(--rule)) center/100% 1px no-repeat, var(--surface); margin:0 0 10px;}
+  .pmap .ax{position:absolute; font-family:var(--mono); font-size:10.5px; color:var(--muted);}
+  .pmap .xl{left:10px; bottom:6px;} .pmap .xr{right:10px; bottom:6px;} .pmap .yt{left:10px; top:8px;} .pmap .yb{right:10px; top:8px;}
+  .pmap .pin{position:absolute; transform:translate(-50%,-50%); background:var(--ink); color:var(--plane); border-radius:10px; padding:5px 9px; text-align:center; text-decoration:none; line-height:1.25; white-space:nowrap;}
+  .pmap .pin b{display:block; font-size:12.5px;} .pmap .pin small{display:block; font-size:10px; opacity:.8;}
+  .pmap .pin:hover,.pmap .pin:focus-visible{background:var(--pop); outline:none;}
+  .route.tl{grid-template-columns:repeat(6,minmax(0,1fr));}
+  .inv{border:1px solid var(--ring); border-radius:14px; background:var(--surface); padding:14px 16px 4px; margin:0 0 14px; scroll-margin-top:16px;}
+  .inv .invh{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+  .inv .yr{font-family:var(--mono); font-size:11px; color:var(--muted);}
+  .inv h4{margin:8px 0 6px;} .inv h4 .one{font-weight:500; color:var(--ink-2); font-size:13px;}
+  .inv .tw{margin-bottom:12px;}
+  .prof{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:8px; margin:0 0 12px;}
+  .prof div{background:var(--fill-in); border-radius:10px; padding:8px 10px;}
+  .prof dt{font-family:var(--mono); font-size:10.5px; color:var(--muted);} .prof dd{margin:2px 0 0; font-size:13px;}
+  .prof dd.bad{color:var(--s2); font-weight:500;}
+  @media (max-width:640px){ .route.tl{grid-template-columns:1fr;} }
+  @media (max-width:640px){ .pmap{height:340px;} .pmap .pin{padding:4px 7px;} .pmap .pin b{font-size:11.5px;} .pmap .pin small{display:none;} }
+  /* ===== AnthropicとOpenAI（節2） ===== */
+  table.ao{min-width:560px;}
+  table.ao th, table.ao td{text-align:left; white-space:normal; vertical-align:top;}
+  table.ao tbody td{font-family:var(--sans); font-size:13px; line-height:1.6;}
+  table.ao tbody td:first-child{min-width:96px; font-weight:700;}
+  table.ao th.an{color:var(--s2);} table.ao th.oa{color:var(--s3);}
+  .pt{padding:12px 14px; border-left:4px solid var(--s1); background:var(--fill-in); border-radius:0 12px 12px 0; font-size:13.5px; margin:0 0 18px;}
+  .wn{padding:12px 14px; border-left:4px solid var(--s4); background:var(--surface); border:1px solid var(--ring); border-left-width:4px; border-radius:0 12px 12px 0; font-size:13px; color:var(--ink-2); margin:0 0 18px;}
+  .wn b{color:var(--ink);}
+  details.two summary{font-weight:700;} details.two summary .k{color:var(--pop); margin-right:6px;}
+  details.two p{font-family:var(--sans); font-size:13.5px; white-space:normal;}
+  .chain{border:1px solid var(--ring); border-radius:14px; overflow:hidden; background:var(--surface); margin:0 0 8px;}
+  .chain .ly{display:grid; grid-template-columns:130px minmax(0,1fr) minmax(0,1fr); border-top:1px solid var(--rule); font-size:13px; line-height:1.55;}
+  .chain .ly:first-child{border-top:none;}
+  .chain .ly > div{padding:9px 11px;}
+  .chain .ly > div + div{border-left:1px solid var(--rule);}
+  .chain .nm{background:var(--plane); font-weight:700;}
+  .chain .hd > div{font-size:11.5px; font-weight:700; color:var(--ink-2); background:var(--plane); border-bottom:2px solid var(--axis);}
+  .chain .hd .an{color:var(--s2);} .chain .hd .oa{color:var(--s3);}
+  .chain .md > div:not(.nm){background:var(--fill-in); font-weight:700;}
+  .chain .sp{grid-column:2 / span 2;}
+  .tgo,.tgr{display:inline-block; font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:999px; margin-left:4px; vertical-align:1px; white-space:nowrap;}
+  .tgo{color:var(--s3); border:1px solid var(--s3);}
+  .tgr{color:var(--muted); border:1px solid var(--axis);}
+  .sd{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:8px; margin:0 0 18px;}
+  .sd > div{background:var(--surface); border:1px solid var(--ring); border-radius:14px; padding:12px 14px; font-size:13.5px;}
+  .sd h4{margin:0 0 6px;} .sd ul{margin:0; padding-left:1.2em;} .sd li{margin-bottom:4px;}
+  @media (max-width:640px){ .chain .ly{grid-template-columns:84px minmax(0,1fr) minmax(0,1fr); font-size:12px;} .chain .ly > div{padding:8px 7px;} }
+  /* ===== ワーク（目立たせる枠） ===== */
+  .work{position:relative; margin:28px 0 30px; padding:18px 18px 6px; border:2px solid var(--pop); border-radius:18px; background:linear-gradient(180deg, color-mix(in srgb, var(--pop) 9%, var(--surface)) 0, var(--surface) 120px); box-shadow:0 6px 0 color-mix(in srgb, var(--pop) 22%, transparent);}
+  .work-hd{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 8px;}
+  .work-hd h4{margin:0; font-size:17px; line-height:1.4;}
+  .work-tag{display:inline-block; background:var(--pop); color:#fff; font-weight:700; font-size:13px; letter-spacing:.08em; padding:4px 12px; border-radius:999px;}
+  .work-tag::before{content:"✎ ";}
+  .work-lead{margin:0 0 14px; font-size:14px;}
+  .wk{background:var(--surface); border:1px solid var(--ring); border-radius:14px; padding:12px 14px 2px; margin:0 0 14px;}
+  .wk-hd{display:flex; align-items:center; gap:10px; margin:0 0 8px;}
+  .wk-hd b{font-size:15px;}
+  .wk-no{display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--s1); color:#fff; font-weight:700; font-family:var(--mono);}
+  .wk > p{font-size:13.5px; margin:0 0 8px;}
+  .wk .prompt{margin-bottom:10px; padding-top:26px;}
+  .wk .note{margin-bottom:12px;}
+  @media (max-width:640px){ .work{padding:14px 12px 4px;} .wk{padding:10px 10px 2px;} }
+
+  /* ===== Day12：損益の色・損益シミュレーター ===== */
+  td.pos{color:var(--s3); font-weight:700;} td.neg{color:var(--s2); font-weight:700;}
+  .controls input[type=number], .controls select{font:inherit; font-family:var(--mono); font-size:13px; color:var(--ink); background:var(--surface); border:1px solid var(--ring); border-radius:8px; padding:4px 8px; min-height:32px;}
+  .controls input[type=number]{width:96px;}
+  #strat button[data-s="long"][aria-pressed="true"]{background:var(--s1); color:#fff;}
+  #strat button[data-s="short"][aria-pressed="true"]{background:var(--s2); color:#fff;}
+  #strat button[data-s="call"][aria-pressed="true"]{background:var(--pop); color:#fff;}
+  #strat button[data-s="put"][aria-pressed="true"]{background:var(--s3); color:#fff;}
+  #strat button[data-s="hedge"][aria-pressed="true"]{background:var(--s4); color:#141019;}
+  #simTable td:first-child, #simTable th:first-child{text-align:left; font-family:var(--sans);}
+  #simTable tr.now td{background:var(--fill-in);}
+  .emb{border:1px solid var(--ring); border-radius:14px; overflow:hidden; margin:0 0 6px; background:var(--surface);}
+  .emb iframe{display:block; width:100%; height:1200px; border:0;}
+  .prompt{padding-top:26px;}
+  @media (max-width:640px){ .seg{flex-wrap:wrap; border-radius:14px;} .controls input[type=range]{width:120px;} }
+  /* plan:css */
+  .plan{margin:0 0 30px;}
+  .plan h2{font-size:15px; margin:0 0 8px;}
+  .plan table{font-size:12.5px; min-width:640px;}
+  .plan th{text-align:left;}
+  .plan td{text-align:left; font-family:var(--sans); vertical-align:top; white-space:normal;}
+  .plan td.r{font-family:var(--mono); font-weight:700; white-space:nowrap;}
+  .plan td.d{white-space:nowrap;}
+  .plan td .w{display:block; font-size:11px; color:var(--muted); margin-top:2px;}
+  .plan tr.cur td{background:var(--fill-in);}
+  .plan tr.cur td.r{color:var(--pop);}
+  .plan tr.cur td.r::after{content:" ← 今回"; font-size:10.5px;}
+  /* plan:css-end */
+</style>
+</head>
+<body>
+<div class="wrap backtop"><a href="index.html">← 資料一覧</a></div>
+<div class="wrap">
+
+  <!-- ============ header ============ -->
+  <header>
+    <div class="eyebrow">Day13　2026年12月26日（土）　90分　2年・3年共通</div>
+    <h1>金利が上がると株はどうなる？ 日銀の利上げ、のれん、<em>開示ウォッチャー</em></h1>
+    <dl class="facts">
+      <div><dt>経済・株式用語（田村）</dt><dd>日銀の利上げ（1.50％）の影響　教科書の「債券安・株安・円高」と、実際の動き。投資家のメリットとデメリット</dd></div>
+      <div><dt>地政学（廻）</dt><dd>純資産に上乗せされる価値、のれん　M&amp;Aで純資産より多く払った分と、東芝・日本郵便・クラフト・ハインツの減損</dd></div>
+      <div><dt>AIアプリ生成（秋山）</dt><dd>開示ウォッチャー　担当銘柄の適時開示・決算発表を毎日見張り、株価に効く知らせだけを拾う</dd></div>
+      <div><dt>提出</dt><dd>自分の開示ウォッチャーと、担当銘柄ののれん ÷ 自己資本</dd></div>
+    </dl>
+  </header>
+
+  <!-- plan:start -->
+  <div class="plan" id="plan" role="region" aria-label="後期の計画表">
+    <h2>後期の計画表</h2>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Day</th><th>日程</th><th>① 経済・株式用語</th><th>② 地政学</th><th>③ AIアプリ生成</th></tr></thead>
+        <tbody>
+          <tr><td class="r"><a href="a01-3nen-1130.html">Day9</a></td><td class="d">11/30（月）</td><td>指標：ROE、PER、PBR、株の利回り（配当・益回り）<span class="w">田村</span></td><td><span class="w">廻</span></td><td>マッシュアップメディア<span class="w">秋山</span></td></tr>
+          <tr><td class="r"><a href="a02-1207.html">Day10</a></td><td class="d">12/7（月）</td><td>手法①テクニカル：うねり、移動平均、MACD<span class="w">廻</span></td><td>マスク帝国の統合と日本<span class="w">田村</span></td><td>株価ダッシュボード<span class="w">秋山</span></td></tr>
+          <tr><td class="r"><a href="a03-1214.html">Day11</a></td><td class="d">12/14（月）</td><td>手法②ファンダメンタル：MOAT、ネットキャッシュ比率、投資家の流派（バフェット、清原、シケモク）、AIによる銘柄選定<span class="w">田村</span></td><td>AnthropicとOpenAIの比較<span class="w">廻</span></td><td>割安株スクリーナー<span class="w">秋山</span></td></tr>
+          <tr><td class="r"><a href="a04-1221.html">Day12</a></td><td class="d">12/21（月）</td><td>手法③：カラ売り、オプション（コール・プット）<span class="w">田村</span></td><td>M&amp;Aの現状：特にロールアップ<span class="w">廻</span></td><td>損益シミュレーター<span class="w">秋山</span></td></tr>
+          <tr class="cur"><td class="r"><a href="a05-1226.html">Day13</a></td><td class="d">12/26（土）</td><td>金利：日銀の利上げ（1.50％）の影響（予定の「公開情報」は③で扱う）<span class="w">田村</span></td><td>のれん：純資産に上乗せされる価値と減損<span class="w">廻</span></td><td>開示ウォッチャー（決算期・適時開示・有価証券報告書・官報）<span class="w">秋山</span></td></tr>
+          <tr><td class="r">Day14</td><td class="d">1/18（月）</td><td>相場：業種、セクターローテーション、アノマリー（例：1月効果、節分天井・彼岸底、Sell in May）<span class="w">田村</span></td><td>未定<span class="w">廻</span></td><td>セクターダッシュボード＋アノマリー検証（例：月別・曜日別の平均騰落率）<span class="w">秋山</span></td></tr>
+          <tr><td class="r">Day15</td><td class="d">1/25（月）</td><td>まとめ：①〜⑥の総まとめ<span class="w">田村</span></td><td>未定<span class="w">廻</span></td><td>統合AIワークフロー<span class="w">秋山</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- plan:end -->
+
+  <!-- ============ 1 日銀の利上げ ============ -->
+  <section id="boj">
+    <div class="num">1</div>
+    <div>
+      <h2>日銀の利上げの影響<span class="h2s">　-　経済・株式用語（田村）</span></h2>
+      <div class="emb"><iframe src="a05-1226-s1.html" title="日銀利上げの影響（田村）" loading="eager" scrolling="no"></iframe></div>
+      <p class="cap"><a href="a05-1226-s1.html" target="_blank" rel="noopener">このパートを別のページで開く</a></p>
+    </div>
+  </section>
+
+  <!-- ============ 2 のれん ============ -->
+  <section id="noren">
+    <div class="num">2</div>
+    <div>
+      <h2>純資産に上乗せされる価値、のれん<span class="h2s">　-　地政学（廻）</span></h2>
+      <div class="emb"><iframe src="a05-1226-s2.html" title="のれんが高くついたM&amp;A（廻）" loading="eager" scrolling="no"></iframe></div>
+      <p class="cap"><a href="a05-1226-s2.html" target="_blank" rel="noopener">このパートを別のページで開く</a></p>
+    </div>
+  </section>
+
+  <!-- ============ 3 開示ウォッチャー ============ -->
+  <section id="watch">
+    <div class="num">3</div>
+    <div>
+      <h2>開示ウォッチャーを作る<span class="h2s">　-　AIアプリ生成（秋山）</span></h2>
+      <p class="sub">会社は、株価に影響しそうなことを決めたら、すぐに公表しなければならない（適時開示）。開示ウォッチャーは、担当銘柄の公表を毎日見張り、<b>株価に効く知らせだけ</b>を拾って短くまとめる道具。節1の利上げや節2の減損も、まず会社や日銀の公表として出てくる。</p>
+
+      <h3>公開情報はどこに出るか</h3>
+      <div class="tw">
+        <table class="txt wrap">
+          <caption>4つの公開情報</caption>
+          <thead><tr><th>情報</th><th>どこに出るか</th><th>いつ</th><th>中身の例</th></tr></thead>
+          <tbody>
+            <tr><td>決算短信</td><td class="l">TDnet（東証の適時開示）、会社のIRページ</td><td class="l">決算期末から45日以内が目安。3月決算なら4〜5月、四半期ごと</td><td class="l">売上・利益、来期の予想、配当</td></tr>
+            <tr><td>適時開示</td><td class="l">TDnet</td><td class="l">決めたらすぐ（多くは15時以降）</td><td class="l">業績予想の修正、M&amp;A・TOB、減損、自社株買い、配当の変更</td></tr>
+            <tr><td>有価証券報告書</td><td class="l">EDINET（金融庁）</td><td class="l">決算期末から3か月以内</td><td class="l">財務諸表（BS・PL・CF）、のれんの金額、事業のリスク</td></tr>
+            <tr><td>官報</td><td class="l">官報（国立印刷局）</td><td class="l">平日に毎日</td><td class="l">決算公告、合併・減資の公告、破産</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">決算期は会社ごとに違う（日本の上場会社は3月決算が多い）。担当銘柄の決算期と次の決算発表日を、まず確かめる。</p>
+
+      <h3>株価に効きやすい知らせ</h3>
+      <div class="tw">
+        <table class="txt wrap">
+          <thead><tr><th>知らせ</th><th>株価への向き（目安）</th><th>見るところ</th></tr></thead>
+          <tbody>
+            <tr><td>業績予想の上方修正・下方修正</td><td class="l">上方は上がりやすい、下方は下がりやすい</td><td class="l">市場の予想（コンセンサス）と比べてどうか。すでに織り込まれていれば動きは小さい（節1と同じ考え方）</td></tr>
+            <tr><td>減損損失の計上</td><td class="l">下がりやすい</td><td class="l">現金は出ていかないが、自己資本が減る。のれん ÷ 自己資本が大きい会社ほど注意（節2）</td></tr>
+            <tr><td>M&amp;A・TOB</td><td class="l">買われる側は、TOB価格の近くまで上がりやすい</td><td class="l">買収額のうちのれんがいくらか。高値づかみではないか（節2）</td></tr>
+            <tr><td>自社株買い・増配</td><td class="l">上がりやすい</td><td class="l">発行済み株式の何%を買うか、いつまでに買うか</td></tr>
+            <tr><td>増資（新株の発行）</td><td class="l">下がりやすい</td><td class="l">1株あたりの利益が薄まる（希薄化）。集めたお金の使い道</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">向きは目安で、必ずそうなるわけではない。節1で、利上げのあとに教科書と逆に株が上がったのと同じく、事前の織り込みと市場の予想で動きは変わる。</p>
+
+      <h3>作り方　4つの手順</h3>
+      <ol class="steps">
+        <li><b>見張る銘柄を決める</b>　自分の担当銘柄と、同じ業界の競合を1〜2社</li>
+        <li><b>集める</b>　TDnet の適時開示、EDINET の書類、会社のIRニュースから、直近の公表を集める</li>
+        <li><b>分ける</b>　「株価に効く知らせ」の表の5つに分け、上がりやすい・下がりやすい・どちらでもないの印をつける</li>
+        <li><b>確かめる</b>　AIのまとめは、元の開示（PDF）と日付・金額を必ず見比べる</li>
+      </ol>
+
+      <div class="work">
+        <div class="work-hd"><span class="work-tag">ワーク</span><h4>担当銘柄の開示ウォッチャーを作る</h4></div>
+        <p class="work-lead">＜担当銘柄＞を自分の銘柄名に置き換えて、AIに聞く。答えの日付と金額は、TDnet や EDINET の元の書類で1つ確かめる。</p>
+        <div class="wk">
+          <div class="wk-hd"><span class="wk-no">A</span><b>開示ウォッチャーを作る</b></div>
+          <div class="formula prompt">＜担当銘柄＞と、同じ業界の競合1社の「開示ウォッチャー」を1ページのウェブページで作ってください。
+1. 直近3か月の適時開示・決算発表・有価証券報告書を、日付の新しい順に一覧にする（日付・タイトル・元の書類へのリンク）
+2. 各開示を「業績予想の修正／減損／M&amp;A・TOB／自社株買い・増配／増資／その他」に分ける
+3. 株価に「上がりやすい・下がりやすい・どちらでもない」の印と、理由を1行でつける
+4. 次の決算発表日と決算期を、ページの一番上に表示する
+5. 開示の日の前後3日の株価の動き（％）を並べる
+数字には日付と出典をつけて。分からないものは「不明」と書いて</div>
+          <p class="note">見るところ：リンク先が本当にその会社の開示か。日付と金額が元の書類と合っているか。開示がないのに作り話の開示を並べていないか（AIは、ありそうな開示をでっち上げることがある）。</p>
+        </div>
+        <div class="wk">
+          <div class="wk-hd"><span class="wk-no">B</span><b>のれんの重さを調べる</b></div>
+          <div class="formula prompt">＜担当銘柄＞の最新の有価証券報告書（または決算短信）から、のれんの金額と自己資本を調べて、「のれん ÷ 自己資本」を計算して。同じ業界の競合と比べた表にし、のれんが大きい場合は、どの買収で生まれたものかも書いて。会計基準（日本基準・IFRS・米国基準）と決算期も書いて</div>
+          <p class="note">見るところ：のれんと自己資本が同じ決算期の数字か。IFRS・米国基準の会社は償却しないので、のれんが大きく残りやすい（節2の会計基準）。100%を超える会社は、全額減損すると債務超過になりうる。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 提出 ============ -->
+  <section>
+    <div class="num">4</div>
+    <div>
+      <h2>提出<span class="h2s">　-　Classroom</span></h2>
+      <p class="sub">期限は Classroom の課題に書いてある日時まで。</p>
+      <div class="tw">
+        <table class="txt wrap">
+          <caption>提出するもの</caption>
+          <thead><tr><th>項目</th><th>中身</th></tr></thead>
+          <tbody>
+            <tr><td>1 開示ウォッチャー</td><td class="l">ワークAで作った開示ウォッチャーのURL、またはスクリーンショット</td></tr>
+            <tr><td>2 確かめた開示</td><td class="l">1つの開示について、元の書類の日付・金額とアプリの表示が合ったか</td></tr>
+            <tr><td>3 のれん</td><td class="l">ワークB。担当銘柄の のれん ÷ 自己資本 と、競合との比較</td></tr>
+            <tr><td>4 利上げ</td><td class="l">節1。担当銘柄は利上げで得をするか損をするか、論点2・3のどれにあたるかを2〜3行で</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>次回（Day14、1/18）</b>　相場：業種、セクターローテーション、アノマリー。セクターダッシュボードとアノマリー検証。</p>
+    </div>
+  </section>
+
+  <!-- ============ 5 復習クイズ ============ -->
+  <section>
+    <div class="num">5</div>
+    <div>
+      <h2>復習クイズ<span class="h2s">　-　出題範囲</span></h2>
+      <p class="sub">授業の後に Google フォームで回答する。</p>
+      <ul>
+        <li><b>利上げと市場</b>　教科書の動き（債券安・株安・円高）とその理由、12月18日の実際の動き（債券は値下がり、株は上がり、円高は続かず）と、織り込み・日米金利差</li>
+        <li><b>投資家のメリット・デメリット</b>　利息収入、銀行株の利ざや、高PERのグロース株、借入の多い業種、保有債券の値下がり</li>
+        <li><b>のれん</b>　純資産より多く払った分、ブランド（商標権）との違い、負ののれん、なぜ高く払うのか</li>
+        <li><b>償却と減損</b>　日本基準（20年以内で償却）とIFRS（償却せず減損テスト）、減損で自己資本が減ること、のれん ÷ 自己資本</li>
+        <li><b>減損の事例</b>　東芝（ウエスチングハウス）、日本郵便（トール）、クラフト・ハインツ。失敗の3つの場所（価格・調査・統合）</li>
+        <li><b>公開情報</b>　決算短信・適時開示（TDnet）・有価証券報告書（EDINET）・官報、決算期</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 6 出典 ============ -->
+  <section>
+    <div class="num">6</div>
+    <div>
+      <h2>出典・参考</h2>
+      <ul class="src">
+        <li>節1：「日銀利上げの影響」（2026年12月23日時点）。節2：「のれんが高くついたM&amp;A」（2026年12月23日作成）。どちらも出典はパートの中に載せている</li>
+        <li>節3：<a href="https://www.release.tdnet.info/inbs/I_main_00.html">TDnet 適時開示情報閲覧サービス</a>、<a href="https://disclosure2.edinet-fsa.go.jp/">EDINET（金融庁）</a>、<a href="https://www.kanpo.go.jp/">官報（国立印刷局）</a>、<a href="https://www.jpx.co.jp/equities/listing/disclosure/index.html">日本取引所グループ：適時開示制度</a>。決算短信の45日以内・有価証券報告書の3か月以内は、それぞれ東証の要請と金融商品取引法による目安</li>
+        <li>前回： <a href="a04-1221.html">Day12　カラ売りとオプション、M&amp;Aのロールアップ、損益シミュレーター</a>（のれんは、Day12 節2のM&amp;Aの続き）</li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="nav">
+    <a href="a04-1221.html"><b>前の回</b>Day12　損益シミュレーター</a>
+    <a href="index.html"><b>一覧</b>資料一覧へ戻る</a>
+  </nav>
+</div>
+<script>
+(function(){
+"use strict";
+document.querySelectorAll(".prompt").forEach(function(el){ el.addEventListener("click",function(){
+  try{ navigator.clipboard.writeText(el.innerText); el.classList.add("copied"); setTimeout(function(){el.classList.remove("copied");},1200);}catch(e){} }); });
+})();
+</script>
+<script>
+(function(){
+"use strict";
+function fit(f){ try{ var d=f.contentDocument; if(!d||!d.body) return; f.style.height=Math.ceil(d.documentElement.scrollHeight)+"px"; }catch(e){} }
+document.querySelectorAll(".emb iframe").forEach(function(f){
+  function setup(){
+    var d; try{ d=f.contentDocument; }catch(e){ return; } if(!d) return;
+    fit(f);
+    if(window.ResizeObserver){ new ResizeObserver(function(){ fit(f); }).observe(d.body); }
+    d.addEventListener("toggle",function(){ fit(f); },true);
+    d.addEventListener("click",function(e){ var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return; var el=d.querySelector(a.getAttribute("href")); if(!el) return;
+      e.preventDefault(); window.scrollTo({top:f.getBoundingClientRect().top+window.pageYOffset+el.getBoundingClientRect().top-8, behavior:"smooth"}); });
+  }
+  f.addEventListener("load",setup); if(f.contentDocument&&f.contentDocument.readyState==="complete") setup();
+});
+window.addEventListener("resize",function(){ document.querySelectorAll(".emb iframe").forEach(fit); });
+})();
+</script>
+</body>
+</html>
